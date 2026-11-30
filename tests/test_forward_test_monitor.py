@@ -7,6 +7,8 @@ return and the fill-cost sign.
 """
 from __future__ import annotations
 
+import argparse
+
 import pandas as pd
 import pytest
 
@@ -79,3 +81,40 @@ def test_append_log_adds_row_after_table(tmp_path):
     doc.write_text("# x\n\n## Log\n\n| a | b |\n|---|---|\n| 1 | 2 |\n", encoding="utf-8")
     ftm.append_log("| 3 | 4 |", doc)
     assert doc.read_text(encoding="utf-8").splitlines()[-1] == "| 3 | 4 |"
+
+
+@pytest.mark.parametrize("with_status", [True, False])
+def test_rule_v_ignores_equity_rows_on_days_the_market_was_closed(tmp_path, monkeypatch, with_status):
+    # The after-market run also writes an equity row on holidays (here
+    # Thanksgiving, 2026-11-26).  There is no official close that day, so the
+    # row must be skipped: not push A2 back to the 17:15 values, and not count
+    # as an extra trading day.  `with_status=False` checks the fallback path.
+    sessions = pd.DatetimeIndex(["2026-10-30", "2026-11-23", "2026-11-24", "2026-11-25", "2026-11-27"])
+    trading = pd.bdate_range("2025-01-01", "2026-11-27").drop(pd.Timestamp("2026-11-26"))
+
+    def fake_prices(ticker, start, end, adjusted=True):
+        close = pd.Series(range(len(trading)), index=trading, dtype=float) * 0.1 + 100.0
+        return pd.DataFrame({"Open": close, "Close": close})
+
+    monkeypatch.setattr(ftm, "_prices", fake_prices)
+    days = sessions.insert(4, pd.Timestamp("2026-11-26"))
+    pd.DataFrame({"date": days, "equity": [1000.0, 1010.0, 990.0, 1000.0, 700.0, 1005.0],
+                  "cash": 100.0}).to_csv(tmp_path / "alpaca_paper_equity.csv", index=False)
+    (tmp_path / "alpaca_paper_log.csv").write_text(
+        "submitted_at,ticker,side,fill_status,quantity,filled_qty,filled_avg_price\n"
+        "2026-10-13T14:10:00+00:00,AMD,buy,filled,1,1,100.0\n", encoding="utf-8")   # old trade, before V
+    if with_status:
+        (tmp_path / "alpaca_daily_status.json").write_text(
+            '{"generated_at": "2026-11-27T22:15:00+00:00", "positions": {"QQQ": 5}}', encoding="utf-8")
+    args = argparse.Namespace(signals_dir=str(tmp_path), as_of="2026-11-27")
+
+    measures = ftm.compute_v(args)["V1_V2_V4"]
+
+    # 10/30 to 11/27 is 19 NYSE sessions after the base day; the fake equity
+    # file only has 4 of them.
+    assert measures["days"] == 4
+    if with_status:
+        assert measures["equity_basis"]["basis"] == "official_close"
+    else:
+        assert measures["equity_basis"]["basis"] == "snapshot_1715"
+        assert measures["account"]["max_drawdown_pct"] > -5.0     # the holiday 700 is not seen

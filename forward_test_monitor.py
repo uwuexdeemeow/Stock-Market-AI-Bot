@@ -426,6 +426,10 @@ def compute_v(args) -> dict:
     fills = pd.read_csv(io.StringIO(read("alpaca_paper_log.csv")), low_memory=False)
     as_of = pd.Timestamp(args.as_of or date.today())
     sessions = _nyse_sessions("2025-01-01", as_of + pd.Timedelta(days=120))
+    # The after-market run also writes a row on holidays (e.g. Thanksgiving).
+    # The market was closed, so there is no official close and no return that
+    # day: keep trading days only, for both valuations below.
+    equity = equity[pd.to_datetime(equity["date"]).dt.normalize().isin(sessions)]
     signal_days = month_end_signal_days(sessions)
     first_trade = sessions[sessions > pd.Timestamp(V_FIRST_SIGNAL_DAY)][0]
 

@@ -97,6 +97,9 @@ day's official close*:
 - `equity_basis` in the output says which basis was used. `official_close`
   is normal. `snapshot_1715` means a price or the status file was missing, so
   the old 17:15 values were used; look at `reason`.
+- Equity rows dated on days the stock market was closed (weekends,
+  holidays such as Thanksgiving) are skipped: there is no official close
+  that day.
 - `gap_check: check` means the two valuations differed by more than 3% on
   some day. Nothing is blocked, but find out why.
 - The old-basis numbers stay in `account_snapshot_1715_information_only`.
