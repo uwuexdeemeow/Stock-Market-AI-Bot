@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-27T15:01:37+00:00",
-  "run_id": "github-46020945511",
+  "generated_at": "2026-11-30T15:01:32+00:00",
+  "run_id": "github-46445235839",
   "status": "complete",
   "problems": [],
   "files": {
@@ -11,8 +11,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "7180776fd7261e705ed73f2e782e8e16c1cfb2d8ec23b91fbeccc8ab38da47d1"
+      "run_id": "github-46445235839",
+      "sha256": "9de9812d149d26103242d6866ff9ba9eba3b92a2830ed2d3438345a2bb477e90"
     },
     "alpaca_execution_scorecard.json": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/alpaca_execution_scorecard.json",
@@ -20,8 +20,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "3e816541d6deddfb80be91ed4cf7159bf464466ed4844fa223f2c885329880e1"
+      "run_id": "github-46445235839",
+      "sha256": "f387db89ed2853599697d00ee798365fe62e85984d88b131bfa75c1f370c113b"
     },
     "paper_validation_epoch_status.json": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/paper_validation_epoch_status.json",
@@ -29,8 +29,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "c4f4b86ecced454dc860263b4369e65d1e67e0f3da457e7a97f751a8285adcd5"
+      "run_id": "github-46445235839",
+      "sha256": "1c5c6f7c9e5acd40a1fd8559dcc5c759c596eba3c5d9529a48dc056586ea4667"
     },
     "alpaca_paper_health.json": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/alpaca_paper_health.json",
@@ -38,8 +38,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "32f174489d55d749f8126356089df37cb346adb3f1b8f5e9e0eac942a11d3dae"
+      "run_id": "github-46445235839",
+      "sha256": "08df0b40b87201684aa9190413702548f423aee6313ae828e8013ce84eed29a6"
     },
     "core_satellite_alpha_signal.csv": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/core_satellite_alpha_signal.csv",
@@ -47,8 +47,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "95326fddec6df5c35a59d9b13af4215a76329aac636b5d84ec162a3d10957381"
+      "run_id": "github-46445235839",
+      "sha256": "8e0c4385ee3258cca643ac41852089530ef5eee91a004c23217e1a8e85a062cc"
     },
     "core_satellite_alpha_orders.csv": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/core_satellite_alpha_orders.csv",
@@ -74,8 +74,8 @@
       "required": true,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "81b1dd5281419d77f998a52d169847c806e8aa3f1c40ddf57b63ff9573865e41"
+      "run_id": "github-46445235839",
+      "sha256": "e1e766dbfd1d724e2a5467b72f52ec155256bb666f64476327423254c32fd09a"
     },
     "core_satellite_alpha_input_snapshot.csv": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/core_satellite_alpha_input_snapshot.csv",
@@ -93,7 +93,7 @@
       "exists": true,
       "readable": false,
       "run_id": "",
-      "sha256": "94bb9610aba46354a48db16f186d7890c1777a8f4111ef0e348fe555a776ea4a"
+      "sha256": "3c44ecefc6025d1b18e000e90a133ef2044f7614d897612c8be410e5a578f828"
     },
     "alpaca_submit_outcome.json": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/alpaca_submit_outcome.json",
@@ -101,8 +101,8 @@
       "required": false,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "29dfb295bffb793f57f470c55162d6177b25ab0ed5fec8e2c4725f548a1d5de3"
+      "run_id": "github-46445235839",
+      "sha256": "205bc450e988a7ee33163dcbeadace1c278491e96a090c21d46c997153a8cc01"
     },
     "alignment_incident_ledger.csv": {
       "path": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/alignment_incident_ledger.csv",
@@ -128,13 +128,13 @@
       "required": false,
       "exists": true,
       "readable": true,
-      "run_id": "github-46020945511",
-      "sha256": "8b06bb9bf8bc6ad8e70c666a10f0d7c3b8a699a393403afde8085c90c257cad7"
+      "run_id": "github-46445235839",
+      "sha256": "853f6a0930b89864c4006501ed865eac8b6e47ec36fe22782b6ebe4ab69db910"
     }
   },
   "run_context": {
-    "run_id": "github-46020945511",
-    "generated_at": "2026-11-27T15:01:37+00:00",
+    "run_id": "github-46445235839",
+    "generated_at": "2026-11-30T15:01:32+00:00",
     "signal_as_of": "",
     "git_commit": "8f5e0868fca8913dedd62a89ed22b63e2e095f26",
     "configuration_fingerprint": "b01948461268ec351522a923110cbab787659ad31c61f80245be679dc59191e5",

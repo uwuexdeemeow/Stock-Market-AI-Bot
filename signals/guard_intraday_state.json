@@ -1,8 +1,8 @@
 {
-  "date": "2026-11-27",
-  "baseline_equity": 94061.69,
+  "date": "2026-11-30",
+  "baseline_equity": 96569.51,
   "baseline_source": "alpaca_last_equity",
-  "intraday_high": 94587.16,
+  "intraday_high": 97294.22,
   "pnl_warn_sent": false,
   "pnl_halt_sent": false,
   "pnl_halt_blocked_alert_sent": false,
@@ -11,6 +11,6 @@
   "broker_truth_refresh_error": "",
   "broker_truth_refresh_error_sent": false,
   "broker_truth_status": "warning",
-  "broker_truth_refreshed_at": "2026-11-27T15:01:27+00:00",
+  "broker_truth_refreshed_at": "2026-11-30T15:01:24+00:00",
   "broker_truth_fail_alert_sent": false
 }
