@@ -11,6 +11,10 @@ shows pretend equity, cash, largest allocation gap, and modeled daily costs. A
 safety badge appears only when evidence confirms shadow-only mode and zero
 broker orders.
 
+A **Portfolio Review** page shows the monthly report on the real IBKR account,
+read from the separate private `portfolio-review` folder. See
+`doc_dashboard_portfolio.md`.
+
 ## How to run it
 
 ```bash
