@@ -78,7 +78,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements-ci.txt pytest streamlit==1.56.0
       - name: Run dashboard tests
-        run: pytest -q tests/test_dashboard_data.py
+        run: pytest -q tests/test_dashboard_data.py tests/test_dashboard_portfolio.py
 
   legacy-tests:
     # PLAIN ENGLISH: the old ML scripts live in legacy/ and need xgboost and
