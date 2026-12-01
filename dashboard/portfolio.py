@@ -15,6 +15,8 @@ import re
 from datetime import date
 from pathlib import Path
 
+import pandas as pd
+
 BOT_ROOT = Path(__file__).resolve().parents[1]
 # Where the private review folder is expected: next to the bot's folder.
 DEFAULT_REVIEW_DIR = BOT_ROOT.parent / "portfolio-review"
@@ -48,6 +50,31 @@ def load_review(root: Path, month: str) -> tuple[dict | None, str]:
     except (OSError, ValueError):
         snapshot = None
     return snapshot, text
+
+
+def load_history(root: Path) -> dict:
+    """Numbers from every month, oldest first, ready for charts.
+
+    Returns three tables: "value" (account value per month), "weights"
+    (each holding's share per month) and "signals" (ticker x month).
+    A month whose numbers file is missing or damaged is skipped.
+    """
+    value_rows, weight_rows, signal_rows = [], [], []
+    for month in sorted(list_months(root)):
+        snapshot, _ = load_review(root, month)
+        if not isinstance(snapshot, dict) or not snapshot.get("holdings"):
+            continue
+        value_rows.append({"month": month, "value": snapshot.get("net_liquidation_sgd")})
+        for holding in snapshot["holdings"]:
+            weight_rows.append({"month": month, "ticker": holding["ticker"],
+                                "weight": holding["weight"]})
+            signal_rows.append({"month": month, "ticker": holding["ticker"],
+                                "signal": holding.get("signal", "")})
+    weights = pd.DataFrame(weight_rows, columns=["month", "ticker", "weight"])
+    signals = pd.DataFrame(signal_rows, columns=["month", "ticker", "signal"])
+    table = signals.pivot(index="ticker", columns="month", values="signal") if len(signals)         else pd.DataFrame()
+    return {"value": pd.DataFrame(value_rows, columns=["month", "value"]),
+            "weights": weights, "signals": table}
 
 
 def safe_markdown(text: str) -> str:

@@ -62,6 +62,47 @@ def test_age_in_months(month, behind):
     assert portfolio.months_behind(month, date(2026, 12, 15)) == behind
 
 
+def _history_snapshot(month, value, nvda, signal):
+    return json.dumps({"month": month, "net_liquidation_sgd": value, "holdings": [
+        {"ticker": "NVDA", "weight": nvda, "signal": signal, "value_sgd": value * nvda},
+        {"ticker": "SPYL", "weight": 1 - nvda, "signal": "CORE", "value_sgd": value * (1 - nvda)}]})
+
+
+def test_history_collects_value_weights_and_signals(tmp_path):
+    _review(tmp_path, "2026-11", snapshot=_history_snapshot("2026-11", 1000, 0.25, "TRIM / STOP ADDING"))
+    _review(tmp_path, "2026-12", snapshot=_history_snapshot("2026-12", 1200, 0.20, "HOLD"))
+    _review(tmp_path, "2027-01", snapshot="{broken")           # damaged month is skipped
+    history = portfolio.load_history(tmp_path)
+    assert list(history["value"]["month"]) == ["2026-11", "2026-12"]
+    assert list(history["value"]["value"]) == [1000, 1200]
+    weights = history["weights"]
+    assert weights[(weights.month == "2026-12") & (weights.ticker == "NVDA")].weight.iloc[0] == 0.20
+    assert history["signals"].loc["NVDA", "2026-11"] == "TRIM / STOP ADDING"
+    assert history["signals"].loc["SPYL", "2026-12"] == "CORE"
+
+
+def test_history_is_empty_without_reports(tmp_path):
+    history = portfolio.load_history(tmp_path / "nowhere")
+    assert history["value"].empty and history["weights"].empty and history["signals"].empty
+
+
+def test_page_draws_charts_once_there_are_two_months(tmp_path, monkeypatch):
+    _review(tmp_path, "2026-11", snapshot=_history_snapshot("2026-11", 1000, 0.25, "HOLD"))
+    _review(tmp_path, "2026-12", snapshot=_history_snapshot("2026-12", 1200, 0.20, "HOLD"))
+    page = _run_page(monkeypatch, tmp_path)
+    assert not page.exception
+    assert any("History" in h.value for h in page.subheader)
+    assert len(page.dataframe) == 1                    # the signals table
+    assert "two months" not in " ".join(c.value for c in page.caption)
+
+
+def test_page_with_one_month_explains_charts_need_two(tmp_path, monkeypatch):
+    _review(tmp_path, "2026-12", snapshot=_history_snapshot("2026-12", 1200, 0.20, "HOLD"))
+    page = _run_page(monkeypatch, tmp_path)
+    assert not page.exception
+    assert any("two months" in c.value for c in page.caption)
+
+
 def test_helper_cannot_trade():
     text = (ROOT / "dashboard" / "portfolio.py").read_text(encoding="utf-8").lower()
     for word in ("alpaca", "ibapi", "ib_insync", "requests", "subprocess"):
