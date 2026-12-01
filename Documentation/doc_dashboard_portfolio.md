@@ -19,6 +19,10 @@ never uses the internet and copies no account data into this public project.
 folder. **Output:** the page on your screen. If no report exists, the page says
 what to do.
 
+Below the report, a **History** section draws account value, each holding's
+share of the account, and a table of signals by month. It needs at least two
+months of reports.
+
 **Do not host this dashboard online** while the private folder is on the same
 machine: anyone with the link would see your holdings.
 

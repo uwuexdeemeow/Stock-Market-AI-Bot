@@ -9,6 +9,7 @@ can place an order.
 
 from datetime import date
 
+import plotly.express as px
 import streamlit as st
 
 from dashboard import portfolio
@@ -51,3 +52,23 @@ else:
 
 st.divider()
 st.markdown(portfolio.safe_markdown(text))
+
+# ── History: how value, weights and signals changed month to month ──────
+st.divider()
+st.subheader("History")
+history = portfolio.load_history(root)
+if len(history["value"]) < 2:
+    st.caption("Charts appear after two months of reports.")
+else:
+    left, right = st.columns(2)
+    with left:
+        fig = px.line(history["value"], x="month", y="value", markers=True,
+                      labels={"value": "Account value (S$)", "month": ""})
+        st.plotly_chart(fig, use_container_width=True)
+    with right:
+        fig = px.bar(history["weights"], x="month", y="weight", color="ticker",
+                     labels={"weight": "Share of account", "month": ""})
+        fig.update_yaxes(tickformat=".0%")
+        st.plotly_chart(fig, use_container_width=True)
+    st.markdown("**Signals by month**")
+    st.dataframe(history["signals"], use_container_width=True)
