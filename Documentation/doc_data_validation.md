@@ -12,6 +12,12 @@ It checks price data for:
 - suspicious one-day moves
 - freshness versus the latest completed NYSE session
 
+It also holds `trading_day_age`: how many completed NYSE trading days have
+passed since a given date (weekends and market holidays do not count).
+`paper_health.py` and `factor_data_health.py` use it. It moved here from
+`factor_data_health.py` on 2026-12-02 so rule V does not load any
+factor-strategy code (`CORE_ALPHA_RETIREMENT_PLAN.md`, Phase 1).
+
 ## How to Run It
 
 This file is usually imported by other scripts.  For a quick check:

@@ -96,6 +96,13 @@ helper fixes it.
    JSON before and after (timestamps aside).
 4. `paper_health.py` is locked, so this needs a refreeze.
 
+**Done 2026-12-02** (owner said "go phase 1"):
+`trading_day_age` and its two date helpers moved to `data_validation.py`;
+guard test `tests/test_no_core_alpha_in_v_path.py` added (failed before the
+move, passes after); full suite 1190 passed, 9 skipped; `paper_health.py`
+wrote the same JSON before and after apart from run IDs, timestamps and the
+code fingerprint. Next: watch one daily run, then Phase 2.
+
 ### Phase 2: switch the core-alpha path off
 - `daily_run.py`:
   - drop the core-alpha branch of `build_steps` (factor refresh, factor

@@ -74,6 +74,50 @@ def _count_sessions(start: object, end: object) -> int:
     return int(sum(1 for day in pd.date_range(start_ts, end_ts, freq="D") if day.weekday() < 5))
 
 
+def _as_timestamp(value) -> pd.Timestamp:
+    ts = pd.Timestamp(value)
+    if ts.tzinfo is not None:
+        ts = ts.tz_convert(None)
+    return ts.normalize()
+
+
+def _count_nyse_sessions(start: pd.Timestamp, end: pd.Timestamp) -> int:
+    """Count real NYSE trading sessions in an inclusive date window."""
+    start = _as_timestamp(start)
+    end = _as_timestamp(end)
+    if start > end:
+        return 0
+    try:
+        import exchange_calendars as xcals
+
+        nyse = xcals.get_calendar("XNYS")
+        return int(len(nyse.sessions_in_range(start, end)))
+    except Exception:
+        # If the calendar package is unavailable, fall back to weekdays. This
+        # keeps the health check usable, but the normal path handles holidays.
+        return int(sum(1 for day in pd.date_range(start, end, freq="D") if day.weekday() < 5))
+
+
+def trading_day_age(latest: pd.Timestamp, *, now: pd.Timestamp | None = None) -> int:
+    """Count completed NYSE sessions since the latest factor data.
+
+    PLAIN ENGLISH: Singapore can already be on Monday while New York is still
+    on Sunday. An aware clock therefore uses the last market session that has
+    actually closed, so Monday cannot make Friday data look one day older.
+    Naive test/date inputs keep their historical date-only meaning.
+    """
+    latest = _as_timestamp(latest)
+    clock = pd.Timestamp.now(tz="UTC") if now is None else pd.Timestamp(now)
+    completed = (
+        _latest_completed_session(clock)
+        if clock.tzinfo is not None
+        else _as_timestamp(clock)
+    )
+    if latest >= completed:
+        return 0
+    return _count_nyse_sessions(latest + pd.Timedelta(days=1), completed)
+
+
 def validate_price_frame(
     df: pd.DataFrame,
     ticker: str,

@@ -10,7 +10,7 @@ import numpy as np
 import pandas as pd
 
 import alpaca_paper_gauntlet
-from factor_data_health import trading_day_age
+from data_validation import trading_day_age  # NYSE trading days since a date
 from safe_io import atomic_write_json
 from run_evidence import enrich_payload
 from signal_freshness import latest_completed_us_trading_day, validate_signal_freshness
