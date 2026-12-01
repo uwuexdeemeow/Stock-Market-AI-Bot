@@ -1,37 +1,48 @@
 {
   "schema_version": 1,
-  "run_id": "github-46445235839",
-  "signal_as_of": "2026-11-30T23:01+08:00",
+  "run_id": "github-46673898123",
+  "signal_as_of": "2026-12-01T23:01+08:00",
   "status": "aligned",
-  "updated_at": "2026-11-30T15:01:25+00:00",
+  "updated_at": "2026-12-01T15:01:57+00:00",
   "terminal": true,
   "history": [
     {
       "status": "planned",
-      "at": "2026-11-30T15:01:21+00:00",
+      "at": "2026-12-01T15:01:17+00:00",
       "details": {}
     },
     {
-      "status": "filled",
-      "at": "2026-11-30T15:01:22+00:00",
+      "status": "partially_filled",
+      "at": "2026-12-01T15:01:49+00:00",
       "details": {
-        "outcome_status": "no_action",
-        "reason_code": "holding_until_next_scheduled_rebalance",
-        "planned_orders": 0,
-        "accepted_orders": 0,
-        "filled_orders": 0,
-        "open_orders": 0
+        "outcome_status": "partial_execution",
+        "reason_code": "orders_partially_completed",
+        "planned_orders": 2,
+        "accepted_orders": 2,
+        "filled_orders": 1,
+        "open_orders": 1
+      }
+    },
+    {
+      "status": "submitted",
+      "at": "2026-12-01T15:01:52+00:00",
+      "details": {
+        "alignment_status": "pending",
+        "reason": "exposure_changing_orders_open",
+        "active_rebalance_order_count": 1,
+        "maximum_target_weight_gap": 0.035216,
+        "gross_exposure_gap": 0.032926
       }
     },
     {
       "status": "aligned",
-      "at": "2026-11-30T15:01:25+00:00",
+      "at": "2026-12-01T15:01:57+00:00",
       "details": {
         "alignment_status": "pass",
-        "reason": "hold_day_weights_drift_by_design",
+        "reason": "ok",
         "active_rebalance_order_count": 0,
-        "maximum_target_weight_gap": 0.008981,
-        "gross_exposure_gap": 0.008981
+        "maximum_target_weight_gap": 0.008213,
+        "gross_exposure_gap": 0.006046
       }
     }
   ],

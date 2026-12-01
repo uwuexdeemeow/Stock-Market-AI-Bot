@@ -63,3 +63,4 @@ schema_version,run_id,generated_at,status,reason_code,market_open,planned_orders
 2,github-45640223303,2026-11-25T15:01:30+00:00,no_action,holding_until_next_scheduled_rebalance,1.0,0,0,0,0,0,0,0,0,{},[],,0.0,False,[],
 2,github-46020945511,2026-11-27T15:01:24+00:00,no_action,holding_until_next_scheduled_rebalance,1.0,0,0,0,0,0,0,0,0,{},[],,0.0,False,[],
 2,github-46445235839,2026-11-30T15:01:22+00:00,no_action,holding_until_next_scheduled_rebalance,1.0,0,0,0,0,0,0,0,0,{},[],,0.0,False,[],
+2,github-46673898123,2026-12-01T15:01:49+00:00,partial_execution,orders_partially_completed,,2,2,2,1,1,0,0,0,"{""fail_count"": 0, ""score"": 95.0, ""status"": ""warning"", ""warning_count"": 1}",[],"{""26539f8a-e913-4a17-a423-979979b960b1"": ""new"", ""5f56f873-a240-4063-88b4-53367f1820b8"": ""filled""}",0.5,False,"[{""order_id"": ""26539f8a-e913-4a17-a423-979979b960b1"", ""reason"": ""stage2_quote_cap"", ""side"": ""buy"", ""status"": ""new"", ""ticker"": ""BIL""}]",iex

@@ -2,39 +2,39 @@
   "stage_attempt_counts": {
     "complete": true,
     "population": "submitted_child_attempts",
-    "start": "2026-10-31T22:15:52.000124+00:00",
-    "end": "2026-11-30T22:15:51.927551+00:00",
+    "start": "2026-11-01T15:01:50.614375+00:00",
+    "end": "2026-12-01T15:01:50.558930+00:00",
     "stages": {
       "stage1": {
-        "orders": 4,
-        "filled_orders": 2,
-        "any_filled_orders": 2,
+        "orders": 6,
+        "filled_orders": 3,
+        "any_filled_orders": 3,
         "fill_rate": 0.5,
         "any_fill_rate": 0.5
       },
       "stage2": {
-        "orders": 2,
+        "orders": 3,
         "filled_orders": 2,
         "any_filled_orders": 2,
-        "fill_rate": 1.0,
-        "any_fill_rate": 1.0
+        "fill_rate": 0.6666666666666666,
+        "any_fill_rate": 0.6666666666666666
       }
     }
   },
   "schema_version": 3,
-  "generated_at": "2026-11-30T22:15:51+00:00",
-  "measurement_cutoff_60m": "2026-11-30T21:15:51+00:00",
+  "generated_at": "2026-12-01T15:01:50+00:00",
+  "measurement_cutoff_60m": "2026-12-01T14:01:50+00:00",
   "source": "alpaca_api",
   "api_order_limit": 100,
   "lookback_orders": 100,
   "lookback_days": 30,
   "summary": {
-    "orders_seen": 4,
+    "orders_seen": 5,
     "orders_analyzed": 4,
-    "eligible_orders": 4,
-    "slippage_eligible_orders": 4,
+    "eligible_orders": 5,
+    "slippage_eligible_orders": 5,
     "slippage_measured_orders": 4,
-    "slippage_coverage_rate": 1.0,
+    "slippage_coverage_rate": 0.8,
     "avg_slippage_bps": 6.69,
     "median_slippage_bps": 6.65,
     "slippage_bad_threshold_bps": 2.0,
@@ -66,12 +66,12 @@
   },
   "segments": {
     "all_orders": {
-      "orders_seen": 4,
+      "orders_seen": 5,
       "orders_analyzed": 4,
-      "eligible_orders": 4,
-      "slippage_eligible_orders": 4,
+      "eligible_orders": 5,
+      "slippage_eligible_orders": 5,
       "slippage_measured_orders": 4,
-      "slippage_coverage_rate": 1.0,
+      "slippage_coverage_rate": 0.8,
       "avg_slippage_bps": 6.69,
       "median_slippage_bps": 6.65,
       "slippage_bad_threshold_bps": 2.0,
@@ -102,12 +102,12 @@
       "max_worst_adverse_60m_bps": 184.22
     },
     "rebalance_orders": {
-      "orders_seen": 4,
+      "orders_seen": 5,
       "orders_analyzed": 4,
-      "eligible_orders": 4,
-      "slippage_eligible_orders": 4,
+      "eligible_orders": 5,
+      "slippage_eligible_orders": 5,
       "slippage_measured_orders": 4,
-      "slippage_coverage_rate": 1.0,
+      "slippage_coverage_rate": 0.8,
       "avg_slippage_bps": 6.69,
       "median_slippage_bps": 6.65,
       "slippage_bad_threshold_bps": 2.0,
@@ -174,12 +174,12 @@
       "max_worst_adverse_60m_bps": null
     },
     "limit_orders": {
-      "orders_seen": 4,
+      "orders_seen": 5,
       "orders_analyzed": 4,
-      "eligible_orders": 4,
-      "slippage_eligible_orders": 4,
+      "eligible_orders": 5,
+      "slippage_eligible_orders": 5,
       "slippage_measured_orders": 4,
-      "slippage_coverage_rate": 1.0,
+      "slippage_coverage_rate": 0.8,
       "avg_slippage_bps": 6.69,
       "median_slippage_bps": 6.65,
       "slippage_bad_threshold_bps": 2.0,
@@ -329,7 +329,7 @@
       "symbol": "QQQ",
       "orders": 1,
       "rebalance_orders": 1,
-      "orders_seen": 1,
+      "orders_seen": 2,
       "sample_ready": false,
       "avg_slippage_bps": 1.63,
       "bad_slippage_rate": 0.0,
@@ -341,6 +341,39 @@
     }
   ],
   "orders": [
+    {
+      "order_id": "5f56f873-a240-4063-88b4-53367f1820b8",
+      "filled_at": "2026-12-01T15:01:28+00:00",
+      "symbol": "QQQ",
+      "side": "sell",
+      "order_type": "limit",
+      "client_order_id": "20261201_QQQ_sell_51-a1",
+      "filled_qty": 51.0,
+      "fill_price": 664.74,
+      "fill_minute_vwap": null,
+      "slippage_bps": null,
+      "adverse_5m_bps": null,
+      "adverse_15m_bps": null,
+      "adverse_30m_bps": null,
+      "adverse_60m_bps": null,
+      "worst_adverse_60m_bps": null,
+      "best_favorable_60m_bps": null,
+      "arrival_mid": 664.625,
+      "arrival_quote_timestamp": "2026-12-01T15:01:18.549410+00:00",
+      "arrival_feed": "iex",
+      "fill_latency_seconds": 2.272926,
+      "quote_age_seconds": 8.116677,
+      "arrival_shortfall_bps": -1.730299040812625,
+      "original_requested_quantity": 51.0,
+      "arrival_spread_bps": 6.770735377093029,
+      "spread_bucket": "0-10bps",
+      "liquidity_bucket": "unknown",
+      "size_bucket": "over10k",
+      "session": "2026-12-01",
+      "parent_client_order_id": "20261201_QQQ_sell_51",
+      "execution_stage": "stage1",
+      "parent_order_id": "20261201_QQQ_sell_51"
+    },
     {
       "order_id": "e6b29d78-5a1c-4b6d-9759-5859bf13f405",
       "filled_at": "2026-11-02T15:02:19+00:00",
@@ -479,7 +512,7 @@
   "measurement_sample_complete": true,
   "arrival_implementation_shortfall": {
     "complete": true,
-    "matched_fills": 4,
+    "matched_fills": 5,
     "missing_arrival_fills": 0,
     "groups": {
       "side": {
@@ -489,16 +522,16 @@
           "p95_bps": 1.8724433945949137
         },
         "sell": {
-          "count": 3,
-          "median_bps": 14.32850315427281,
-          "p95_bps": 32.425720304128156
+          "count": 4,
+          "median_bps": 6.2991020567304545,
+          "p95_bps": 31.420319351358412
         }
       },
       "execution_stage": {
         "stage1": {
-          "count": 2,
-          "median_bps": -1.4966750386491423,
-          "p95_bps": 1.5355315512705079
+          "count": 3,
+          "median_bps": -1.7302990408119001,
+          "p95_bps": 1.5121691510542319
         },
         "stage2": {
           "count": 2,
@@ -508,9 +541,9 @@
       },
       "spread_bucket": {
         "0-10bps": {
-          "count": 1,
-          "median_bps": 1.8724433945949137,
-          "p95_bps": 1.8724433945949137
+          "count": 2,
+          "median_bps": 0.0710721768915068,
+          "p95_bps": 1.6923062728245728
         },
         "10-35bps": {
           "count": 1,
@@ -525,9 +558,9 @@
       },
       "liquidity_bucket": {
         "unknown": {
-          "count": 4,
-          "median_bps": 8.100473274433861,
-          "p95_bps": 31.420319351358412
+          "count": 5,
+          "median_bps": 1.8724433945949137,
+          "p95_bps": 30.414918398588675
         }
       },
       "size_bucket": {
@@ -537,9 +570,9 @@
           "p95_bps": 34.43652220966764
         },
         "over10k": {
-          "count": 3,
-          "median_bps": 1.8724433945949137,
-          "p95_bps": 13.082897178305018
+          "count": 4,
+          "median_bps": 0.0710721768915068,
+          "p95_bps": 12.46009419032112
         }
       },
       "session": {
@@ -547,10 +580,49 @@
           "count": 4,
           "median_bps": 8.100473274433861,
           "p95_bps": 31.420319351358412
+        },
+        "2026-12-01": {
+          "count": 1,
+          "median_bps": -1.7302990408119001,
+          "p95_bps": -1.7302990408119001
         }
       }
     },
     "fills": [
+      {
+        "order_id": "5f56f873-a240-4063-88b4-53367f1820b8",
+        "filled_at": "2026-12-01T15:01:28+00:00",
+        "symbol": "QQQ",
+        "side": "sell",
+        "order_type": "limit",
+        "client_order_id": "20261201_QQQ_sell_51-a1",
+        "filled_qty": 51.0,
+        "fill_price": 664.74,
+        "fill_minute_vwap": NaN,
+        "slippage_bps": NaN,
+        "adverse_5m_bps": NaN,
+        "adverse_15m_bps": NaN,
+        "adverse_30m_bps": NaN,
+        "adverse_60m_bps": NaN,
+        "worst_adverse_60m_bps": NaN,
+        "best_favorable_60m_bps": NaN,
+        "arrival_mid": 664.625,
+        "arrival_quote_timestamp": "2026-12-01T15:01:18.549410+00:00",
+        "arrival_feed": "iex",
+        "fill_latency_seconds": 2.272926,
+        "quote_age_seconds": 8.116677,
+        "arrival_shortfall_bps": -1.730299040812625,
+        "original_requested_quantity": 51.0,
+        "arrival_spread_bps": 6.770735377093029,
+        "spread_bucket": "0-10bps",
+        "liquidity_bucket": "unknown",
+        "size_bucket": "over10k",
+        "session": "2026-12-01",
+        "parent_client_order_id": "20261201_QQQ_sell_51",
+        "execution_stage": "stage1",
+        "parent_order_id": "20261201_QQQ_sell_51",
+        "shortfall_bps": -1.7302990408119001
+      },
       {
         "order_id": "e6b29d78-5a1c-4b6d-9759-5859bf13f405",
         "filled_at": "2026-11-02T15:02:19+00:00",
@@ -691,8 +763,8 @@
   },
   "parent_execution": {
     "complete": false,
-    "parent_count": 4,
-    "child_order_count": 6,
+    "parent_count": 6,
+    "child_order_count": 9,
     "parents": [
       {
         "parent_order_id": "20261102_AMAT_sell_35",
@@ -739,6 +811,30 @@
         "quantity_complete": true,
         "opportunity_cost_dollars": null,
         "opportunity_cost_complete": false,
+        "canceled_children": 0,
+        "filled_children": 1
+      },
+      {
+        "parent_order_id": "20261201_BIL_buy_374",
+        "child_orders": 2,
+        "filled_quantity": 0.0,
+        "original_requested_quantity": 383.0,
+        "unfilled_quantity": 383.0,
+        "quantity_complete": true,
+        "opportunity_cost_dollars": null,
+        "opportunity_cost_complete": false,
+        "canceled_children": 1,
+        "filled_children": 0
+      },
+      {
+        "parent_order_id": "20261201_QQQ_sell_51",
+        "child_orders": 1,
+        "filled_quantity": 51.0,
+        "original_requested_quantity": 51.0,
+        "unfilled_quantity": 0.0,
+        "quantity_complete": true,
+        "opportunity_cost_dollars": 0.0,
+        "opportunity_cost_complete": true,
         "canceled_children": 0,
         "filled_children": 1
       }

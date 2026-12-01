@@ -1,7 +1,7 @@
 {
   "schema_version": 3,
-  "generated_at": "2026-11-30T22:15:53+00:00",
-  "measurement_cutoff_60m": "2026-11-30T21:15:53.697428+00:00",
+  "generated_at": "2026-12-01T15:01:59+00:00",
+  "measurement_cutoff_60m": "2026-12-01T14:01:59.446698+00:00",
   "status": "collecting",
   "score": 75.0,
   "decision_eligible": false,
@@ -9,36 +9,36 @@
     "slippage_sample_4_below_20",
     "adverse_15m_sample_4_below_20",
     "adverse_60m_sample_4_below_20",
-    "rebalance_sessions_1_below_3"
+    "rebalance_sessions_2_below_3"
   ],
   "lookback_days": 30,
   "summary": {
-    "paper_log_rows": 4,
+    "paper_log_rows": 6,
     "unmatched_broker_fill_count": 0,
     "unmatched_broker_fill_ids": [],
-    "accepted_orders": 4,
-    "filled_orders": 4,
-    "any_filled_orders": 4,
+    "accepted_orders": 6,
+    "filled_orders": 5,
+    "any_filled_orders": 5,
     "skipped_orders": 0,
-    "fill_rate": 1.0,
-    "complete_fill_rate": 1.0,
-    "any_fill_rate": 1.0,
+    "fill_rate": 0.8333,
+    "complete_fill_rate": 0.8333,
+    "any_fill_rate": 0.8333,
     "partially_filled_orders": 0,
-    "open_orders": 0,
+    "open_orders": 1,
     "canceled_unfilled_orders": 0,
     "duplicate_logical_orders": 0,
     "duplicate_child_attempts": 0,
-    "child_attempts": 6,
+    "child_attempts": 9,
     "unclassifiable_order_rows": 0,
     "unclassifiable_logical_orders": 0,
     "skipped_rate": 0.0,
-    "orders_seen": 4,
-    "eligible_orders": 4,
+    "orders_seen": 5,
+    "eligible_orders": 5,
     "measured_slippage_count": 4,
-    "slippage_eligible_orders": 4,
+    "slippage_eligible_orders": 5,
     "slippage_measured_orders": 4,
-    "slippage_coverage_rate": 1.0,
-    "trading_sessions": 1,
+    "slippage_coverage_rate": 0.8,
+    "trading_sessions": 2,
     "avg_slippage_bps": 6.69,
     "median_slippage_bps": 6.65,
     "p75_slippage_bps": 10.293,
@@ -71,11 +71,11 @@
     "limit_vs_market_delta_bps": null,
     "source": "alpaca_api",
     "latest_run_coverage": {
-      "run_date_new_york": "2026-11-02",
-      "eligible_orders": 4,
-      "slippage_measured_orders": 4,
-      "adverse_15m_measured_orders": 4,
-      "adverse_60m_measured_orders": 4
+      "run_date_new_york": "2026-12-01",
+      "eligible_orders": 1,
+      "slippage_measured_orders": 0,
+      "adverse_15m_measured_orders": 0,
+      "adverse_60m_measured_orders": 0
     },
     "slippage_delta_vs_prior_scorecard_bps": 0.0
   },
@@ -84,7 +84,7 @@
     "measured_rebalance_fills": 4,
     "minimum_rebalance_fills": 20,
     "minimum_definitive_fills": 20,
-    "rebalance_sessions": 1,
+    "rebalance_sessions": 2,
     "minimum_rebalance_sessions": 3
   },
   "protective_stops": {
@@ -255,7 +255,11 @@
         "worst_bps": 11.83
       }
     ],
-    "missing_measurement_reasons": {},
+    "missing_measurement_reasons": {
+      "missing_reference_or_fill_price": 1,
+      "adverse_15m_bps_not_observed": 1,
+      "adverse_60m_bps_not_observed": 1
+    },
     "note": "Diagnostics are observation-only and do not tune live order parameters."
   },
   "calibration_advisory": {
@@ -267,38 +271,38 @@
   },
   "stage_comparison": {
     "stage1": {
-      "orders": 4,
-      "filled_orders": 2,
-      "any_filled_orders": 2,
+      "orders": 6,
+      "filled_orders": 3,
+      "any_filled_orders": 3,
       "measured_fills": 2,
       "fill_rate": 0.5,
       "fill_rate_reason": "complete_submission_population",
       "avg_slippage_bps": 2.575,
       "median_slippage_bps": 2.575,
       "material_bad_rate": 0.5,
-      "avg_fill_latency_seconds": 0.61,
+      "avg_fill_latency_seconds": 1.16,
       "source": "alpaca_api_child_fills",
       "any_fill_rate": 0.5,
       "denominator_population": "submitted_child_attempts",
-      "denominator_start": "2026-10-31T22:15:52.000124+00:00",
-      "denominator_end": "2026-11-30T22:15:51.927551+00:00"
+      "denominator_start": "2026-11-01T15:01:50.614375+00:00",
+      "denominator_end": "2026-12-01T15:01:50.558930+00:00"
     },
     "stage2": {
-      "orders": 2,
+      "orders": 3,
       "filled_orders": 2,
       "any_filled_orders": 2,
       "measured_fills": 2,
-      "fill_rate": 1.0,
+      "fill_rate": 0.6666666666666666,
       "fill_rate_reason": "complete_submission_population",
       "avg_slippage_bps": 10.805,
       "median_slippage_bps": 10.805,
       "material_bad_rate": 1.0,
       "avg_fill_latency_seconds": 3.81,
       "source": "alpaca_api_child_fills",
-      "any_fill_rate": 1.0,
+      "any_fill_rate": 0.6666666666666666,
       "denominator_population": "submitted_child_attempts",
-      "denominator_start": "2026-10-31T22:15:52.000124+00:00",
-      "denominator_end": "2026-11-30T22:15:51.927551+00:00"
+      "denominator_start": "2026-11-01T15:01:50.614375+00:00",
+      "denominator_end": "2026-12-01T15:01:50.558930+00:00"
     }
   },
   "throttle": {
@@ -331,7 +335,7 @@
     {
       "name": "fill_rate",
       "status": "pass",
-      "value": 1.0,
+      "value": 0.8333,
       "threshold": 0.8,
       "operator": ">=",
       "reason": "ok"
@@ -370,13 +374,13 @@
     "previous_scorecard": "/home/runner/work/Stock-Market-AI-Bot/Stock-Market-AI-Bot/signals/alpaca_execution_scorecard.json"
   },
   "run_context": {
-    "run_id": "post-market-46525165900-1",
-    "generated_at": "2026-11-30T22:15:53+00:00",
+    "run_id": "github-46673898123",
+    "generated_at": "2026-12-01T15:01:59+00:00",
     "signal_as_of": "",
     "git_commit": "063df3649c0a8eae691bd3529b1f66884c76b605",
     "configuration_fingerprint": "b01948461268ec351522a923110cbab787659ad31c61f80245be679dc59191e5",
     "paper_version_fingerprint": "ab8318d410e24970b01ff257598d15a2820c37e3c8f6cd3f9bf290fec9a5c5d3",
     "paper_account_hash": "53467e021997593c"
   },
-  "run_id": "post-market-46525165900-1"
+  "run_id": "github-46673898123"
 }

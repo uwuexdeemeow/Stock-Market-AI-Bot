@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T15:01:16+00:00",
+  "generated_at": "2026-12-01T15:01:13+00:00",
   "ok": true,
   "refresh": true,
   "force": true,
@@ -9,7 +9,7 @@
       "ok": true,
       "issues": [],
       "rows": 6886,
-      "latest_date": "2026-11-27",
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     },
@@ -18,7 +18,7 @@
       "ok": true,
       "issues": [],
       "rows": 6886,
-      "latest_date": "2026-11-27",
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     },
@@ -26,8 +26,8 @@
       "symbol": "TQQQ",
       "ok": true,
       "issues": [],
-      "rows": 4225,
-      "latest_date": "2026-11-27",
+      "rows": 4226,
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     },
@@ -35,8 +35,8 @@
       "symbol": "BIL",
       "ok": true,
       "issues": [],
-      "rows": 4907,
-      "latest_date": "2026-11-27",
+      "rows": 4908,
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     },
@@ -44,8 +44,8 @@
       "symbol": "IEF",
       "ok": true,
       "issues": [],
-      "rows": 6123,
-      "latest_date": "2026-11-27",
+      "rows": 6124,
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     },
@@ -53,8 +53,8 @@
       "symbol": "GLD",
       "ok": true,
       "issues": [],
-      "rows": 5541,
-      "latest_date": "2026-11-27",
+      "rows": 5542,
+      "latest_date": "2026-11-30",
       "age_business_days": 0,
       "refreshed": true
     }

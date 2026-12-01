@@ -1,16 +1,16 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-11-30T22:15:54+00:00",
-  "source_generated_at": "2026-11-30T22:15:51+00:00",
+  "generated_at": "2026-12-01T15:01:59+00:00",
+  "source_generated_at": "2026-12-01T15:01:50+00:00",
   "status": "collecting",
-  "sample_count": 4,
+  "sample_count": 5,
   "minimum_sample_count": 20,
-  "recommended_one_way_slippage_bps": 19.3555,
+  "recommended_one_way_slippage_bps": 14.3285,
   "configured_floor_bps": 10.0,
   "cost_measure": "arrival_shortfall_bps_with_fill_minute_fallback",
-  "arrival_shortfall_samples": 4,
+  "arrival_shortfall_samples": 5,
   "fill_minute_fallback_samples": 0,
-  "all_fill_count": 4,
+  "all_fill_count": 5,
   "segments": [
     {
       "side": "buy",
@@ -31,6 +31,15 @@
       "median_slippage_bps": 9.78,
       "p75_slippage_bps": 10.805,
       "mean_slippage_bps": 8.3767
+    },
+    {
+      "side": "sell",
+      "order_type": "limit",
+      "liquidity_bucket": "unknown",
+      "median_notional": 33901.74,
+      "samples": 0,
+      "median_slippage_bps": null,
+      "p75_slippage_bps": null
     }
   ]
 }

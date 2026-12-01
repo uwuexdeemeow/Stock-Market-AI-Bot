@@ -1,19 +1,19 @@
 {
-  "checked_at": "2026-11-30T15:01:18+00:00",
+  "checked_at": "2026-12-01T15:01:14+00:00",
   "all_healthy": true,
   "down_brokers": [],
   "brokers": {
     "alpaca": {
       "broker": "alpaca",
       "healthy": true,
-      "equity": 97263.36,
-      "buying_power": 273386.2,
+      "equity": 98564.3,
+      "buying_power": 277028.82,
       "account_status": "ACTIVE",
       "trading_blocked": false,
       "market_open": true,
-      "latency_ms": 343.2,
+      "latency_ms": 308.7,
       "error": null,
-      "checked_at": "2026-11-30T15:01:18+00:00"
+      "checked_at": "2026-12-01T15:01:14+00:00"
     }
   }
 }

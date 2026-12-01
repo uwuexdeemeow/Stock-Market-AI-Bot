@@ -1,0 +1,176 @@
+{
+  "timestamp": "2026-12-01T15:01:13.889728",
+  "run_id": "github-46673898123",
+  "mode": "daily_run",
+  "steps_total": 18,
+  "steps_ok": 17,
+  "steps_no_action": 0,
+  "steps_failed": 1,
+  "total_elapsed_seconds": 50.0,
+  "results": [
+    {
+      "name": "fill_monitor",
+      "status": "ok",
+      "elapsed": 0.4
+    },
+    {
+      "name": "broker_health",
+      "status": "ok",
+      "elapsed": 0.7
+    },
+    {
+      "name": "alpaca_pre_signal_status",
+      "status": "ok",
+      "elapsed": 1.2
+    },
+    {
+      "name": "v_rule_signal",
+      "status": "ok",
+      "elapsed": 0.7
+    },
+    {
+      "name": "regime_monitor",
+      "status": "ok",
+      "elapsed": 0.4
+    },
+    {
+      "name": "alpaca_submit",
+      "status": "failed",
+      "exit_code": 3,
+      "elapsed": 32.6,
+      "stderr_tail": "",
+      "execution_outcome": {
+        "schema_version": 2,
+        "run_id": "github-46673898123",
+        "generated_at": "2026-12-01T15:01:49+00:00",
+        "status": "partial_execution",
+        "reason_code": "orders_partially_completed",
+        "market_open": null,
+        "planned_orders": 2,
+        "submitted_orders": 2,
+        "accepted_orders": 2,
+        "filled_orders": 1,
+        "open_orders": 1,
+        "skipped_orders": 0,
+        "rejected_orders": 0,
+        "failed_orders": 0,
+        "completion_ratio": 0.5,
+        "recovery_eligible": false,
+        "unresolved_orders": [
+          {
+            "ticker": "BIL",
+            "side": "buy",
+            "order_id": "26539f8a-e913-4a17-a423-979979b960b1",
+            "status": "new",
+            "reason": "stage2_quote_cap"
+          }
+        ],
+        "quote_feed": "iex",
+        "account_alignment": {
+          "status": "warning",
+          "score": 95.0,
+          "fail_count": 0,
+          "warning_count": 1
+        },
+        "errors": [],
+        "order_statuses": {
+          "5f56f873-a240-4063-88b4-53367f1820b8": "filled",
+          "26539f8a-e913-4a17-a423-979979b960b1": "new"
+        }
+      }
+    },
+    {
+      "name": "alpaca_reconcile",
+      "status": "ok",
+      "elapsed": 1.1,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "alpaca_execution_guard",
+      "status": "ok",
+      "elapsed": 0.8,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "broker_truth",
+      "status": "ok",
+      "elapsed": 5.9,
+      "alignment": {
+        "status": "pass",
+        "passed": true,
+        "reason": "ok",
+        "comparable_tickers": 4,
+        "maximum_target_weight_gap": 0.008213,
+        "current_gross_exposure": 0.993954,
+        "target_gross_exposure": 1.0,
+        "gross_exposure_gap": 0.006046,
+        "weight_tolerance": 0.02,
+        "gross_exposure_tolerance": 0.05,
+        "weight_gap_enforced": true,
+        "active_rebalance_order_count": 0,
+        "waited_seconds": 5.354,
+        "rebalance_calendar": {
+          "hold_day": false,
+          "reason": "rebalanced_in_this_run",
+          "signal_period": "2026-11-30",
+          "recorded_period": "2026-11-30"
+        }
+      },
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "alpaca_paper_health",
+      "status": "ok",
+      "elapsed": 1.5,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "alpaca_execution_scorecard",
+      "status": "ok",
+      "elapsed": 0.5,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "execution_cost_calibration",
+      "status": "ok",
+      "elapsed": 0.4,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "alpaca_gauntlet",
+      "status": "ok",
+      "elapsed": 0.7,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "paper_validation_epoch",
+      "status": "ok",
+      "elapsed": 0.8,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "monitor_heartbeat",
+      "status": "ok",
+      "elapsed": 0.4,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "canonical_paper_readiness",
+      "status": "ok",
+      "elapsed": 1.4,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "paper_evidence_manifest",
+      "status": "ok",
+      "elapsed": 0.4,
+      "upstream_blocked_by": "alpaca_submit"
+    },
+    {
+      "name": "log_cleanup",
+      "status": "ok",
+      "elapsed": 0.1,
+      "upstream_blocked_by": "alpaca_submit"
+    }
+  ]
+}
