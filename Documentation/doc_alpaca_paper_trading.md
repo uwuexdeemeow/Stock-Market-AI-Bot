@@ -305,6 +305,16 @@ includes a completion ratio, unresolved orders, quote feed, and whether one
 bounded recovery is safe. A CSV journal keeps one row per run, and
 deterministic Alpaca client order IDs stop a retry from creating a duplicate.
 
+**Final fill wait (2026-12-02).** Before judging a run, the bot now waits up to
+60 seconds (`ALPACA_SUBMIT_FINAL_WAIT_SECONDS`) for orders that are still open.
+It stops waiting as soon as all of them are finished. It only reads order
+status; it sends and changes no orders. It does not wait when the run already
+has a skipped, failed or protection problem. Why: on 2026-12-01 the repriced
+BIL buy filled seconds after the verdict, so a successful rebalance showed as a
+red run (exit code 3). An order still open after the wait is still reported as
+`partial_execution`. The same daily run's reconcile step then writes `filled`
+into the trade log.
+
 **Sending an order after a timeout (2026-10-25).** Every order now carries a
 client order ID. Stops and guard exits used to have none; they now get a
 random `auto_…` one. If sending an order fails with a temporary error (a

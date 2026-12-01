@@ -270,6 +270,16 @@ def _finalize_submit_outcome(
     accepted_ids = [oid for oid in order_ids if not str(oid).startswith(("ERROR", "SKIPPED"))]
     skipped_count = sum(str(oid).startswith("SKIPPED") for oid in order_ids)
     failed_count = sum(str(oid).startswith("ERROR") for oid in order_ids)
+    # PLAIN ENGLISH: if nothing else has already gone wrong, wait a short, fixed
+    # time for open orders to fill.  This sends and changes no orders; it only
+    # reads their status.  It returns early once every order is finished.
+    if accepted_ids and len(accepted_ids) == len(order_ids) and not post_trade_errors:
+        wait_for_order_fills(
+            broker,
+            accepted_ids,
+            timeout_seconds=SUBMIT_FINAL_WAIT_SECONDS,
+            poll_seconds=BUY_FILL_POLL_SECONDS,
+        )
     statuses = {oid: _order_status(broker, oid) for oid in accepted_ids}
     filled_count = sum(status == "filled" for status in statuses.values())
     rejected_count = sum(status in {"rejected", "canceled", "expired"} for status in statuses.values())
@@ -466,6 +476,10 @@ SELL_FILL_WAIT_SECONDS = float(os.environ.get("ALPACA_SELL_FILL_WAIT_SECONDS", "
 SELL_FILL_POLL_SECONDS = float(os.environ.get("ALPACA_SELL_FILL_POLL_SECONDS", "2"))
 BUY_FILL_WAIT_SECONDS = float(os.environ.get("ALPACA_BUY_FILL_WAIT_SECONDS", "20"))
 BUY_FILL_POLL_SECONDS = float(os.environ.get("ALPACA_BUY_FILL_POLL_SECONDS", "2"))
+# PLAIN ENGLISH: how long to give still-open orders before the submit run
+# decides whether it succeeded.  The second-stage (repriced) limit order is sent
+# without waiting, and on 2026-12-01 it filled a few seconds after the verdict.
+SUBMIT_FINAL_WAIT_SECONDS = float(os.environ.get("ALPACA_SUBMIT_FINAL_WAIT_SECONDS", "60"))
 MARGIN_WARN_GROSS = float(os.environ.get("ALPACA_MARGIN_WARN_GROSS", "1.02"))
 TQQQ_FAST_DD_FAIL_CLOSED = os.environ.get("TQQQ_FAST_DD_FAIL_CLOSED", "1").strip().lower() in {
     "true", "1", "yes", "y", "on"

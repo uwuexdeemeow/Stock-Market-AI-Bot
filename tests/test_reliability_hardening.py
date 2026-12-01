@@ -539,3 +539,63 @@ def test_post_trade_protection_failure_cannot_report_green(tmp_path, monkeypatch
     assert outcome["reason_code"] == "post_trade_protection_incomplete"
     assert outcome["recovery_eligible"] is False
     assert outcome["errors"] == ["core_stop:SPY:broker rejected stop"]
+
+
+def _fake_broker_clock(tmp_path, monkeypatch, fills_after_seconds):
+    """Fake time plus one order that turns 'filled' after some seconds.
+
+    PLAIN ENGLISH: no real waiting happens.  "Sleeping" only moves the fake
+    clock forward, so the test is instant.  Returns the clock.
+    """
+    clock = {"now": 0.0}
+    monkeypatch.setattr(alpaca.time, "time", lambda: clock["now"])
+    monkeypatch.setattr(
+        alpaca.time, "sleep", lambda seconds: clock.update(now=clock["now"] + seconds)
+    )
+    monkeypatch.setattr(alpaca, "SUBMIT_OUTCOME_FILE", tmp_path / "outcome.json")
+    monkeypatch.setattr(alpaca, "SUBMIT_OUTCOME_JOURNAL_FILE", tmp_path / "outcomes.csv")
+    monkeypatch.setattr(alpaca, "update_rebalance_state", lambda *_args, **_kwargs: {})
+    monkeypatch.setattr(
+        alpaca,
+        "_write_broker_truth_gate_report",
+        lambda: {"status": "pass", "summary": {"fail_count": 0, "warning_count": 0}},
+    )
+    monkeypatch.setattr(
+        alpaca,
+        "_order_status",
+        lambda _broker, _oid: "filled" if clock["now"] >= fills_after_seconds else "new",
+    )
+    return clock
+
+
+def test_order_that_fills_shortly_after_submit_reports_executed(tmp_path, monkeypatch):
+    """2026-12-01: the BIL reprice filled seconds after the verdict, run went red."""
+    _fake_broker_clock(tmp_path, monkeypatch, fills_after_seconds=25)
+
+    alpaca._begin_submit_outcome()
+    outcome = alpaca._finalize_submit_outcome(
+        object(),
+        planned_count=1,
+        order_ids=["stage2-order"],
+        orders=[{"ticker": "BIL", "side": "buy"}],
+    )
+
+    assert outcome["status"] == "executed"
+    assert outcome["open_orders"] == 0
+
+
+def test_order_still_open_after_the_final_wait_stays_partial(tmp_path, monkeypatch):
+    """The wait is bounded, and an order that never fills is still not green."""
+    clock = _fake_broker_clock(tmp_path, monkeypatch, fills_after_seconds=10_000)
+
+    alpaca._begin_submit_outcome()
+    outcome = alpaca._finalize_submit_outcome(
+        object(),
+        planned_count=1,
+        order_ids=["stage2-order"],
+        orders=[{"ticker": "BIL", "side": "buy"}],
+    )
+
+    assert outcome["status"] == "partial_execution"
+    assert outcome["open_orders"] == 1
+    assert 60 <= clock["now"] <= 70
