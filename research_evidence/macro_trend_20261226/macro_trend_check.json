@@ -1,0 +1,570 @@
+{
+  "hypothesis": "H-macro-trend",
+  "research_only": true,
+  "approves_trading": false,
+  "decision_window": [
+    "2008-01-02",
+    "2022-12-30"
+  ],
+  "latest_common_date": "2026-12-24",
+  "sha256": {
+    "QQQ": "b529de1564df698e3621c9239ef993b49bc3dc8a8c8ff611458a24358dc8dd9f",
+    "TLT": "b48d17b27b4c6ad96b227ac2abd41ebbacc3ee7d006f5de7beb765244d22bafe",
+    "GLD": "ba942a8fe11bc5aebf6a0b3ca279efc1721d23c33e4d964309f965d6b3c8499b",
+    "DBC": "2c972aceb9045f693fa75592d88a18ca9f50646a4699b98f8abb220055106184",
+    "UUP": "c5d78661303503b0bd4455f88050ca9870d4db2b9159ea3a7971393f7bb9de97",
+    "BIL": "e3dd18dc244ca6de4ea3b4fc01a746899175858274cf9c40c2d58bd594055a02"
+  },
+  "decision": {
+    "V": {
+      "cagr_pct": 11.404,
+      "sharpe": 0.648,
+      "max_drawdown_pct": -32.94,
+      "total_return_pct": 404.86,
+      "turnover_per_year": 1.13,
+      "avg_weights": {
+        "QQQ": 0.891,
+        "TLT": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.109
+      }
+    },
+    "M": {
+      "cagr_pct": 8.227,
+      "sharpe": 0.809,
+      "max_drawdown_pct": -25.11,
+      "total_return_pct": 227.18,
+      "turnover_per_year": 0.99,
+      "avg_weights": {
+        "QQQ": 0.287,
+        "TLT": 0.375,
+        "GLD": 0.339,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.0
+      }
+    },
+    "B_QQQ": {
+      "cagr_pct": 12.595,
+      "sharpe": 0.614,
+      "max_drawdown_pct": -49.4,
+      "total_return_pct": 492.12,
+      "turnover_per_year": 0.07,
+      "avg_weights": {
+        "QQQ": 1.0,
+        "TLT": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.0
+      }
+    },
+    "MT": {
+      "cagr_pct": 4.413,
+      "sharpe": 0.751,
+      "max_drawdown_pct": -11.02,
+      "total_return_pct": 91.08,
+      "turnover_per_year": 3.53,
+      "avg_weights": {
+        "QQQ": 0.118,
+        "TLT": 0.113,
+        "GLD": 0.102,
+        "DBC": 0.076,
+        "UUP": 0.2,
+        "BIL": 0.391
+      }
+    },
+    "MTV": {
+      "cagr_pct": 7.34,
+      "sharpe": 0.747,
+      "max_drawdown_pct": -19.81,
+      "total_return_pct": 189.2,
+      "turnover_per_year": 4.76,
+      "avg_weights": {
+        "QQQ": 0.223,
+        "TLT": 0.17,
+        "GLD": 0.163,
+        "DBC": 0.134,
+        "UUP": 0.304,
+        "BIL": 0.006
+      }
+    }
+  },
+  "stress": {
+    "V": {
+      "cagr_pct": 10.848,
+      "sharpe": 0.621,
+      "max_drawdown_pct": -33.18,
+      "total_return_pct": 368.37,
+      "turnover_per_year": 1.14,
+      "avg_weights": {
+        "QQQ": 0.891,
+        "TLT": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.109
+      }
+    },
+    "M": {
+      "cagr_pct": 8.029,
+      "sharpe": 0.791,
+      "max_drawdown_pct": -25.18,
+      "total_return_pct": 218.3,
+      "turnover_per_year": 0.99,
+      "avg_weights": {
+        "QQQ": 0.287,
+        "TLT": 0.374,
+        "GLD": 0.338,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.0
+      }
+    },
+    "B_QQQ": {
+      "cagr_pct": 12.58,
+      "sharpe": 0.614,
+      "max_drawdown_pct": -49.4,
+      "total_return_pct": 490.94,
+      "turnover_per_year": 0.07,
+      "avg_weights": {
+        "QQQ": 1.0,
+        "TLT": 0.0,
+        "GLD": 0.0,
+        "DBC": 0.0,
+        "UUP": 0.0,
+        "BIL": 0.0
+      }
+    },
+    "MT": {
+      "cagr_pct": 3.758,
+      "sharpe": 0.632,
+      "max_drawdown_pct": -13.23,
+      "total_return_pct": 73.87,
+      "turnover_per_year": 3.53,
+      "avg_weights": {
+        "QQQ": 0.118,
+        "TLT": 0.113,
+        "GLD": 0.102,
+        "DBC": 0.076,
+        "UUP": 0.2,
+        "BIL": 0.391
+      }
+    },
+    "MTV": {
+      "cagr_pct": 6.453,
+      "sharpe": 0.657,
+      "max_drawdown_pct": -22.06,
+      "total_return_pct": 155.36,
+      "turnover_per_year": 4.77,
+      "avg_weights": {
+        "QQQ": 0.223,
+        "TLT": 0.17,
+        "GLD": 0.163,
+        "DBC": 0.134,
+        "UUP": 0.304,
+        "BIL": 0.006
+      }
+    }
+  },
+  "subperiods": {
+    "2008_2012": {
+      "V": {
+        "cagr_pct": 6.886,
+        "sharpe": 0.438,
+        "max_drawdown_pct": -32.94,
+        "total_return_pct": 39.48,
+        "turnover_per_year": 1.41,
+        "avg_weights": {
+          "QQQ": 0.846,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.154
+        }
+      },
+      "M": {
+        "cagr_pct": 12.907,
+        "sharpe": 1.207,
+        "max_drawdown_pct": -13.1,
+        "total_return_pct": 83.41,
+        "turnover_per_year": 1.1,
+        "avg_weights": {
+          "QQQ": 0.29,
+          "TLT": 0.388,
+          "GLD": 0.322,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.0
+        }
+      },
+      "B_QQQ": {
+        "cagr_pct": 5.74,
+        "sharpe": 0.343,
+        "max_drawdown_pct": -49.4,
+        "total_return_pct": 32.16,
+        "turnover_per_year": 0.2,
+        "avg_weights": {
+          "QQQ": 1.0,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.0
+        }
+      },
+      "MT": {
+        "cagr_pct": 3.286,
+        "sharpe": 0.459,
+        "max_drawdown_pct": -9.77,
+        "total_return_pct": 17.53,
+        "turnover_per_year": 3.95,
+        "avg_weights": {
+          "QQQ": 0.111,
+          "TLT": 0.146,
+          "GLD": 0.144,
+          "DBC": 0.087,
+          "UUP": 0.149,
+          "BIL": 0.363
+        }
+      },
+      "MTV": {
+        "cagr_pct": 4.887,
+        "sharpe": 0.442,
+        "max_drawdown_pct": -16.35,
+        "total_return_pct": 26.92,
+        "turnover_per_year": 4.84,
+        "avg_weights": {
+          "QQQ": 0.183,
+          "TLT": 0.223,
+          "GLD": 0.241,
+          "DBC": 0.148,
+          "UUP": 0.205,
+          "BIL": 0.0
+        }
+      }
+    },
+    "2013_2017": {
+      "V": {
+        "cagr_pct": 19.215,
+        "sharpe": 1.305,
+        "max_drawdown_pct": -16.45,
+        "total_return_pct": 140.31,
+        "turnover_per_year": 0.5,
+        "avg_weights": {
+          "QQQ": 0.986,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.014
+        }
+      },
+      "M": {
+        "cagr_pct": 6.763,
+        "sharpe": 0.86,
+        "max_drawdown_pct": -10.33,
+        "total_return_pct": 38.6,
+        "turnover_per_year": 1.08,
+        "avg_weights": {
+          "QQQ": 0.331,
+          "TLT": 0.363,
+          "GLD": 0.306,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.0
+        }
+      },
+      "B_QQQ": {
+        "cagr_pct": 19.874,
+        "sharpe": 1.324,
+        "max_drawdown_pct": -16.1,
+        "total_return_pct": 147.0,
+        "turnover_per_year": 0.2,
+        "avg_weights": {
+          "QQQ": 1.0,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.0
+        }
+      },
+      "MT": {
+        "cagr_pct": 3.693,
+        "sharpe": 0.942,
+        "max_drawdown_pct": -5.34,
+        "total_return_pct": 19.83,
+        "turnover_per_year": 3.27,
+        "avg_weights": {
+          "QQQ": 0.155,
+          "TLT": 0.105,
+          "GLD": 0.059,
+          "DBC": 0.061,
+          "UUP": 0.161,
+          "BIL": 0.459
+        }
+      },
+      "MTV": {
+        "cagr_pct": 7.399,
+        "sharpe": 0.957,
+        "max_drawdown_pct": -9.15,
+        "total_return_pct": 42.77,
+        "turnover_per_year": 4.94,
+        "avg_weights": {
+          "QQQ": 0.337,
+          "TLT": 0.171,
+          "GLD": 0.095,
+          "DBC": 0.104,
+          "UUP": 0.275,
+          "BIL": 0.017
+        }
+      }
+    },
+    "2018_2022": {
+      "V": {
+        "cagr_pct": 7.894,
+        "sharpe": 0.396,
+        "max_drawdown_pct": -28.56,
+        "total_return_pct": 46.12,
+        "turnover_per_year": 1.88,
+        "avg_weights": {
+          "QQQ": 0.842,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.158
+        }
+      },
+      "M": {
+        "cagr_pct": 4.952,
+        "sharpe": 0.396,
+        "max_drawdown_pct": -25.11,
+        "total_return_pct": 27.28,
+        "turnover_per_year": 1.17,
+        "avg_weights": {
+          "QQQ": 0.239,
+          "TLT": 0.373,
+          "GLD": 0.388,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.001
+        }
+      },
+      "B_QQQ": {
+        "cagr_pct": 11.987,
+        "sharpe": 0.513,
+        "max_drawdown_pct": -35.12,
+        "total_return_pct": 75.95,
+        "turnover_per_year": 0.2,
+        "avg_weights": {
+          "QQQ": 1.0,
+          "TLT": 0.0,
+          "GLD": 0.0,
+          "DBC": 0.0,
+          "UUP": 0.0,
+          "BIL": 0.0
+        }
+      },
+      "MT": {
+        "cagr_pct": 6.127,
+        "sharpe": 1.031,
+        "max_drawdown_pct": -4.04,
+        "total_return_pct": 34.55,
+        "turnover_per_year": 3.7,
+        "avg_weights": {
+          "QQQ": 0.088,
+          "TLT": 0.089,
+          "GLD": 0.104,
+          "DBC": 0.079,
+          "UUP": 0.291,
+          "BIL": 0.349
+        }
+      },
+      "MTV": {
+        "cagr_pct": 9.548,
+        "sharpe": 0.95,
+        "max_drawdown_pct": -8.08,
+        "total_return_pct": 57.64,
+        "turnover_per_year": 4.81,
+        "avg_weights": {
+          "QQQ": 0.148,
+          "TLT": 0.115,
+          "GLD": 0.154,
+          "DBC": 0.15,
+          "UUP": 0.432,
+          "BIL": 0.0
+        }
+      }
+    }
+  },
+  "gates": {
+    "MT": {
+      "G1_sharpe": false,
+      "G2_drawdown": true,
+      "G3_subperiods": true,
+      "G3_detail": {
+        "beats_v_sharpe_count": 2,
+        "all_positive_return": true
+      },
+      "G4_survives_stress": false,
+      "G4_detail": {
+        "G1_sharpe": false,
+        "G2_drawdown": true
+      },
+      "passes_decision": false
+    },
+    "MTV": {
+      "G1_sharpe": false,
+      "G2_drawdown": false,
+      "G3_subperiods": true,
+      "G3_detail": {
+        "beats_v_sharpe_count": 2,
+        "all_positive_return": true
+      },
+      "G4_survives_stress": false,
+      "G4_detail": {
+        "G1_sharpe": false,
+        "G2_drawdown": false
+      },
+      "passes_decision": false
+    }
+  },
+  "diagnostics": {
+    "V": {
+      "yearly_returns_pct": {
+        "2008": -29.66,
+        "2009": 40.93,
+        "2010": 19.17,
+        "2011": 2.61,
+        "2012": 15.06,
+        "2013": 36.63,
+        "2014": 19.18,
+        "2015": 7.02,
+        "2016": 6.54,
+        "2017": 32.66,
+        "2018": 1.04,
+        "2019": 31.27,
+        "2020": 15.37,
+        "2021": 25.49,
+        "2022": -23.48
+      },
+      "crash_years": {
+        "2008": -29.66,
+        "2020": 15.37,
+        "2022": -23.48
+      },
+      "switches_per_year": 7.2
+    },
+    "M": {
+      "yearly_returns_pct": {
+        "2008": 7.42,
+        "2009": 10.21,
+        "2010": 20.7,
+        "2011": 18.03,
+        "2012": 8.75,
+        "2013": -2.74,
+        "2014": 15.01,
+        "2015": -1.54,
+        "2016": 7.19,
+        "2017": 18.26,
+        "2018": 0.3,
+        "2019": 20.21,
+        "2020": 26.4,
+        "2021": 3.82,
+        "2022": -19.25
+      },
+      "crash_years": {
+        "2008": 7.42,
+        "2020": 26.4,
+        "2022": -19.25
+      },
+      "switches_per_year": 52.49
+    },
+    "B_QQQ": {
+      "yearly_returns_pct": {
+        "2008": -41.81,
+        "2009": 54.68,
+        "2010": 20.14,
+        "2011": 3.48,
+        "2012": 18.11,
+        "2013": 36.63,
+        "2014": 19.18,
+        "2015": 9.44,
+        "2016": 7.1,
+        "2017": 32.66,
+        "2018": -0.13,
+        "2019": 38.96,
+        "2020": 48.41,
+        "2021": 27.42,
+        "2022": -32.58
+      },
+      "crash_years": {
+        "2008": -41.81,
+        "2020": 48.41,
+        "2022": -32.58
+      },
+      "switches_per_year": 0.0
+    },
+    "MT": {
+      "yearly_returns_pct": {
+        "2008": 7.76,
+        "2009": 2.91,
+        "2010": 5.36,
+        "2011": 5.98,
+        "2012": -5.09,
+        "2013": 2.77,
+        "2014": 6.8,
+        "2015": 1.49,
+        "2016": 1.19,
+        "2017": 6.86,
+        "2018": 2.51,
+        "2019": 10.12,
+        "2020": 7.67,
+        "2021": 5.68,
+        "2022": 5.08
+      },
+      "crash_years": {
+        "2008": 7.76,
+        "2020": 7.67,
+        "2022": 5.08
+      },
+      "switches_per_year": 18.54
+    },
+    "MTV": {
+      "yearly_returns_pct": {
+        "2008": 10.56,
+        "2009": 9.42,
+        "2010": 4.71,
+        "2011": 9.45,
+        "2012": -8.44,
+        "2013": 13.86,
+        "2014": 10.78,
+        "2015": 1.1,
+        "2016": 1.28,
+        "2017": 11.46,
+        "2018": 2.26,
+        "2019": 11.91,
+        "2020": 17.36,
+        "2021": 13.52,
+        "2022": 3.82
+      },
+      "crash_years": {
+        "2008": 10.56,
+        "2020": 17.36,
+        "2022": 3.82
+      },
+      "switches_per_year": 36.42
+    }
+  },
+  "passing_decision_rules": [],
+  "exam_used": false,
+  "verdicts": {
+    "MT": "fails_decision_gates",
+    "MTV": "fails_decision_gates"
+  }
+}

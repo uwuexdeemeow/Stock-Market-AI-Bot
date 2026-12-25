@@ -1,0 +1,602 @@
+{
+  "hypothesis": "H-crypto-trend",
+  "research_only": true,
+  "approves_trading": false,
+  "decision_window": [
+    "2015-05-01",
+    "2022-12-31"
+  ],
+  "latest_common_date": "2026-12-24",
+  "eth_first_signal_day": "2018-05-31",
+  "sha256": {
+    "BTC-USD": "51cfcd9ee24a143fb34894a970dbd6ac5e5d7fada72d466b197749752b70a9db",
+    "ETH-USD": "15d68de29497d75008efb2bd3ab21c2796fec0ba21aa8d3945521b3f074e7cbf",
+    "QQQ": "d914a6dec7eab08d85f1496146809e3899e5309e6e61c4b3970e18f535857b1c",
+    "BIL": "6ca027fe36fed5d47ea3b610ead9ff1947a8962264d0411f7d4a9743e19404db"
+  },
+  "decision": {
+    "BH": {
+      "cagr_pct": 73.996,
+      "sharpe": 1.12,
+      "max_drawdown_pct": -83.4,
+      "total_return_pct": 6892.42,
+      "turnover_per_year": 0.13,
+      "avg_weights": {
+        "BTC-USD": 1.0,
+        "ETH-USD": 0.0,
+        "CASH": 0.0
+      }
+    },
+    "CT": {
+      "cagr_pct": 90.017,
+      "sharpe": 1.334,
+      "max_drawdown_pct": -66.2,
+      "total_return_pct": 13639.64,
+      "turnover_per_year": 1.87,
+      "avg_weights": {
+        "BTC-USD": 0.46,
+        "ETH-USD": 0.148,
+        "CASH": 0.392
+      }
+    },
+    "CV": {
+      "cagr_pct": 57.872,
+      "sharpe": 1.403,
+      "max_drawdown_pct": -33.31,
+      "total_return_pct": 3217.07,
+      "turnover_per_year": 1.87,
+      "avg_weights": {
+        "BTC-USD": 0.305,
+        "ETH-USD": 0.072,
+        "CASH": 0.623
+      }
+    },
+    "CV20": {
+      "cagr_pct": 30.585,
+      "sharpe": 1.38,
+      "max_drawdown_pct": -19.03,
+      "total_return_pct": 674.04,
+      "turnover_per_year": 1.25,
+      "avg_weights": {
+        "BTC-USD": 0.17,
+        "ETH-USD": 0.037,
+        "CASH": 0.793
+      }
+    },
+    "V": {
+      "cagr_pct": 10.321,
+      "sharpe": 0.55,
+      "max_drawdown_pct": -28.56,
+      "total_return_pct": 112.33,
+      "turnover_per_year": 0.78,
+      "avg_weights": {
+        "QQQ": 0.888,
+        "BIL": 0.112
+      }
+    },
+    "B_QQQ": {
+      "cagr_pct": 13.397,
+      "sharpe": 0.623,
+      "max_drawdown_pct": -35.12,
+      "total_return_pct": 162.17,
+      "turnover_per_year": 0.13,
+      "avg_weights": {
+        "QQQ": 1.0,
+        "BIL": 0.0
+      }
+    }
+  },
+  "stress": {
+    "BH": {
+      "cagr_pct": 73.928,
+      "sharpe": 1.12,
+      "max_drawdown_pct": -83.4,
+      "total_return_pct": 6871.38,
+      "turnover_per_year": 0.13,
+      "avg_weights": {
+        "BTC-USD": 1.0,
+        "ETH-USD": 0.0,
+        "CASH": 0.0
+      }
+    },
+    "CT": {
+      "cagr_pct": 88.431,
+      "sharpe": 1.32,
+      "max_drawdown_pct": -68.94,
+      "total_return_pct": 12784.54,
+      "turnover_per_year": 1.89,
+      "avg_weights": {
+        "BTC-USD": 0.46,
+        "ETH-USD": 0.147,
+        "CASH": 0.393
+      }
+    },
+    "CV": {
+      "cagr_pct": 56.233,
+      "sharpe": 1.38,
+      "max_drawdown_pct": -34.96,
+      "total_return_pct": 2961.94,
+      "turnover_per_year": 1.87,
+      "avg_weights": {
+        "BTC-USD": 0.305,
+        "ETH-USD": 0.071,
+        "CASH": 0.624
+      }
+    },
+    "CV20": {
+      "cagr_pct": 29.765,
+      "sharpe": 1.361,
+      "max_drawdown_pct": -19.3,
+      "total_return_pct": 637.5,
+      "turnover_per_year": 1.25,
+      "avg_weights": {
+        "BTC-USD": 0.17,
+        "ETH-USD": 0.036,
+        "CASH": 0.794
+      }
+    },
+    "V": {
+      "cagr_pct": 9.709,
+      "sharpe": 0.522,
+      "max_drawdown_pct": -28.56,
+      "total_return_pct": 103.47,
+      "turnover_per_year": 0.78,
+      "avg_weights": {
+        "QQQ": 0.888,
+        "BIL": 0.112
+      }
+    },
+    "B_QQQ": {
+      "cagr_pct": 13.368,
+      "sharpe": 0.623,
+      "max_drawdown_pct": -35.12,
+      "total_return_pct": 161.65,
+      "turnover_per_year": 0.13,
+      "avg_weights": {
+        "QQQ": 1.0,
+        "BIL": 0.0
+      }
+    }
+  },
+  "subperiods": {
+    "2015_2018": {
+      "BH": {
+        "cagr_pct": 112.246,
+        "sharpe": 1.381,
+        "max_drawdown_pct": -83.4,
+        "total_return_pct": 1481.54,
+        "turnover_per_year": 0.27,
+        "avg_weights": {
+          "BTC-USD": 1.0,
+          "ETH-USD": 0.0,
+          "CASH": 0.0
+        }
+      },
+      "CT": {
+        "cagr_pct": 123.786,
+        "sharpe": 1.522,
+        "max_drawdown_pct": -64.66,
+        "total_return_pct": 1820.6,
+        "turnover_per_year": 1.09,
+        "avg_weights": {
+          "BTC-USD": 0.704,
+          "ETH-USD": 0.0,
+          "CASH": 0.296
+        }
+      },
+      "CV": {
+        "cagr_pct": 83.781,
+        "sharpe": 1.643,
+        "max_drawdown_pct": -32.84,
+        "total_return_pct": 832.49,
+        "turnover_per_year": 1.84,
+        "avg_weights": {
+          "BTC-USD": 0.474,
+          "ETH-USD": 0.0,
+          "CASH": 0.526
+        }
+      },
+      "CV20": {
+        "cagr_pct": 44.498,
+        "sharpe": 1.631,
+        "max_drawdown_pct": -19.03,
+        "total_return_pct": 285.91,
+        "turnover_per_year": 1.52,
+        "avg_weights": {
+          "BTC-USD": 0.273,
+          "ETH-USD": 0.0,
+          "CASH": 0.727
+        }
+      },
+      "V": {
+        "cagr_pct": 10.816,
+        "sharpe": 0.644,
+        "max_drawdown_pct": -19.04,
+        "total_return_pct": 45.76,
+        "turnover_per_year": 0.68,
+        "avg_weights": {
+          "QQQ": 0.963,
+          "BIL": 0.037
+        }
+      },
+      "B_QQQ": {
+        "cagr_pct": 11.273,
+        "sharpe": 0.643,
+        "max_drawdown_pct": -22.8,
+        "total_return_pct": 47.98,
+        "turnover_per_year": 0.27,
+        "avg_weights": {
+          "QQQ": 1.0,
+          "BIL": 0.0
+        }
+      }
+    },
+    "2019_2022": {
+      "BH": {
+        "cagr_pct": 44.895,
+        "sharpe": 0.862,
+        "max_drawdown_pct": -76.63,
+        "total_return_pct": 340.33,
+        "turnover_per_year": 0.25,
+        "avg_weights": {
+          "BTC-USD": 1.0,
+          "ETH-USD": 0.0,
+          "CASH": 0.0
+        }
+      },
+      "CT": {
+        "cagr_pct": 63.599,
+        "sharpe": 1.139,
+        "max_drawdown_pct": -58.06,
+        "total_return_pct": 615.38,
+        "turnover_per_year": 2.58,
+        "avg_weights": {
+          "BTC-USD": 0.235,
+          "ETH-USD": 0.284,
+          "CASH": 0.481
+        }
+      },
+      "CV": {
+        "cagr_pct": 37.364,
+        "sharpe": 1.142,
+        "max_drawdown_pct": -33.31,
+        "total_return_pct": 255.72,
+        "turnover_per_year": 1.89,
+        "avg_weights": {
+          "BTC-USD": 0.149,
+          "ETH-USD": 0.138,
+          "CASH": 0.713
+        }
+      },
+      "CV20": {
+        "cagr_pct": 19.02,
+        "sharpe": 1.102,
+        "max_drawdown_pct": -18.26,
+        "total_return_pct": 100.57,
+        "turnover_per_year": 0.99,
+        "avg_weights": {
+          "BTC-USD": 0.076,
+          "ETH-USD": 0.07,
+          "CASH": 0.853
+        }
+      },
+      "V": {
+        "cagr_pct": 10.302,
+        "sharpe": 0.494,
+        "max_drawdown_pct": -28.56,
+        "total_return_pct": 47.91,
+        "turnover_per_year": 1.09,
+        "avg_weights": {
+          "QQQ": 0.819,
+          "BIL": 0.181
+        }
+      },
+      "B_QQQ": {
+        "cagr_pct": 16.012,
+        "sharpe": 0.628,
+        "max_drawdown_pct": -35.12,
+        "total_return_pct": 80.92,
+        "turnover_per_year": 0.25,
+        "avg_weights": {
+          "QQQ": 1.0,
+          "BIL": 0.0
+        }
+      }
+    }
+  },
+  "gates": {
+    "CT": {
+      "G1_beats_bh_risk": false,
+      "G2_beats_v": true,
+      "G3_both_subperiods": true,
+      "G3_detail": {
+        "2015_2018": true,
+        "2019_2022": true
+      },
+      "G4_survives_stress": false,
+      "G4_detail": {
+        "G1_beats_bh_risk": false,
+        "G2_beats_v": true
+      },
+      "passes_decision": false
+    },
+    "CV": {
+      "G1_beats_bh_risk": true,
+      "G2_beats_v": true,
+      "G3_both_subperiods": true,
+      "G3_detail": {
+        "2015_2018": true,
+        "2019_2022": true
+      },
+      "G4_survives_stress": true,
+      "G4_detail": {
+        "G1_beats_bh_risk": true,
+        "G2_beats_v": true
+      },
+      "passes_decision": true
+    },
+    "CV20": {
+      "G1_beats_bh_risk": true,
+      "G2_beats_v": true,
+      "G3_both_subperiods": true,
+      "G3_detail": {
+        "2015_2018": true,
+        "2019_2022": true
+      },
+      "G4_survives_stress": true,
+      "G4_detail": {
+        "G1_beats_bh_risk": true,
+        "G2_beats_v": true
+      },
+      "passes_decision": true
+    }
+  },
+  "diagnostics": {
+    "BH": {
+      "yearly_returns_pct": {
+        "2015": 81.94,
+        "2016": 123.83,
+        "2017": 1368.9,
+        "2018": -73.56,
+        "2019": 92.2,
+        "2020": 303.16,
+        "2021": 59.67,
+        "2022": -64.27
+      },
+      "crash_years": {
+        "2018": -73.56,
+        "2020": 303.16,
+        "2022": -64.27
+      },
+      "switches_per_year": 0.0
+    },
+    "CT": {
+      "yearly_returns_pct": {
+        "2015": 18.44,
+        "2016": 123.83,
+        "2017": 1368.9,
+        "2018": -50.68,
+        "2019": 17.89,
+        "2020": 200.21,
+        "2021": 134.33,
+        "2022": -13.74
+      },
+      "crash_years": {
+        "2018": -50.68,
+        "2020": 200.21,
+        "2022": -13.74
+      },
+      "switches_per_year": 46.55
+    },
+    "CV": {
+      "yearly_returns_pct": {
+        "2015": 12.16,
+        "2016": 144.43,
+        "2017": 312.12,
+        "2018": -17.47,
+        "2019": 25.06,
+        "2020": 122.41,
+        "2021": 38.76,
+        "2022": -7.83
+      },
+      "crash_years": {
+        "2018": -17.47,
+        "2020": 122.41,
+        "2022": -7.83
+      },
+      "switches_per_year": 58.81
+    },
+    "CV20": {
+      "yearly_returns_pct": {
+        "2015": 10.59,
+        "2016": 81.78,
+        "2017": 110.85,
+        "2018": -8.96,
+        "2019": 13.91,
+        "2020": 53.32,
+        "2021": 19.53,
+        "2022": -3.92
+      },
+      "crash_years": {
+        "2018": -8.96,
+        "2020": 53.32,
+        "2022": -3.92
+      },
+      "switches_per_year": 45.51
+    },
+    "V": {
+      "yearly_returns_pct": {
+        "2015": 2.0,
+        "2016": 6.56,
+        "2017": 32.66,
+        "2018": 1.08,
+        "2019": 31.3,
+        "2020": 15.46,
+        "2021": 25.53,
+        "2022": -23.45
+      },
+      "crash_years": {
+        "2018": 1.08,
+        "2020": 15.46,
+        "2022": -23.45
+      },
+      "switches_per_year": 7.44
+    },
+    "B_QQQ": {
+      "yearly_returns_pct": {
+        "2015": 4.28,
+        "2016": 7.1,
+        "2017": 32.66,
+        "2018": -0.13,
+        "2019": 38.96,
+        "2020": 48.41,
+        "2021": 27.42,
+        "2022": -32.58
+      },
+      "crash_years": {
+        "2018": -0.13,
+        "2020": 48.41,
+        "2022": -32.58
+      },
+      "switches_per_year": 0.0
+    }
+  },
+  "passing_decision_rules": [
+    "CV",
+    "CV20"
+  ],
+  "exam_window": [
+    "2023-01-01",
+    "2026-12-24"
+  ],
+  "bil_exam_cagr_pct": 4.507,
+  "exam": {
+    "BH": {
+      "cagr_pct": 31.402,
+      "sharpe": 0.717,
+      "max_drawdown_pct": -65.52,
+      "total_return_pct": 196.35,
+      "turnover_per_year": 0.25,
+      "avg_weights": {
+        "BTC-USD": 1.0,
+        "ETH-USD": 0.0,
+        "CASH": 0.0
+      }
+    },
+    "CT": {
+      "cagr_pct": -2.99,
+      "sharpe": 0.004,
+      "max_drawdown_pct": -62.29,
+      "total_return_pct": -11.38,
+      "turnover_per_year": 2.71,
+      "avg_weights": {
+        "BTC-USD": 0.339,
+        "ETH-USD": 0.279,
+        "CASH": 0.381
+      }
+    },
+    "CV": {
+      "cagr_pct": -1.399,
+      "sharpe": -0.031,
+      "max_drawdown_pct": -52.78,
+      "total_return_pct": -5.45,
+      "turnover_per_year": 2.78,
+      "avg_weights": {
+        "BTC-USD": 0.299,
+        "ETH-USD": 0.201,
+        "CASH": 0.5
+      }
+    },
+    "CV20": {
+      "cagr_pct": 0.387,
+      "sharpe": -0.169,
+      "max_drawdown_pct": -30.26,
+      "total_return_pct": 1.55,
+      "turnover_per_year": 1.52,
+      "avg_weights": {
+        "BTC-USD": 0.159,
+        "ETH-USD": 0.102,
+        "CASH": 0.74
+      }
+    },
+    "V": {
+      "cagr_pct": 22.859,
+      "sharpe": 0.933,
+      "max_drawdown_pct": -21.84,
+      "total_return_pct": 126.56,
+      "turnover_per_year": 0.85,
+      "avg_weights": {
+        "QQQ": 0.924,
+        "BIL": 0.076
+      }
+    },
+    "B_QQQ": {
+      "cagr_pct": 27.093,
+      "sharpe": 1.05,
+      "max_drawdown_pct": -22.77,
+      "total_return_pct": 159.2,
+      "turnover_per_year": 0.25,
+      "avg_weights": {
+        "QQQ": 1.0,
+        "BIL": 0.0
+      }
+    }
+  },
+  "exam_gates": {
+    "CV": {
+      "E1_drawdown": true,
+      "E2_sharpe_vs_v": false,
+      "E3_cagr_vs_bil": false,
+      "passes_exam": false
+    },
+    "CV20": {
+      "E1_drawdown": false,
+      "E2_sharpe_vs_v": false,
+      "E3_cagr_vs_bil": false,
+      "passes_exam": false
+    }
+  },
+  "exam_yearly_returns_pct": {
+    "BH": {
+      "2023": 154.64,
+      "2024": 121.05,
+      "2025": -6.34,
+      "2026": -43.79
+    },
+    "CT": {
+      "2023": 32.55,
+      "2024": 37.39,
+      "2025": -31.61,
+      "2026": -28.84
+    },
+    "CV": {
+      "2023": 27.32,
+      "2024": 33.99,
+      "2025": -23.8,
+      "2026": -27.26
+    },
+    "CV20": {
+      "2023": 14.71,
+      "2024": 18.22,
+      "2025": -12.62,
+      "2026": -14.31
+    },
+    "V": {
+      "2023": 45.77,
+      "2024": 25.48,
+      "2025": 12.93,
+      "2026": 9.68
+    },
+    "B_QQQ": {
+      "2023": 53.41,
+      "2024": 25.58,
+      "2025": 20.77,
+      "2026": 11.4
+    }
+  },
+  "verdicts": {
+    "CT": "fails_decision_gates",
+    "CV": "fails_exam",
+    "CV20": "fails_exam"
+  }
+}

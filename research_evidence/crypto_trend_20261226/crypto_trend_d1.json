@@ -1,0 +1,86 @@
+{
+  "hypothesis": "H-crypto-trend",
+  "step": "D1",
+  "d1_pass": true,
+  "date_ranges": {
+    "BTC-USD": {
+      "rows": 4483,
+      "start": "2014-09-17",
+      "end": "2026-12-25"
+    },
+    "ETH-USD": {
+      "rows": 3334,
+      "start": "2017-11-09",
+      "end": "2026-12-25"
+    },
+    "QQQ": {
+      "rows": 5027,
+      "start": "2007-01-03",
+      "end": "2026-12-24"
+    },
+    "BIL": {
+      "rows": 4926,
+      "start": "2007-05-30",
+      "end": "2026-12-24"
+    }
+  },
+  "sha256": {
+    "BTC-USD": "51cfcd9ee24a143fb34894a970dbd6ac5e5d7fada72d466b197749752b70a9db",
+    "ETH-USD": "15d68de29497d75008efb2bd3ab21c2796fec0ba21aa8d3945521b3f074e7cbf",
+    "QQQ": "d914a6dec7eab08d85f1496146809e3899e5309e6e61c4b3970e18f535857b1c",
+    "BIL": "6ca027fe36fed5d47ea3b610ead9ff1947a8962264d0411f7d4a9743e19404db"
+  },
+  "crypto_vs_alpaca": {
+    "BTC-USD": {
+      "overlap_days": 2185,
+      "overlap_start": "2021-01-01",
+      "overlap_end": "2026-12-25",
+      "corr": 0.9996,
+      "primary_growth": 1.6833,
+      "ref_growth": 1.6809,
+      "growth_diff_pct": 0.141,
+      "missing_share_decision": 0.0,
+      "passes": true
+    },
+    "ETH-USD": {
+      "overlap_days": 2185,
+      "overlap_start": "2021-01-01",
+      "overlap_end": "2026-12-25",
+      "corr": 0.99976,
+      "primary_growth": 2.1564,
+      "ref_growth": 2.1554,
+      "growth_diff_pct": 0.049,
+      "missing_share_decision": 0.0,
+      "passes": true
+    }
+  },
+  "etf_vs_local": {
+    "QQQ": {
+      "overlap_days": 4981,
+      "overlap_start": "2007-01-03",
+      "overlap_end": "2026-10-20",
+      "corr": 1.0,
+      "primary_growth": 19.3952,
+      "ref_growth": 19.4308,
+      "growth_diff_pct": -0.183,
+      "passes": true
+    },
+    "BIL": {
+      "overlap_days": 4880,
+      "overlap_start": "2007-05-30",
+      "overlap_end": "2026-10-20",
+      "corr": 1.0,
+      "primary_growth": 1.309,
+      "ref_growth": 1.309,
+      "growth_diff_pct": -0.002,
+      "passes": true
+    }
+  },
+  "thresholds": {
+    "crypto_min_weekly_corr": 0.98,
+    "crypto_max_growth_diff_pct": 5.0,
+    "etf_min_daily_corr": 0.999,
+    "etf_max_growth_diff_pct": 1.0,
+    "max_missing_share": 0.01
+  }
+}

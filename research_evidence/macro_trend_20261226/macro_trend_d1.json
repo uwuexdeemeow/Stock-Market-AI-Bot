@@ -1,0 +1,131 @@
+{
+  "hypothesis": "H-macro-trend",
+  "step": "D1",
+  "d1_pass": true,
+  "date_ranges": {
+    "QQQ": {
+      "rows": 5278,
+      "start": "2006-01-03",
+      "end": "2026-12-24"
+    },
+    "TLT": {
+      "rows": 5278,
+      "start": "2006-01-03",
+      "end": "2026-12-24"
+    },
+    "GLD": {
+      "rows": 5278,
+      "start": "2006-01-03",
+      "end": "2026-12-24"
+    },
+    "DBC": {
+      "rows": 5255,
+      "start": "2006-02-06",
+      "end": "2026-12-24"
+    },
+    "UUP": {
+      "rows": 4988,
+      "start": "2007-03-01",
+      "end": "2026-12-24"
+    },
+    "BIL": {
+      "rows": 4926,
+      "start": "2007-05-30",
+      "end": "2026-12-24"
+    }
+  },
+  "sha256": {
+    "QQQ": "b529de1564df698e3621c9239ef993b49bc3dc8a8c8ff611458a24358dc8dd9f",
+    "TLT": "b48d17b27b4c6ad96b227ac2abd41ebbacc3ee7d006f5de7beb765244d22bafe",
+    "GLD": "ba942a8fe11bc5aebf6a0b3ca279efc1721d23c33e4d964309f965d6b3c8499b",
+    "DBC": "2c972aceb9045f693fa75592d88a18ca9f50646a4699b98f8abb220055106184",
+    "UUP": "c5d78661303503b0bd4455f88050ca9870d4db2b9159ea3a7971393f7bb9de97",
+    "BIL": "e3dd18dc244ca6de4ea3b4fc01a746899175858274cf9c40c2d58bd594055a02"
+  },
+  "local_agreement": {
+    "QQQ": {
+      "overlap_days": 5232,
+      "overlap_start": "2006-01-03",
+      "overlap_end": "2026-10-20",
+      "corr": 1.0,
+      "primary_growth": 20.3658,
+      "ref_growth": 20.4031,
+      "growth_diff_pct": -0.183,
+      "passes": true
+    },
+    "TLT": {
+      "overlap_days": 5219,
+      "overlap_start": "2006-01-03",
+      "overlap_end": "2026-10-01",
+      "corr": 0.99998,
+      "primary_growth": 1.6491,
+      "ref_growth": 1.6425,
+      "growth_diff_pct": 0.403,
+      "passes": true
+    },
+    "GLD": {
+      "overlap_days": 5232,
+      "overlap_start": "2006-01-03",
+      "overlap_end": "2026-10-20",
+      "corr": 0.99999,
+      "primary_growth": 7.1094,
+      "ref_growth": 7.1314,
+      "growth_diff_pct": -0.309,
+      "passes": true
+    },
+    "BIL": {
+      "overlap_days": 4880,
+      "overlap_start": "2007-05-30",
+      "overlap_end": "2026-10-20",
+      "corr": 1.0,
+      "primary_growth": 1.309,
+      "ref_growth": 1.309,
+      "growth_diff_pct": -0.002,
+      "passes": true
+    }
+  },
+  "quality_checks": {
+    "QQQ": {
+      "sessions_to_2007_12_31": 502,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    },
+    "TLT": {
+      "sessions_to_2007_12_31": 502,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    },
+    "GLD": {
+      "sessions_to_2007_12_31": 502,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    },
+    "DBC": {
+      "sessions_to_2007_12_31": 479,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    },
+    "UUP": {
+      "sessions_to_2007_12_31": 212,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    },
+    "BIL": {
+      "sessions_to_2007_12_31": 150,
+      "missing_decision": 0.0,
+      "missing_exam": 0.0,
+      "bad_values": 0,
+      "passes": true
+    }
+  }
+}

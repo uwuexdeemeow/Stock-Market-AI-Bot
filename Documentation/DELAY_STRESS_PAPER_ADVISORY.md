@@ -2073,3 +2073,412 @@ Under the pre-registration, the next step for a passing idea is a
 judged next to V by a rule written before it starts. Whether to set one up
 is the owner's call. M answers a different question (less risk) from the
 owner's question (more return).
+
+## Hypothesis H-crypto-trend (pre-registered 2026-12-26, before any data download or run)
+
+**Owner request:** test a genuinely untested, non-equity market using free
+data and Alpaca-compatible execution (`Alpaca Crypto` spot, no leverage, no
+shorting). Script (to be written):
+`research_evidence/crypto_trend_20261226/crypto_trend_check.py`.
+
+**Question:** Can a simple, fixed, long-only spot crypto trend +
+volatility-target rule on `BTC-USD` and `ETH-USD` deliver a higher Sharpe
+ratio and much shallower drawdowns than buy-and-hold BTC **and** beat Rule
+V (`QQQ`/`BIL`) on return and/or risk-adjusted return after realistic
+Alpaca Crypto Tier-1 fees?
+
+**Honest expectations & limits (written down before any run):**
+- Crypto moves in long retail-driven cycles with 70–85% crashes, where
+  simple trend filters historically protect capital. Sideways chop plus
+  30–60 bps Alpaca Crypto fees can bleed returns during directionless
+  periods.
+- **Hindsight disclosure:** picking `BTC-USD` and `ETH-USD` today has
+  hindsight, though BTC was already #1 by market cap in 2014 and ETH was
+  #2 by 2017 (far less hindsight than picking NVDA out of 500 stocks).
+  Even so, their survivor status should be kept in mind when reading
+  returns.
+- No live code, locked file, or Rule V paper trading setting changes here.
+
+**Assets & eligibility:**
+- `BTC-USD`: eligible throughout the decision window (`2015-05-01` onward,
+  after >200 calendar days from yfinance's `2014-09-17` start).
+- `ETH-USD`: joins automatically at the first month-end once it has at
+  least **200 calendar days** of price history (`2018-05-31`, traded at
+  the `2018-06-01` Open).
+- Equal slot weight per eligible coin: `100%` BTC before ETH is eligible;
+  `50%` BTC / `50%` ETH after.
+- Idle cash earns **0%** (uninvested USD on Alpaca Crypto; conservative).
+  Excess returns for Sharpe subtract daily `BIL` total return
+  (forward-filled across weekends/holidays with 0% daily return on closed
+  days).
+
+**Fixed rules (signal at last calendar day Close of each month; trade at next calendar day Open):**
+
+| Rule | Description | Fixed settings |
+|---|---|---|
+| **CT** | Crypto Trend (binary 0/1) | For each eligible coin, hold its equal slot if `Close > 200-day SMA` (200 calendar days inclusive), else `0.0`. |
+| **CV** | Crypto Trend + 40% Vol Target | Same trend filter; when above 200-day SMA, coin weight = `slot × min(1.0, 0.40 / vol_60d)` where `vol_60d = std(last 60 daily returns, ddof=1) × sqrt(365)`. Rest in 0% USD cash. Gross ≤ 1.0. |
+| **CV20** | Crypto Trend + 20% Vol Target | Same as `CV` with `0.20` target (matching Rule V's 20% vol budget). |
+
+**References (recomputed on the exact same windows):**
+- **BH:** Buy-and-hold `BTC-USD` (bought once at window start Open,
+  30 bps initial cost, held passively).
+- **V:** Rule V (`QQQ` weight = `min(1, 20% / 63-session QQQ vol)`, rest
+  in `BIL`, month-end NYSE close → next NYSE open, 5 bps base / 25 bps +
+  1 extra session delay stress).
+- **B_QQQ:** Buy-and-hold `QQQ` (recorded for context only).
+
+**Crypto trading costs (Alpaca Crypto Tier-1 fee schedule: 15 bps maker / 25 bps taker):**
+- **Base:** **30 bps** per unit of crypto weight changed (first purchase
+  pays on initial crypto weight bought; USD cash leg pays 0 bps).
+- **Stress:** **60 bps** per unit of crypto weight changed + **1 extra
+  calendar day of delay** (trade 2 calendar days after month-end Close).
+
+**Step 0 — Data gate D1 (checked before any strategy run):**
+- Download `BTC-USD`, `ETH-USD`, `QQQ`, `BIL` from yfinance
+  (`auto_adjust=True` for QQQ/BIL, `auto_adjust=False` for BTC/ETH) into
+  `research_evidence/crypto_trend_20261226/data/`. Never write to `data/`.
+- Cross-check `BTC-USD` and `ETH-USD` against Alpaca's free crypto bars
+  endpoint (`https://data.alpaca.markets/v1beta3/crypto/us/bars`,
+  `timeframe=1Day`, `2021-01-01` onward, paginated via `next_page_token`).
+  Record overlap days, weekly return correlation (must be **≥ 0.98**) and
+  cumulative growth ratio over the overlap (must be within **±5%**,
+  allowing for minor UTC/CT bar cutoff differences).
+- Cross-check `QQQ` and `BIL` against local `data/QQQ.parquet` and
+  `data/BIL.parquet` over their overlap (daily return correlation
+  **≥ 0.999**, cumulative growth ratio within **±1%**).
+- Missing calendar days in `BTC-USD` (`2015-05-01..2022-12-31`) and
+  `ETH-USD` (`2018-06-01..2022-12-31`) must each be **< 1%**.
+- If D1 fails, stop ("not testable with this source") and do not run the
+  engine.
+
+**Windows:**
+- **Decision window:** `2015-05-01` to `2022-12-31`.
+- **Sub-periods (G3):** `2015-05-01..2018-12-31` and
+  `2019-01-01..2022-12-31`.
+- **Exam window (used ONCE, only for rules passing G1–G4):** `2023-01-01`
+  to the latest common date across all four series.
+
+**Decision gates (decision window):**
+- **G1 (Beats BH on risk):** max drawdown ≥ `BH max drawdown + 20.0`
+  percentage points (at least 20 pts shallower) **AND** Sharpe ≥ BH's
+  Sharpe.
+- **G2 (Beats Rule V on same window):**
+  - For `CT` and `CV`: CAGR ≥ `V CAGR + 3.0` pts/yr **AND** Sharpe ≥
+    `V Sharpe + 0.15`.
+  - For `CV20`: Sharpe ≥ `V Sharpe + 0.20` **AND** max drawdown ≥
+    `V max drawdown` (not worse than V).
+- **G3 (Not one lucky cycle):** In **both** sub-periods (`2015–2018` and
+  `2019–2022`), Sharpe ≥ BH's sub-period Sharpe **AND** total return > 0%.
+- **G4 (Survives stress):** G1 and G2 still hold under stress (60 bps +
+  1 extra calendar day delay for crypto; 25 bps + 1 extra NYSE session
+  delay for V).
+
+**Final exam gates (2023–latest, ONLY for rules passing G1–G4):**
+- **E1:** Max drawdown ≥ BH's exam max drawdown (and for `CV20`, ≥
+  `V exam max drawdown - 5.0` pts).
+- **E2:** Exam Sharpe ≥ `V exam Sharpe - 0.20`.
+- **E3:** Exam CAGR ≥ `BIL exam CAGR + 5.0` pts/yr.
+
+**What pass/fail means:**
+- Evidence only. No locked files, live config, or Rule V settings change.
+- Failed ideas are **not** re-tested with other windows, lookbacks, or
+  vol targets.
+- Passing ideas would still need owner approval, a separate Alpaca Crypto
+  execution design, and a pre-registered forward test before any paper
+  or live trading.
+
+### Implementation notes for H-crypto-trend (2026-12-26, after D1, before any engine run)
+
+**D1 result: PASS.** Output:
+`research_evidence/crypto_trend_20261226/crypto_trend_d1.json`. All four
+series downloaded from `yfinance` into
+`research_evidence/crypto_trend_20261226/data/` (main `data/` untouched).
+
+| Series | Overlap | Correlation | Growth gap | Missing (decision) | Pass? |
+|---|---|---|---|---|---|
+| `BTC-USD` vs Alpaca `BTC/USD` | 2,185 days (`2021-01-01..2026-12-25`) | `0.9996` (weekly) | `+0.141%` | `0.0%` | yes |
+| `ETH-USD` vs Alpaca `ETH/USD` | 2,185 days (`2021-01-01..2026-12-25`) | `0.99976` (weekly) | `+0.049%` | `0.0%` | yes |
+| `QQQ` vs local `data/QQQ.parquet` | 4,981 days (`2007-01-03..2026-10-20`) | `1.0` (daily) | `−0.183%` | — | yes |
+| `BIL` vs local `data/BIL.parquet` | 4,880 days (`2007-05-30..2026-10-20`) | `1.0` (daily) | `−0.002%` | — | yes |
+
+- Latest common date across all four series: `2026-12-24`.
+- Note: a tiny floating-point tolerance (`_EPS = 1e-9`) was added to gate
+  comparisons in `crypto_trend_check.py` before any real run so exact
+  rounded boundaries (e.g. `1.1 - 0.20 == 0.9000000000000001`) do not fail
+  on binary rounding noise. No threshold changed.
+
+### Result: H-crypto-trend (2026-12-26) — ALL THREE RULES FAIL (CV & CV20 fail the 2023–2026 exam)
+
+- **Raw output:** `research_evidence/crypto_trend_20261226/crypto_trend_check.json`.
+- **Data:** `yfinance` bars cross-checked with Alpaca Crypto (D1 passed);
+  latest common date `2026-12-24`; `ETH-USD` first eligible signal
+  `2018-05-31` (traded `2018-06-01`).
+
+**Decision window, `2015-05-01` to `2022-12-31` (base fees: 30 bps crypto / 5 bps ETF):**
+
+| Rule | CAGR | Sharpe (vs BIL) | Max DD | Turnover/yr | Avg BTC / ETH / Cash |
+|---|---|---|---|---|---|
+| **BH** (hold BTC) | 74.0% | 1.120 | −83.4% | 0.13 | 100% / 0% / 0% |
+| **CT** (200d trend) | 90.0% | 1.334 | −66.2% | 1.87 | 46% / 15% / 39% |
+| **CV** (trend + 40% vol) | 57.9% | **1.403** | −33.3% | 1.87 | 31% / 7% / 62% |
+| **CV20** (trend + 20% vol) | 30.6% | 1.380 | **−19.0%** | 1.25 | 17% / 4% / 79% |
+| **V** (paper rule QQQ/BIL) | 10.3% | 0.550 | −28.6% | 0.78 | QQQ 89% / BIL 11% |
+| **B_QQQ** (hold QQQ) | 13.4% | 0.623 | −35.1% | 0.13 | QQQ 100% |
+
+**Stress version (60 bps + 1 extra calendar day for crypto; 25 bps + 1 session for V):**
+
+| Rule | CAGR | Sharpe | Max DD |
+|---|---|---|---|
+| **CT** | 88.4% | 1.320 | −68.9% |
+| **CV** | 56.2% | 1.380 | −35.0% |
+| **CV20** | 29.8% | 1.361 | −19.3% |
+| **V** | 9.7% | 0.522 | −28.6% |
+
+**Decision gates (2015–2022):**
+
+| Rule | G1 (vs BH risk) | G2 (vs V) | G3 (both sub-periods) | G4 (stress) | Passes decision? |
+|---|---|---|---|---|---|
+| **CT** | **no** (−66.2% vs −63.4% req.) | yes | yes | **no** (G1 fails) | **no** |
+| **CV** | yes | yes | yes | yes | **yes** |
+| **CV20** | yes | yes | yes | yes | **yes** |
+
+**Sub-periods (Sharpe / Total return):**
+- `2015–2018`: BH 1.381 (+1482%), CT 1.522 (+1821%), CV 1.643 (+832%),
+  CV20 1.631 (+286%), V 0.644 (+46%).
+- `2019–2022`: BH 0.862 (+340%), CT 1.139 (+615%), CV 1.142 (+256%),
+  CV20 1.102 (+101%), V 0.494 (+48%).
+
+**One-time final exam, `2023-01-01` to `2026-12-24` (`BIL` CAGR = `4.51%`):**
+
+| Rule | CAGR | Sharpe (vs BIL) | Max DD | E1 (DD) | E2 (Sharpe vs V) | E3 (CAGR ≥ BIL+5%) | Exam verdict |
+|---|---|---|---|---|---|---|---|
+| **BH** (hold BTC) | 31.4% | 0.717 | −65.5% | — | — | — | — |
+| **V** (paper rule) | 22.9% | 0.933 | −21.8% | — | — | — | — |
+| **B_QQQ** (hold QQQ) | 27.1% | 1.050 | −22.8% | — | — | — | — |
+| **CT** *(not eligible, info)* | −3.0% | 0.004 | −62.3% | — | — | — | — |
+| **CV** | **−1.4%** | **−0.031** | −52.8% | yes | **no** | **no** | **FAIL** |
+| **CV20** | **+0.4%** | **−0.169** | −30.3% | **no** | **no** | **no** | **FAIL** |
+
+**Exam yearly returns (`2023 / 2024 / 2025 / 2026`):**
+- **BH:** `+154.6% / +121.1% / −6.3% / −43.8%`
+- **CT:** `+32.6% / +37.4% / −31.6% / −28.8%`
+- **CV:** `+27.3% / +34.0% / −23.8% / −27.3%`
+- **CV20:** `+14.7% / +18.2% / −12.6% / −14.3%`
+- **V:** `+45.8% / +25.5% / +12.9% / +9.7%`
+- **B_QQQ:** `+53.4% / +25.6% / +20.8% / +11.4%`
+
+**Verdicts (by the pre-registered rule):**
+- **CT:** fails decision gates (G1, G4).
+- **CV:** fails the exam (E2, E3).
+- **CV20:** fails the exam (E1, E2, E3).
+
+**What this means in plain words:**
+- The 2023–2026 holdout exam caught a classic crypto regime shift. On
+  `2015–2022` alone, `CV` and `CV20` looked extraordinary (Sharpe `1.40`
+  and `1.38`, beating both BTC on risk and Rule V by a huge margin).
+- In `2023–2026`, monthly 200-day trend following on BTC/ETH fell apart:
+  it lagged hard during the `2023–2024` rallies (late entry + 50% ETH
+  drag + vol scaling), got whipsawed badly in `2025` (`CV −23.8%` while
+  BTC only slipped `−6.3%`), and still lost `−27.3%` in `2026` while
+  holding half the portfolio in `0%` USD cash as T-bills paid `4.5%/yr`.
+- By the pre-registered rule, **none** of `CT`, `CV`, or `CV20` is
+  re-tested with different lookbacks, rebalance cadences, coin lists, or
+  vol targets.
+
+**What does not change:** Rule V, the live paper bot, every gate, and
+every locked file remain untouched.
+
+## Hypothesis H-macro-trend (pre-registered 2026-12-26, before any data download or run)
+
+**Owner request:** close out the free-data, Alpaca-compatible, unlevered
+ETF research space with a genuine multi-asset macro trend test across
+stocks, bonds, gold, broad commodities, and the US dollar (with risk-off
+cash earning T-bill yield in `BIL`). Script (to be written):
+`research_evidence/macro_trend_20261226/macro_trend_check.py`.
+
+**Question:** In `H-multi-asset`, static inverse-vol `QQQ`/`TLT`/`GLD`
+(**M**) was smoother than Rule **V** (Sharpe `0.88` vs `0.64`, max DD
+`−25.1%` vs `−38.2%`), but lost `−19.3%` in `2022` when stocks and bonds
+fell together, and 2× leveraged **ML** failed (`−32.8%` in 2022). Can
+adding a **200-session trend filter** plus two inflation/crisis
+diversifiers (**`DBC`** broad commodities and **`UUP`** US Dollar) across
+5 macro ETFs (`QQQ`, `TLT`, `GLD`, `DBC`, `UUP`, parking risk-off cash in
+**`BIL`**) beat both Rule **V** and Rule **M** on Sharpe and drawdown —
+without leverage — and hold up in `2023–2026`?
+
+**Honest expectations & limits (written down before any run):**
+- Commodities (`DBC`) and USD (`UUP`) plus a trend filter target
+  inflation shocks like `2022` as well as deflation crashes like `2008`,
+  while idle risk-off slots earn `BIL` T-bill yield (unlike
+  `H-crypto-trend`'s `0%` USD cash).
+- Unlevered multi-asset macro trend will almost certainly earn **lower
+  raw CAGR** than `QQQ` / Rule V in strong equity bull runs (`2013–2021`,
+  `2023–2026`). This is a **Sharpe & drawdown** hypothesis, not a `QQQ`
+  CAGR-beater. Whipsaws in choppy commodities/bonds/FX can also drag
+  returns below `BIL`.
+- No live code, locked file, or Rule V setting changes here.
+
+**Universe:**
+- Risky macro ETFs (5): `QQQ` (US equities), `TLT` (long US Treasuries),
+  `GLD` (gold), `DBC` (broad commodities), `UUP` (US Dollar Index).
+- Cash ETF: `BIL` (1–3 Month US T-Bills).
+
+**Two fixed unlevered rules (gross ≤ 1.0; signal at month-end NYSE Close, trade at next NYSE Open):**
+
+| Rule | Description | Fixed settings |
+|---|---|---|
+| **MT** | Macro Trend (fixed inverse-vol slots) | Compute each of the 5 ETFs' 63-session annualised volatility (`std(ddof=1) × sqrt(252)`). Base slot `base_i = (1 / vol_i) / sum(1 / vol_j)`. Hold `base_i` if `Close_i > 200-session SMA_i` (inclusive), else `0.0`. Remainder goes to `BIL`. |
+| **MTV** | Macro Trend + 20% Vol Target (reallocated across trending assets) | Filter to the 5 ETFs with `Close_i > 200-session SMA_i`. If none qualify, hold `100% BIL`. Otherwise compute inverse-vol base weights across the **trending** subset (`base_i ∝ 1 / vol_i`, summing to `1.0`), compute the 63-session annualised volatility of that trending mix (`mix_vol`, counting cross-asset correlations), and scale by `k = min(1.0, 0.20 / mix_vol)`. Hold `k × base_i`, rest (`1.0 - k`) in `BIL`. Gross ≤ 1.0. |
+
+**References (recomputed on the exact same dates and cost model):**
+- **V:** Rule V (`QQQ` = `min(1, 20% / 63-session QQQ vol)`, rest in `BIL`).
+- **M:** Rule M from `H-multi-asset` (`QQQ`/`TLT`/`GLD` inverse-vol, 20%
+  mix vol target, gross ≤ 1.0, rest in `BIL`).
+- **B_QQQ:** Buy-and-hold `QQQ` (recorded for context only).
+
+**Costs & stress (exact same as `H-multi-asset`):**
+- **Base:** **5 bps** per unit of weight changed, summed across all 6 ETF
+  legs including `BIL` (first purchase pays on 100%).
+- **Stress:** **25 bps** per unit traded + **1 extra NYSE session of
+  delay** (trade 2 sessions after month-end Close).
+
+**Step 0 — Data gate D1 (checked before any strategy run):**
+- Download `QQQ`, `TLT`, `GLD`, `DBC`, `UUP`, `BIL` from `yfinance`
+  (`start="2006-01-01"`, `auto_adjust=True`) into
+  `research_evidence/macro_trend_20261226/data/`. Never write to `data/`.
+- Cross-check `QQQ`, `TLT`, `GLD`, `BIL` against local `data/*.parquet`
+  over their overlap: daily return correlation **≥ 0.999** and cumulative
+  growth gap **≤ ±1%**.
+- Verify `UUP` (and every other risky ETF) has **≥ 200 NYSE sessions on
+  or before `2007-12-31`** (`BIL` starts `2007-05-30` and needs no
+  200-session SMA).
+- Missing sessions relative to `QQQ` inside `2008-01-02..2022-12-30` and
+  `2023-01-03..latest` must be **< 1%** for every asset, with zero NaNs
+  or non-positive prices.
+- If D1 fails, stop ("not testable with this source") and do not run the
+  engine.
+
+**Windows:**
+- **Decision window:** `2008-01-02` to `2022-12-30` (15 full years; all 5
+  macro assets have ≥ 200 sessions on `2007-12-31`).
+- **Sub-periods (for G3):** `2008-01-02..2012-12-31`,
+  `2013-01-01..2017-12-31`, `2018-01-01..2022-12-30`.
+- **Exam window (used ONCE, only for rules passing G1–G4):** `2023-01-03`
+  to the latest common date (`2026-12-24`).
+
+**Decision gates (`2008-01-02` to `2022-12-30`):**
+- **G1 (Beats V clearly and at least matches M on Sharpe):** Sharpe ≥
+  `V Sharpe + 0.25` **AND** Sharpe ≥ `M Sharpe`.
+- **G2 (Clearly shallower drawdown than V, no worse than M):** max
+  drawdown ≥ `V max drawdown + 15.0` pts **AND** max drawdown ≥
+  `M max drawdown`.
+- **G3 (Consistent across cycles):** Beats `V` on Sharpe in **at least 2
+  of 3** sub-periods (`2008–2012`, `2013–2017`, `2018–2022`) **AND**
+  total return > 0% in all 3 sub-periods.
+- **G4 (Survives stress):** G1 and G2 still hold under **stress**
+  (`25 bps` + 1 extra NYSE session delay, vs stressed V and M).
+
+**Final exam gates (`2023-01-03` to `2026-12-24`, used ONCE, ONLY for rules passing G1–G4):**
+- **E1 (Drawdown):** max drawdown ≥ `V exam max drawdown` **AND** ≥
+  `M exam max drawdown - 5.0` pts.
+- **E2 (Sharpe):** exam Sharpe ≥ `V exam Sharpe - 0.20` **AND** ≥
+  `M exam Sharpe - 0.15`.
+- **E3 (Beats T-bills):** exam CAGR ≥ `BIL exam CAGR + 3.0` pts/yr.
+
+**What pass/fail means:**
+- Evidence only. No locked files, live config, or Rule V settings change.
+- Failed ideas are **not** re-tested with other ETF lists, lookbacks, or
+  targets.
+- Passing ideas would still need owner approval and a pre-registered
+  forward test before any paper or live trading.
+
+### Implementation notes for H-macro-trend (2026-12-26, after D1, before any engine run)
+
+**D1 result: PASS.** Output:
+`research_evidence/macro_trend_20261226/macro_trend_d1.json`. All 6 ETFs
+downloaded from `yfinance` (`auto_adjust=True`, `start="2006-01-01"`) into
+`research_evidence/macro_trend_20261226/data/` (main `data/` untouched).
+
+| ETF | Sessions ≤ `2007-12-31` | Local overlap | Daily corr | Growth gap | Missing / bad | Pass? |
+|---|---|---|---|---|---|---|
+| `QQQ` | 502 | 5,232 days | `1.0` | `−0.183%` | `0%` / `0` | yes |
+| `TLT` | 502 | 5,219 days | `0.99998` | `+0.403%` | `0%` / `0` | yes |
+| `GLD` | 502 | 5,232 days | `0.99999` | `−0.309%` | `0%` / `0` | yes |
+| `DBC` | 479 | — | — | — | `0%` / `0` | yes |
+| `UUP` | 212 | — | — | — | `0%` / `0` | yes |
+| `BIL` | 150 | 4,880 days | `1.0` | `−0.002%` | `0%` / `0` | yes |
+
+- Latest common date across all 6 ETFs: `2026-12-24`.
+
+### Result: H-macro-trend (2026-12-26) — BOTH RULES FAIL DECISION GATES (2023–2026 exam unused)
+
+- **Raw output:** `research_evidence/macro_trend_20261226/macro_trend_check.json`.
+- **Data:** `yfinance` auto-adjusted ETFs (D1 passed); latest common date
+  `2026-12-24`.
+
+**Decision window, `2008-01-02` to `2022-12-30` (base: 5 bps across all 6 legs):**
+
+| Rule | CAGR | Sharpe (vs BIL) | Max DD | Turnover/yr | Avg weights `QQQ / TLT / GLD / DBC / UUP / BIL` |
+|---|---|---|---|---|---|
+| **V** (Rule V: QQQ/BIL) | 11.4% | 0.648 | −32.9% | 1.13 | `0.89 / — / — / — / — / 0.11` |
+| **M** (QQQ/TLT/GLD) | 8.2% | **0.809** | −25.1% | 0.99 | `0.29 / 0.38 / 0.34 / — / — / 0.00` |
+| **B_QQQ** (hold QQQ) | 12.6% | 0.614 | −49.4% | 0.07 | `1.00 / — / — / — / — / 0.00` |
+| **MT** (5-ETF trend slots) | 4.4% | 0.751 | **−11.0%** | 3.53 | `0.12 / 0.11 / 0.10 / 0.08 / 0.20 / 0.39` |
+| **MTV** (5-ETF trend, 20% vol) | 7.3% | 0.747 | −19.8% | 4.76 | `0.22 / 0.17 / 0.16 / 0.13 / 0.30 / 0.01` |
+
+**Stress version (25 bps + 1 extra NYSE session delay):**
+
+| Rule | CAGR | Sharpe | Max DD |
+|---|---|---|---|
+| **V** | 10.8% | 0.621 | −33.2% |
+| **M** | 8.0% | 0.791 | −25.2% |
+| **MT** | 3.8% | 0.632 | −13.2% |
+| **MTV** | 6.5% | 0.657 | −22.1% |
+
+**Decision gates (`2008–2022`):**
+
+| Rule | G1 (Sharpe ≥ V+0.25 & ≥ M) | G2 (DD ≥ V+15 & ≥ M) | G3 (beats V 2/3 & all +) | G4 (stress) | Passes decision? |
+|---|---|---|---|---|---|
+| **MT** | **no** (`0.751` vs `0.898` / `0.809`) | yes | yes (2/3, all +) | **no** (G1 fails) | **no** |
+| **MTV** | **no** (`0.747` vs `0.898` / `0.809`) | **no** (`−19.8%` vs `−17.9%` req.) | yes (2/3, all +) | **no** (G1, G2 fail) | **no** |
+
+**Sub-periods (CAGR / Sharpe / Max DD):**
+- `2008–2012`: V `6.9% / 0.438 / −32.9%`, M `12.9% / 1.207 / −13.1%`,
+  MT `3.3% / 0.459 / −9.8%`, MTV `4.9% / 0.442 / −16.4%`.
+- `2013–2017`: V `19.2% / 1.305 / −16.5%`, M `6.8% / 0.860 / −10.3%`,
+  MT `3.7% / 0.942 / −5.3%`, MTV `7.4% / 0.957 / −9.2%`.
+- `2018–2022`: V `7.9% / 0.396 / −28.6%`, M `5.0% / 0.396 / −25.1%`,
+  MT `6.1% / 1.031 / −4.0%`, MTV `9.5% / 0.950 / −8.1%`.
+
+**Crash years (`2008 / 2020 / 2022`):**
+- **B_QQQ:** `−41.8% / +48.4% / −32.6%`
+- **V:** `−29.7% / +15.4% / −23.5%`
+- **M:** `+7.4% / +26.4% / −19.3%`
+- **MT:** `+7.8% / +7.7% / +5.1%` (only 1 negative year in 15: `2012 −5.1%`)
+- **MTV:** `+10.6% / +17.4% / +3.8%` (only 1 negative year in 15: `2012 −8.4%`)
+
+**Verdicts (by the pre-registered rule):**
+- **MT:** fails decision gates (G1, G4).
+- **MTV:** fails decision gates (G1, G2, G4).
+- **`2023–2026` exam:** **not used** (`exam_used: false`).
+
+**What this means in plain words:**
+- **The crash protection worked remarkably well:** `MT` and `MTV` made
+  money in **both** `2008` (`+7.8%` / `+10.6%`) and `2022` (`+5.1%` /
+  `+3.8%`), with `−11.0%` / `−19.8%` worst drawdowns over 15 years and
+  only a single losing year (`2012`).
+- **But they failed the Sharpe & return bar over the full 15 years:**
+  low-volatility `UUP` (US dollar) soaked up 20–30% of the portfolio via
+  inverse-vol weighting, `3.5–4.8×/yr` turnover ate into returns under
+  the 25 bps stress test, and `M` (`QQQ`/`TLT`/`GLD` without trend or
+  commodities/USD) still beat both on full-period Sharpe (`0.809` vs
+  `0.751` / `0.747`) largely thanks to `2008–2012`'s bond+gold rally.
+- By the pre-registered rule, **neither rule is re-tested** with other
+  ETF lists, lookbacks, weighting schemes, or vol targets.
+- Across all free-data, unlevered, Alpaca-compatible tests, **Rule V**
+  (higher return) and **Rule M** (smoother ride) remain the only two
+  rules that passed every pre-registered gate and holdout exam.
+
+**What does not change:** Rule V, the live paper bot, every gate, and
+every locked file remain untouched.
