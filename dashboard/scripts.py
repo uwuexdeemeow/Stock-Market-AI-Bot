@@ -24,37 +24,20 @@ from typing import Any
 # Mirrors the grouping in CLAUDE.md so users see scripts where they expect.
 # Anything not matched falls into "Other".
 SCRIPT_CATEGORIES: dict[str, set[str]] = {
-    "Strategy & research": {
-        "core_satellite_alpha",
-        "core_satellite_nested_walkforward", "core_satellite_tqqq",
-        "feature_quality_diagnostic", "fundamental_features",
-        "pipeline_shared", "portfolio_manager",
-        "research", "sentiment_engine", "settings",
-        "social_sentiment", "ranker_utils", "cross_sectional_features",
-        "intraday_features",
-    },
-    "Robustness & validation": {
-        "alpha_factor_backtest",
-        "core_satellite_drawdown_throttle", "core_satellite_execution_stress",
-        "core_satellite_survivorship_audit", "factor_decay_monitor",
-        "factor_data_health",
-        "feature_health", "regime_monitor", "robustness_scoring",
-        "survivorship_audit", "walkforward_analyzer",
-    },
     "Live paper trading": {
         "alpaca_paper_gauntlet", "alpaca_paper_trading", "alpaca_protection",
-        "broker_health", "broker_interface",
-        "daily_run", "execution_guard", "execution_model", "fill_monitor",
-        "paper_health", "paper_scorecard",
-        "paper_shadow_compare",
-        "publish_live_config_from_csv", "refresh_etf_data", "risk_sizing",
-        "signal_freshness", "status", "trade_rules",
+        "broker_health", "broker_truth", "daily_run", "execution_guard",
+        "execution_scorecard", "execution_cost_calibration", "fill_monitor",
+        "paper_health", "paper_validation_epoch", "refresh_etf_data",
+        "regime_monitor", "status", "v_rule_signal",
+    },
+    "Checks & reports": {
+        "forward_test_monitor", "run_evidence", "workflow_watchdog",
+        "workflow_failure_annotation",
     },
     "Infrastructure": {
-        "config_health", "data_provider", "data_validation",
-        "experiment_ledger", "http_retry", "log_cleanup", "monitor",
-        "monitor_heartbeat", "notifications", "options_iv_provider",
-        "safe_io", "quant_common",
+        "config_health", "data_validation", "log_cleanup", "monitor",
+        "monitor_heartbeat",
     },
 }
 
@@ -271,21 +254,32 @@ def parse_script(path: Path) -> Script | None:
 
 
 # ── Discovery ─────────────────────────────────────────────────────────────
-# Hidden / internal scripts we don't want to expose as "runnable".
+# Not offered on the Run Scripts page: imported-only helpers, and the retired
+# core-alpha strategy (Documentation/CORE_ALPHA_RETIREMENT_PLAN.md).
 HIDDEN_SCRIPTS: set[str] = {
-    "dashboard",            # would create a runaway recursion
-    "settings",             # imported, not run
-    "pipeline_shared",      # imported module
-    "broker_interface",     # imported module
-    "data_provider", "http_retry", "safe_io", "notifications",
-    "model",
-    "execution_model", "trade_rules",
-    "options_iv_provider", "sentiment_engine", "social_sentiment",
-    "ranker_utils", "robustness_scoring",
-    "cross_sectional_features", "intraday_features",
-    "fundamental_features",
-    "feature_health",
-    "quant_common",         # imported helper module
+    "dashboard", "settings", "broker_interface", "data_provider", "http_retry",
+    "safe_io", "notifications", "v_rule_helper",
+    # retired core-alpha
+    "alpha_factor_backtest", "audit_gap_register", "causal_research",
+    "core_satellite_alpha", "core_satellite_calendar_robustness",
+    "core_satellite_drawdown_throttle", "core_satellite_execution_stress",
+    "core_satellite_nested_walkforward", "core_satellite_survivorship_audit",
+    "core_satellite_tqqq", "corrected_audit", "corrected_data",
+    "cross_sectional_features", "edge_ablation", "edge_evidence",
+    "execution_model", "experiment_ledger", "factor_data_health",
+    "factor_decay_monitor", "feature_health", "feature_quality_diagnostic",
+    "feature_research", "fractional_shadow_paper", "fundamental_features",
+    "intraday_features", "membership_reconciliation", "options_iv_provider",
+    "paper_scorecard", "paper_shadow_compare", "pipeline_shared",
+    "portfolio_ledger", "portfolio_manager", "prepare_colab_walkforward",
+    "publish_live_config_from_csv", "quant_common", "quant_performance_audit",
+    "ranker_utils", "refresh_local_research_data", "research",
+    "research_output_guard", "robustness_review", "robustness_scoring",
+    "robustness_snapshot_gate", "run_walkforward_batched",
+    "score_predictiveness_audit", "sentiment_engine", "shadow_paper_journal",
+    "social_sentiment", "survivorship_audit", "trade_rules",
+    "universe_membership", "validate_fixed_live_config", "validation_bundle",
+    "walkforward_analyzer", "walkforward_selector_diagnostics",
 }
 
 
@@ -315,8 +309,7 @@ def scripts_by_category(scripts: list[Script]) -> dict[str, list[Script]]:
     """Group discovered scripts into the CLAUDE.md categories."""
     grouped: dict[str, list[Script]] = {
         "Live paper trading": [],
-        "Strategy & research": [],
-        "Robustness & validation": [],
+        "Checks & reports": [],
         "Infrastructure": [],
         "Other": [],
     }

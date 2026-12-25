@@ -1,32 +1,29 @@
 {
   "purpose": "feature_health_profile",
-  "source_fingerprints": {
-    "feature_quality_report.json": "f2f1ef240ae6ca979f36a14a52c496969ffeb8e287780a0367314ce94270e8fa",
-    "feature_research_summary.csv": "596c3043ebb2345f6c889b12c5d2e9899710d8d50356ac7119f632b4acaec96a"
-  },
   "correlation_cluster_threshold": 0.7,
   "decay_quarantine_ratio": 0.5,
   "decay_watch_ratio": 0.8,
   "min_active_clusters": 6,
   "max_cluster_weight_allowed": 0.25,
   "summary": {
-    "raw_feature_count": 42,
-    "cluster_count": 10,
+    "raw_feature_count": 36,
+    "cluster_count": 9,
     "active_cluster_count": 8,
     "effective_cluster_count": 8,
     "quarantined_features": [
-      "factor_liquidity_dollar_vol_20d",
-      "xs_rank_market_factor_liquidity_dollar_vol_20d",
-      "xs_rank_sector_factor_liquidity_dollar_vol_20d",
+      "ret_vs_sector_1d",
       "macd_hist",
-      "vol_trend_20_60"
+      "vwap_dist",
+      "dist_ma20",
+      "bb_pos"
     ],
     "watchlist_features": [
-      "xs_rank_market_factor_illiquidity_amihud_20d",
-      "factor_illiquidity_amihud_20d"
+      "ret_1d",
+      "xs_rank_sector_factor_liquidity_dollar_vol_20d",
+      "vol_trend_20_60"
     ],
     "structurally_unavailable_features": [],
-    "max_cluster_weight": 0.125,
+    "max_cluster_weight": 0.142857,
     "feature_health_gate_pass": true,
     "feature_health_gate_reasons": []
   },
@@ -35,235 +32,235 @@
       "feature": "factor_liquidity_dollar_vol_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_liquidity_dollar_vol_20d",
-      "health_state": "quarantined",
-      "recent_vs_full_ratio": 0.6462239658454969,
-      "recent_ic": -0.011201,
-      "full_ic": -0.017333,
-      "active_candidate": false,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.0212741816531457,
+      "recent_ic": -0.018002,
+      "full_ic": -0.017627,
+      "active_candidate": true,
       "forced_quarantine_reason": "",
-      "root_quarantine_inherited": true,
-      "contributes_to_score": false,
-      "effective_weight": 0.0
+      "root_quarantine_inherited": false,
+      "contributes_to_score": true,
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_liquidity_dollar_vol_20d",
-      "health_state": "quarantined",
-      "recent_vs_full_ratio": 0.7051870324189528,
-      "recent_ic": -0.014139,
-      "full_ic": -0.02005,
-      "active_candidate": false,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.200009821253192,
+      "recent_ic": -0.024437,
+      "full_ic": -0.020364,
+      "active_candidate": true,
       "forced_quarantine_reason": "",
-      "root_quarantine_inherited": true,
-      "contributes_to_score": false,
-      "effective_weight": 0.0
+      "root_quarantine_inherited": false,
+      "contributes_to_score": true,
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_factor_illiquidity_amihud_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_illiquidity_amihud_20d",
-      "health_state": "watchlist",
-      "recent_vs_full_ratio": 0.7739291248063177,
-      "recent_ic": 0.015484,
-      "full_ic": 0.020007,
+      "health_state": "strengthening",
+      "recent_vs_full_ratio": 2.028801787362184,
+      "recent_ic": 0.041771,
+      "full_ic": 0.020589,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
-      "contributes_to_score": false,
-      "effective_weight": 0.0
+      "contributes_to_score": true,
+      "effective_weight": 0.142857
     },
     {
       "feature": "factor_illiquidity_amihud_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_illiquidity_amihud_20d",
-      "health_state": "watchlist",
-      "recent_vs_full_ratio": 0.6700030147723848,
-      "recent_ic": 0.011112,
-      "full_ic": 0.016585,
+      "health_state": "strengthening",
+      "recent_vs_full_ratio": 1.900852504963214,
+      "recent_ic": 0.032554,
+      "full_ic": 0.017126,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
-      "contributes_to_score": false,
-      "effective_weight": 0.0
+      "contributes_to_score": true,
+      "effective_weight": 0.142857
     },
     {
       "feature": "dist_ma5",
       "cluster_id": "cluster_02",
       "canonical_root": "dist_ma5",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.196296984333395,
-      "recent_ic": -0.035468,
-      "full_ic": -0.016149,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 0.8737494352288131,
+      "recent_ic": -0.013537,
+      "full_ic": -0.015493,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_3d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_3d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.6650745878042397,
-      "recent_ic": -0.040733,
-      "full_ic": -0.015284,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.3275567987992085,
+      "recent_ic": -0.019458,
+      "full_ic": -0.014657,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "dist_ma10",
       "cluster_id": "cluster_02",
       "canonical_root": "dist_ma10",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.277465708687133,
-      "recent_ic": -0.034868,
-      "full_ic": -0.01531,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.0739048642837947,
+      "recent_ic": -0.015984,
+      "full_ic": -0.014884,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_5d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.7241730625551854,
-      "recent_ic": -0.040108,
-      "full_ic": -0.014723,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.4645892351274787,
+      "recent_ic": -0.02068,
+      "full_ic": -0.01412,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_ret_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_5d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.712720632988436,
-      "recent_ic": -0.040113,
-      "full_ic": -0.014787,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.40959175024721,
+      "recent_ic": -0.019957,
+      "full_ic": -0.014158,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_vs_spy_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_5d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.7217698154180234,
-      "recent_ic": -0.040108,
-      "full_ic": -0.014736,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.4660428186587269,
+      "recent_ic": -0.02068,
+      "full_ic": -0.014106,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_vs_qqq_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_5d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.7304785894206547,
-      "recent_ic": -0.040108,
-      "full_ic": -0.014689,
+      "health_state": "healthy",
+      "recent_vs_full_ratio": 1.4697938877043355,
+      "recent_ic": -0.02068,
+      "full_ic": -0.01407,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_factor_illiquidity_amihud_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_illiquidity_amihud_20d",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": 1.1774044674173898,
-      "recent_ic": 0.025512,
-      "full_ic": 0.021668,
+      "health_state": "strengthening",
+      "recent_vs_full_ratio": 2.6506366177188236,
+      "recent_ic": 0.059748,
+      "full_ic": 0.022541,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_ret_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_5d",
       "health_state": "strengthening",
-      "recent_vs_full_ratio": 3.231576848960064,
-      "recent_ic": -0.048632,
-      "full_ic": -0.015049,
+      "recent_vs_full_ratio": 1.8067870441930722,
+      "recent_ic": -0.025716,
+      "full_ic": -0.014233,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_vs_sector_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "ret_vs_sector_5d",
       "health_state": "strengthening",
-      "recent_vs_full_ratio": 3.718665236863685,
-      "recent_ic": -0.058952,
-      "full_ic": -0.015853,
+      "recent_vs_full_ratio": 2.004280363830926,
+      "recent_ic": -0.029968,
+      "full_ic": -0.014952,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "sector_rs_slope_5d",
       "cluster_id": "cluster_02",
       "canonical_root": "sector_rs_slope_5d",
       "health_state": "strengthening",
-      "recent_vs_full_ratio": 3.7547515312243482,
-      "recent_ic": -0.059464,
-      "full_ic": -0.015837,
+      "recent_vs_full_ratio": 2.0326123350967658,
+      "recent_ic": -0.030353,
+      "full_ic": -0.014933,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_1d",
       "cluster_id": "cluster_03",
       "canonical_root": "ret_1d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.357924151696607,
-      "recent_ic": -0.029533,
-      "full_ic": -0.012525,
+      "health_state": "watchlist",
+      "recent_vs_full_ratio": 0.7436391027787077,
+      "recent_ic": -0.008885,
+      "full_ic": -0.011948,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.071429
     },
     {
       "feature": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
       "cluster_id": "cluster_01",
       "canonical_root": "factor_liquidity_dollar_vol_20d",
-      "health_state": "quarantined",
-      "recent_vs_full_ratio": 0.11629053461875546,
-      "recent_ic": -0.002123,
-      "full_ic": -0.018256,
-      "active_candidate": false,
+      "health_state": "watchlist",
+      "recent_vs_full_ratio": 0.7441723695466211,
+      "recent_ic": -0.013919,
+      "full_ic": -0.018704,
+      "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": false,
@@ -273,24 +270,24 @@
       "feature": "ret_vs_sector_1d",
       "cluster_id": "cluster_03",
       "canonical_root": "ret_vs_sector_1d",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.4955602847288474,
-      "recent_ic": -0.034007,
-      "full_ic": -0.013627,
-      "active_candidate": true,
+      "health_state": "quarantined",
+      "recent_vs_full_ratio": 0.49040427874783704,
+      "recent_ic": -0.006235,
+      "full_ic": -0.012714,
+      "active_candidate": false,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
+      "contributes_to_score": false,
+      "effective_weight": 0.0
     },
     {
       "feature": "macd_hist",
       "cluster_id": "cluster_04",
       "canonical_root": "macd_hist",
       "health_state": "quarantined",
-      "recent_vs_full_ratio": -0.724699572946668,
-      "recent_ic": 0.007297,
-      "full_ic": -0.010069,
+      "recent_vs_full_ratio": -0.8967095015576324,
+      "recent_ic": 0.009211,
+      "full_ic": -0.010272,
       "active_candidate": false,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
@@ -301,24 +298,10 @@
       "feature": "vwap_dist",
       "cluster_id": "cluster_02",
       "canonical_root": "vwap_dist",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": 1.3247175359851417,
-      "recent_ic": -0.017118,
-      "full_ic": -0.012922,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "vol_trend_20_60",
-      "cluster_id": "cluster_05",
-      "canonical_root": "vol_trend_20_60",
       "health_state": "quarantined",
-      "recent_vs_full_ratio": -1.4098538170005415,
-      "recent_ic": 0.01302,
-      "full_ic": -0.009235,
+      "recent_vs_full_ratio": 0.42405218100285363,
+      "recent_ic": -0.005201,
+      "full_ic": -0.012265,
       "active_candidate": false,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
@@ -326,46 +309,60 @@
       "effective_weight": 0.0
     },
     {
-      "feature": "uptick_ratio",
-      "cluster_id": "cluster_06",
-      "canonical_root": "uptick_ratio",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 3.4232291254451916,
-      "recent_ic": -0.034602,
-      "full_ic": -0.010108,
+      "feature": "vol_trend_20_60",
+      "cluster_id": "cluster_05",
+      "canonical_root": "vol_trend_20_60",
+      "health_state": "watchlist",
+      "recent_vs_full_ratio": 0.6778913609941871,
+      "recent_ic": -0.006764,
+      "full_ic": -0.009978,
       "active_candidate": true,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.071429
+    },
+    {
+      "feature": "uptick_ratio",
+      "cluster_id": "cluster_06",
+      "canonical_root": "uptick_ratio",
+      "health_state": "strengthening",
+      "recent_vs_full_ratio": 2.7779233870967746,
+      "recent_ic": -0.027557,
+      "full_ic": -0.00992,
+      "active_candidate": true,
+      "forced_quarantine_reason": "",
+      "root_quarantine_inherited": false,
+      "contributes_to_score": true,
+      "effective_weight": 0.142857
     },
     {
       "feature": "dist_ma20",
       "cluster_id": "cluster_02",
       "canonical_root": "dist_ma20",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": 1.4114664267604482,
-      "recent_ic": -0.017258,
-      "full_ic": -0.012227,
-      "active_candidate": true,
+      "health_state": "quarantined",
+      "recent_vs_full_ratio": 0.15570307785153895,
+      "recent_ic": -0.001806,
+      "full_ic": -0.011599,
+      "active_candidate": false,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
+      "contributes_to_score": false,
+      "effective_weight": 0.0
     },
     {
       "feature": "bb_pos",
       "cluster_id": "cluster_02",
       "canonical_root": "bb_pos",
-      "health_state": "strengthening",
-      "recent_vs_full_ratio": 2.3598314863998535,
-      "recent_ic": -0.025767,
-      "full_ic": -0.010919,
-      "active_candidate": true,
+      "health_state": "quarantined",
+      "recent_vs_full_ratio": 0.4810889645114244,
+      "recent_ic": -0.004948,
+      "full_ic": -0.010285,
+      "active_candidate": false,
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
+      "contributes_to_score": false,
+      "effective_weight": 0.0
     },
     {
       "feature": "rsi_7",
@@ -379,7 +376,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_factor_mom_12_1",
@@ -393,7 +390,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "ret_10d",
@@ -407,7 +404,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_ret_10d",
@@ -421,7 +418,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_factor_resid_mom_sector_12_1",
@@ -435,7 +432,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_factor_mom_12_1",
@@ -449,7 +446,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "factor_mom_12_1",
@@ -463,21 +460,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "xs_rank_sector_factor_idio_vol_252_spy",
-      "cluster_id": "cluster_08",
-      "canonical_root": "factor_idio_vol_252_spy",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_ret_10d",
@@ -491,11 +474,11 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "rsi_divergence",
-      "cluster_id": "cluster_09",
+      "cluster_id": "cluster_08",
       "canonical_root": "rsi_divergence",
       "health_state": "healthy",
       "recent_vs_full_ratio": null,
@@ -505,11 +488,11 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_sector_factor_beta_252_spy",
-      "cluster_id": "cluster_10",
+      "cluster_id": "cluster_09",
       "canonical_root": "factor_beta_252_spy",
       "health_state": "healthy",
       "recent_vs_full_ratio": null,
@@ -519,7 +502,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "xs_rank_market_factor_resid_mom_sector_12_1",
@@ -533,7 +516,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "feature": "factor_resid_mom_sector_12_1",
@@ -547,77 +530,7 @@
       "forced_quarantine_reason": "",
       "root_quarantine_inherited": false,
       "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "ret_vs_spy_20d",
-      "cluster_id": "cluster_02",
-      "canonical_root": "ret_20d",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "ret_vs_qqq_20d",
-      "cluster_id": "cluster_02",
-      "canonical_root": "ret_20d",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "rsi_14",
-      "cluster_id": "cluster_02",
-      "canonical_root": "rsi_14",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "xs_rank_market_rsi_14",
-      "cluster_id": "cluster_02",
-      "canonical_root": "rsi_14",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
-    },
-    {
-      "feature": "xs_rank_market_factor_idio_vol_252_spy",
-      "cluster_id": "cluster_08",
-      "canonical_root": "factor_idio_vol_252_spy",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "recent_ic": null,
-      "full_ic": null,
-      "active_candidate": true,
-      "forced_quarantine_reason": "",
-      "root_quarantine_inherited": false,
-      "contributes_to_score": true,
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     }
   ],
   "clusters": [
@@ -638,14 +551,14 @@
       "health_state": "active",
       "raw_weight": 1.0,
       "contributing_features": [
-        "xs_rank_sector_factor_illiquidity_amihud_20d"
-      ],
-      "quarantined_features": [
         "factor_liquidity_dollar_vol_20d",
         "xs_rank_market_factor_liquidity_dollar_vol_20d",
-        "xs_rank_sector_factor_liquidity_dollar_vol_20d"
+        "xs_rank_market_factor_illiquidity_amihud_20d",
+        "factor_illiquidity_amihud_20d",
+        "xs_rank_sector_factor_illiquidity_amihud_20d"
       ],
-      "effective_weight": 0.125
+      "quarantined_features": [],
+      "effective_weight": 0.142857
     },
     {
       "cluster_id": "cluster_02",
@@ -655,11 +568,9 @@
         "dist_ma20",
         "dist_ma5",
         "ret_10d",
-        "ret_20d",
         "ret_3d",
         "ret_5d",
         "ret_vs_sector_5d",
-        "rsi_14",
         "rsi_7",
         "sector_rs_slope_5d",
         "vwap_dist"
@@ -681,11 +592,7 @@
         "rsi_7",
         "ret_10d",
         "xs_rank_market_ret_10d",
-        "xs_rank_sector_ret_10d",
-        "ret_vs_spy_20d",
-        "ret_vs_qqq_20d",
-        "rsi_14",
-        "xs_rank_market_rsi_14"
+        "xs_rank_sector_ret_10d"
       ],
       "health_state": "active",
       "raw_weight": 1.0,
@@ -700,20 +607,17 @@
         "xs_rank_sector_ret_5d",
         "ret_vs_sector_5d",
         "sector_rs_slope_5d",
-        "vwap_dist",
-        "dist_ma20",
-        "bb_pos",
         "rsi_7",
         "ret_10d",
         "xs_rank_market_ret_10d",
-        "xs_rank_sector_ret_10d",
-        "ret_vs_spy_20d",
-        "ret_vs_qqq_20d",
-        "rsi_14",
-        "xs_rank_market_rsi_14"
+        "xs_rank_sector_ret_10d"
       ],
-      "quarantined_features": [],
-      "effective_weight": 0.125
+      "quarantined_features": [
+        "vwap_dist",
+        "dist_ma20",
+        "bb_pos"
+      ],
+      "effective_weight": 0.142857
     },
     {
       "cluster_id": "cluster_03",
@@ -725,14 +629,15 @@
         "ret_1d",
         "ret_vs_sector_1d"
       ],
-      "health_state": "active",
-      "raw_weight": 1.0,
+      "health_state": "watchlist",
+      "raw_weight": 0.5,
       "contributing_features": [
-        "ret_1d",
+        "ret_1d"
+      ],
+      "quarantined_features": [
         "ret_vs_sector_1d"
       ],
-      "quarantined_features": [],
-      "effective_weight": 0.125
+      "effective_weight": 0.071429
     },
     {
       "cluster_id": "cluster_04",
@@ -758,13 +663,13 @@
       "features": [
         "vol_trend_20_60"
       ],
-      "health_state": "quarantined",
-      "raw_weight": 0.0,
-      "contributing_features": [],
-      "quarantined_features": [
+      "health_state": "watchlist",
+      "raw_weight": 0.5,
+      "contributing_features": [
         "vol_trend_20_60"
       ],
-      "effective_weight": 0.0
+      "quarantined_features": [],
+      "effective_weight": 0.071429
     },
     {
       "cluster_id": "cluster_06",
@@ -780,7 +685,7 @@
         "uptick_ratio"
       ],
       "quarantined_features": [],
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "cluster_id": "cluster_07",
@@ -807,44 +712,26 @@
         "factor_resid_mom_sector_12_1"
       ],
       "quarantined_features": [],
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "cluster_id": "cluster_08",
       "canonical_roots": [
-        "factor_idio_vol_252_spy"
+        "rsi_divergence"
       ],
       "features": [
-        "xs_rank_sector_factor_idio_vol_252_spy",
-        "xs_rank_market_factor_idio_vol_252_spy"
+        "rsi_divergence"
       ],
       "health_state": "active",
       "raw_weight": 1.0,
       "contributing_features": [
-        "xs_rank_sector_factor_idio_vol_252_spy",
-        "xs_rank_market_factor_idio_vol_252_spy"
+        "rsi_divergence"
       ],
       "quarantined_features": [],
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     },
     {
       "cluster_id": "cluster_09",
-      "canonical_roots": [
-        "rsi_divergence"
-      ],
-      "features": [
-        "rsi_divergence"
-      ],
-      "health_state": "active",
-      "raw_weight": 1.0,
-      "contributing_features": [
-        "rsi_divergence"
-      ],
-      "quarantined_features": [],
-      "effective_weight": 0.125
-    },
-    {
-      "cluster_id": "cluster_10",
       "canonical_roots": [
         "factor_beta_252_spy"
       ],
@@ -857,7 +744,7 @@
         "xs_rank_sector_factor_beta_252_spy"
       ],
       "quarantined_features": [],
-      "effective_weight": 0.125
+      "effective_weight": 0.142857
     }
   ]
 }

@@ -13,11 +13,11 @@ import plotly.express as px
 import streamlit as st
 
 from dashboard import portfolio
-from dashboard.components import sidebar_refresh
+from dashboard.components import top_bar
 
 
 st.set_page_config(page_title="Portfolio Review", page_icon="•", layout="wide")
-sidebar_refresh()
+top_bar()
 st.title("Portfolio Review")
 st.caption("REAL Interactive Brokers account · monthly · read only · not the paper account")
 

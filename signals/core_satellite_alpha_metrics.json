@@ -63,122 +63,126 @@
   "vol_target": 0.0,
   "live_config_source": "nested_walkforward",
   "live_config_source_json": "signals\\core_satellite_nested_walkforward.json",
-  "total_return_pct": 5010.76,
-  "cagr_pct": 26.62,
-  "sharpe": 1.357,
-  "max_drawdown_pct": -21.89,
-  "turnover_pct": 4389.81,
-  "estimated_cost_pct": 8.7796,
+  "total_return_pct": 4736.53,
+  "cagr_pct": 26.06,
+  "sharpe": 1.35,
+  "max_drawdown_pct": -30.47,
+  "period_max_drawdown_pct": -21.72,
+  "turnover_pct": 4752.73,
+  "portfolio_turnover_pct": 8213.16,
+  "etf_turnover_pct": 3326.32,
+  "daily_max_drawdown_pct": -30.47,
+  "estimated_cost_pct": 11.1042,
   "avg_gross_exposure": 0.946,
   "avg_overlay_positions": 3.0,
-  "avg_effective_overlay_names": 2.617,
-  "max_sector_overlay_weight": 0.3832,
+  "avg_effective_overlay_names": 2.598,
+  "max_sector_overlay_weight": 0.4056,
   "top_ticker_overlay_contributor": "NVDA",
-  "top_ticker_overlay_contribution_share": 0.201,
-  "n_rebalances": 210,
+  "top_ticker_overlay_contribution_share": 0.224,
+  "n_rebalances": 211,
   "boundary_mode": "full_history",
   "evaluation_trade_start": "2010-01-04",
-  "evaluation_trade_end": "2026-09-16",
+  "evaluation_trade_end": "2026-10-14",
   "purged_leading_trade_count": 0,
   "purged_trailing_trade_count": 1,
   "concentration_overlay_active_rebalances": 0,
   "avg_concentration_overlay_adjustment": 0.0,
   "regime_counts": {
-    "neutral": 11,
+    "neutral": 12,
     "risk_off": 57,
     "risk_on": 142
   },
   "benchmark_comparisons": {
     "SPY": {
-      "benchmark_return_pct": 791.54,
-      "alpha_pct": 4219.22,
-      "nw_tstat_vs_benchmark": 4.398
+      "benchmark_return_pct": 812.18,
+      "alpha_pct": 3924.34,
+      "nw_tstat_vs_benchmark": 4.198
     },
     "QQQ": {
-      "benchmark_return_pct": 1651.01,
-      "alpha_pct": 3359.75,
-      "nw_tstat_vs_benchmark": 2.739
+      "benchmark_return_pct": 1713.1,
+      "alpha_pct": 3023.43,
+      "nw_tstat_vs_benchmark": 2.537
     },
     "BLEND": {
-      "benchmark_return_pct": 1135.33,
-      "alpha_pct": 3875.43,
-      "nw_tstat_vs_benchmark": 3.881
+      "benchmark_return_pct": 1172.55,
+      "alpha_pct": 3563.98,
+      "nw_tstat_vs_benchmark": 3.666
     }
   },
   "benchmark_stats": {
     "SPY": {
-      "total_return_pct": 791.54,
-      "cagr_pct": 14.03,
-      "sharpe": 0.954,
+      "total_return_pct": 812.18,
+      "cagr_pct": 14.11,
+      "sharpe": 0.961,
       "max_drawdown_pct": -25.25
     },
     "QQQ": {
-      "total_return_pct": 1651.01,
-      "cagr_pct": 18.74,
-      "sharpe": 1.043,
+      "total_return_pct": 1713.1,
+      "cagr_pct": 18.89,
+      "sharpe": 1.052,
       "max_drawdown_pct": -31.42
     },
     "BLEND": {
-      "total_return_pct": 1135.33,
-      "cagr_pct": 16.28,
-      "sharpe": 1.01,
+      "total_return_pct": 1172.55,
+      "cagr_pct": 16.4,
+      "sharpe": 1.019,
       "max_drawdown_pct": -26.69
     }
   },
   "subperiods": {
     "2015_2019": {
       "data_available": true,
-      "return_pct": 177.3,
+      "return_pct": 192.08,
       "benchmark_return_pct": 90.35,
-      "alpha_pct": 86.94
+      "alpha_pct": 101.72
     },
     "2020_2021": {
       "data_available": true,
-      "return_pct": 126.2,
+      "return_pct": 126.7,
       "benchmark_return_pct": 68.04,
-      "alpha_pct": 58.16
+      "alpha_pct": 58.65
     },
     "2022": {
       "data_available": true,
-      "return_pct": -9.44,
+      "return_pct": -10.45,
       "benchmark_return_pct": -15.85,
-      "alpha_pct": 6.41
+      "alpha_pct": 5.4
     },
     "2023_2026": {
       "data_available": true,
-      "return_pct": 223.97,
-      "benchmark_return_pct": 127.1,
-      "alpha_pct": 96.88
+      "return_pct": 179.65,
+      "benchmark_return_pct": 133.94,
+      "alpha_pct": 45.71
     }
   },
   "holdout_2023_2026": {
     "data_available": true,
-    "strategy_return_pct": 223.97,
-    "spy_return_pct": 97.89,
-    "alpha_vs_spy_pct": 126.08,
-    "qqq_return_pct": 155.94,
-    "alpha_vs_qqq_pct": 68.03,
-    "blend_return_pct": 127.1,
-    "alpha_vs_blend_pct": 96.88
+    "strategy_return_pct": 179.65,
+    "spy_return_pct": 102.48,
+    "alpha_vs_spy_pct": 77.17,
+    "qqq_return_pct": 165.02,
+    "alpha_vs_qqq_pct": 14.63,
+    "blend_return_pct": 133.94,
+    "alpha_vs_blend_pct": 45.71
   },
   "yearly_alpha_pct": {
-    "2010": -0.79,
-    "2011": -3.33,
-    "2012": 13.41,
-    "2013": 6.61,
-    "2014": 16.68,
-    "2015": -3.59,
-    "2016": 33.75,
-    "2017": 12.26,
-    "2018": -3.1,
-    "2019": 8.48,
-    "2020": 28.81,
-    "2021": 19.5,
-    "2022": 9.57,
-    "2023": 6.21,
-    "2024": 28.04,
-    "2025": 0.25,
-    "2026": 14.7
+    "2010": -0.51,
+    "2011": -2.95,
+    "2012": 13.56,
+    "2013": 8.62,
+    "2014": 16.58,
+    "2015": 3.06,
+    "2016": 33.83,
+    "2017": 12.31,
+    "2018": -3.13,
+    "2019": 7.41,
+    "2020": 28.69,
+    "2021": 20.62,
+    "2022": 8.56,
+    "2023": 8.85,
+    "2024": 27.02,
+    "2025": -0.51,
+    "2026": -4.54
   },
   "cost_stress": 2.0,
   "core_satellite_gate_results": {
@@ -191,7 +195,7 @@
   },
   "feature_health_gate_pass": true,
   "feature_health_gate_reasons": [],
-  "raw_feature_count": 38,
+  "raw_feature_count": 36,
   "active_cluster_count": 7,
   "effective_cluster_count": 7,
   "quarantined_features": [
@@ -639,30 +643,6 @@
       "recent_vs_full_ratio": null,
       "effective_weight": 0.142857,
       "contributes_to_score": true
-    },
-    {
-      "feature": "ret_vs_spy_20d",
-      "preferred_direction": "low_is_good",
-      "t_stat": -3.431207551345902,
-      "mean_ic": -0.0070846190227864,
-      "cluster_id": "cluster_02",
-      "canonical_root": "ret_20d",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "effective_weight": 0.142857,
-      "contributes_to_score": true
-    },
-    {
-      "feature": "ret_vs_qqq_20d",
-      "preferred_direction": "low_is_good",
-      "t_stat": -3.4175197258491914,
-      "mean_ic": -0.0070548057153084,
-      "cluster_id": "cluster_02",
-      "canonical_root": "ret_20d",
-      "health_state": "healthy",
-      "recent_vs_full_ratio": null,
-      "effective_weight": 0.142857,
-      "contributes_to_score": true
     }
   ],
   "grid_rows": 0,
@@ -747,7 +727,7 @@
     "year_alpha_concentration_pass": true,
     "turnover_adjusted_alpha_pass": true,
     "drawdown_vs_qqq_pass": true,
-    "max_positive_year_alpha_share": 0.17,
+    "max_positive_year_alpha_share": 0.179,
     "holdout_2023_2026_vs_qqq_pass": true,
     "holdout_2023_2026_vs_blend_pass": true,
     "single_name_weight_cap_pass": true,
@@ -765,6 +745,58 @@
   "survivorship_review": {
     "pass": true,
     "capital_approval_pass": false,
+    "survivorship_adjusted_score": 1.0002,
+    "audit_rebalance_selections": 14,
+    "generic_stressed_paper_ready": true,
+    "total_return_delta_pct": 0.77,
+    "max_drawdown_delta_pct": 0.01,
+    "failed_name_coverage_rate": 0.0588,
+    "minimum_failed_name_coverage_for_capital": 1.0,
+    "point_in_time_universe_complete": false,
+    "capital_blockers": [
+      "failed_name_coverage_incomplete",
+      "point_in_time_universe_incomplete"
+    ]
+  },
+  "execution_stress_review": {
+    "pass": true,
+    "capital_approval_pass": false,
+    "failed_scenarios": 0,
+    "paper_advisory_scenarios": [
+      {
+        "scenario": "delay_1d",
+        "failed_gates": [
+          "holdout_2023_2026_vs_qqq_pass"
+        ],
+        "holdout_alpha_vs_qqq_pct": -12.25
+      },
+      {
+        "scenario": "delay_1d_extra_10bps",
+        "failed_gates": [
+          "holdout_2023_2026_vs_qqq_pass"
+        ],
+        "holdout_alpha_vs_qqq_pct": -17.56
+      },
+      {
+        "scenario": "delay_1d_extra_25bps",
+        "failed_gates": [
+          "holdout_2023_2026_vs_qqq_pass"
+        ],
+        "holdout_alpha_vs_qqq_pct": -25.31
+      }
+    ],
+    "failed_scenario_details": [],
+    "worst_stressed_drawdown_pct": -33.38
+  },
+  "factor_decay_review": {
+    "pass": true,
+    "edge_health_status": "advisory",
+    "reason": "corrected paired-ledger evidence is missing, sparse, or inconclusive"
+  },
+  "robustness_review_source": "current_reports",
+  "survivorship_review_published": {
+    "pass": true,
+    "capital_approval_pass": false,
     "survivorship_adjusted_score": 0.8914,
     "audit_rebalance_selections": 25,
     "total_return_delta_pct": -1406.84,
@@ -778,12 +810,12 @@
       "survivorship_return_delta_below_capital_floor"
     ]
   },
-  "execution_stress_review": {
+  "execution_stress_review_published": {
     "pass": true,
     "failed_scenarios": 0,
     "worst_stressed_drawdown_pct": -29.93
   },
-  "factor_decay_review": {
+  "factor_decay_review_published": {
     "pass": true,
     "edge_health_status": "pass",
     "reason": "factor decay monitor has no real-capital blocking warning"

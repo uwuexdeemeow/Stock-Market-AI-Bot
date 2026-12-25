@@ -45,13 +45,8 @@ LOGS_DIR = PROJECT_ROOT / "logs"
 DATA_DIR = PROJECT_ROOT / "data"
 
 # Specific files we read
-LIVE_CONFIG_FILE = SIGNALS_DIR / "core_satellite_live_configs.json"
-WALKFORWARD_CSV = SIGNALS_DIR / "core_satellite_nested_walkforward.csv"
-WALKFORWARD_JSON = SIGNALS_DIR / "core_satellite_nested_walkforward.json"
-QUANT_AUDIT_JSON = SIGNALS_DIR / "quant_performance_audit.json"
-QUANT_AUDIT_CSV = SIGNALS_DIR / "quant_shadow_experiments.csv"
+# Rule V writes these; the old "core_satellite" names are kept on purpose.
 SIGNAL_CSV = SIGNALS_DIR / "core_satellite_alpha_signal.csv"
-METRICS_JSON = SIGNALS_DIR / "core_satellite_alpha_metrics.json"
 ORDERS_CSV = SIGNALS_DIR / "core_satellite_alpha_orders.csv"
 ALPACA_EQUITY = SIGNALS_DIR / "alpaca_paper_equity.csv"
 ALPACA_LOG = SIGNALS_DIR / "alpaca_paper_log.csv"
@@ -62,23 +57,18 @@ ALPACA_EXECUTION_SCORECARD = SIGNALS_DIR / "alpaca_execution_scorecard.json"
 ETF_DATA_HEALTH = LOGS_DIR / "etf_data_health.json"
 BROKER_TRUTH_JSON = SIGNALS_DIR / "broker_truth.json"
 BROKER_TRUTH_CSV = SIGNALS_DIR / "broker_truth.csv"
-SHADOW_EQUITY = SIGNALS_DIR / "shadow_paper_equity.csv"
-PAPER_SHADOW_COMPARE_JSON = SIGNALS_DIR / "paper_shadow_compare.json"
-PAPER_SHADOW_COMPARE_CSV = SIGNALS_DIR / "paper_shadow_compare.csv"
-FRACTIONAL_SHADOW_EQUITY = SIGNALS_DIR / "fractional_shadow_equity.csv"
-FRACTIONAL_SHADOW_ORDERS = SIGNALS_DIR / "fractional_shadow_orders.csv"
-FRACTIONAL_SHADOW_REPORT = SIGNALS_DIR / "fractional_shadow_report.json"
-FRACTIONAL_SHADOW_COMPARE_JSON = SIGNALS_DIR / "fractional_shadow_compare.json"
-FRACTIONAL_SHADOW_COMPARE_CSV = SIGNALS_DIR / "fractional_shadow_compare.csv"
-FEATURE_HEALTH = SIGNALS_DIR / "feature_health_profile.json"
-FEATURE_QUALITY = SIGNALS_DIR / "feature_quality_summary.csv"
-FACTOR_DATA_HEALTH = SIGNALS_DIR / "factor_data_health.json"
 BROKER_HEALTH = SIGNALS_DIR / "broker_health.json"
 REGIME_HEARTBEAT = SIGNALS_DIR / "monitor_heartbeat.json"
 WORKFLOW_HEARTBEATS = {
     "Daily paper": SIGNALS_DIR / "workflow_heartbeat_daily.json",
-    "Shadow journal": SIGNALS_DIR / "workflow_heartbeat_shadow.json",
+    "After-close check": SIGNALS_DIR / "workflow_heartbeat_execution.json",
 }
+
+# Rule V forward test (Documentation/V_RULE_FORWARD_TEST.md).
+FORWARD_TEST_DOC = PROJECT_ROOT / "Documentation" / "V_RULE_FORWARD_TEST.md"
+FV_FIRST_SIGNAL = "2026-10-30"
+FV_CHECKPOINT = 12
+
 
 def _env_int(name: str, default: int) -> int:
     """Read an integer env var, falling back if the value is blank or invalid."""
@@ -168,6 +158,24 @@ def signal_trade_gate_state(signal: dict | None) -> dict:
         "trade_ready": paper_ready and gates_all_pass and medium_risk_review_pass,
         "block_reasons": block_reasons,
     }
+
+
+_SIGNAL_PROBLEMS = {
+    "qqq_prices_not_current": "QQQ prices are out of date",
+    "bil_prices_not_current": "BIL prices are out of date",
+    "qqq_close_missing_on_signal_day": "QQQ has no price for the signal day",
+    "qqq_history_too_short": "not enough QQQ price history",
+    "qqq_weight_out_of_range": "the QQQ share came out outside 0 to 100%",
+}
+
+
+def signal_problems(signal: dict | None) -> list[str]:
+    """Say in plain words why orders are blocked (empty list = not blocked)."""
+    if signal_trade_gate_state(signal)["trade_ready"]:
+        return []
+    reason = str((signal or {}).get("reason") or "")
+    found = [text for code, text in _SIGNAL_PROBLEMS.items() if code in reason]
+    return found or ["the signal is not marked ready to trade"]
 
 
 def _signed_slippage_bps(side: str, fill_price: float, reference_price: float) -> float | None:
@@ -365,36 +373,6 @@ def refresh_live_alpaca_snapshot() -> dict:
         }
 
 
-# ── LIVE CONFIG (which config is currently approved for live trading) ─
-@st.cache_data(ttl=60)
-def load_live_config() -> dict | None:
-    """Return the currently-approved live config payload, or None."""
-    return _read_json_safe(LIVE_CONFIG_FILE)
-
-
-# ── WALKFORWARD RESULTS (the historical OOS validation) ───────────────
-@st.cache_data(ttl=60)
-def load_walkforward_results() -> pd.DataFrame:
-    """Return the per-fold walkforward CSV (year-by-year OOS metrics)."""
-    return _read_csv_safe(WALKFORWARD_CSV)
-
-
-@st.cache_data(ttl=60)
-def load_walkforward_summary() -> dict | None:
-    """Return the aggregate walkforward stats from the JSON."""
-    return _read_json_safe(WALKFORWARD_JSON)
-
-
-@st.cache_data(ttl=60)
-def load_quant_performance_audit() -> dict:
-    """Return the independent daily OOS audit and bounded experiment table."""
-    payload = _read_json_safe(QUANT_AUDIT_JSON)
-    return {
-        "payload": payload if isinstance(payload, dict) else {},
-        "experiments": _read_csv_safe(QUANT_AUDIT_CSV),
-    }
-
-
 # ── TODAY'S SIGNAL (what the bot decided to trade) ────────────────────
 @st.cache_data(ttl=30)
 def load_current_signal() -> dict | None:
@@ -403,12 +381,6 @@ def load_current_signal() -> dict | None:
     if df.empty:
         return None
     return df.iloc[0].to_dict()
-
-
-@st.cache_data(ttl=30)
-def load_signal_metrics() -> dict | None:
-    """Return the metrics JSON associated with today's signal."""
-    return _read_json_safe(METRICS_JSON)
 
 
 @st.cache_data(ttl=30)
@@ -485,64 +457,6 @@ def load_alpaca_equity_history() -> pd.DataFrame:
         df["date"] = pd.to_datetime(df["date"], errors="coerce")
         df = df.dropna(subset=["date"]).sort_values("date")
     return df
-
-
-@st.cache_data(ttl=60)
-def load_shadow_equity_history() -> pd.DataFrame:
-    """Return the shadow paper equity curve."""
-    df = _read_csv_safe(SHADOW_EQUITY)
-    if df.empty:
-        return df
-    if "date" in df.columns:
-        df["date"] = pd.to_datetime(df["date"], errors="coerce")
-        df = df.dropna(subset=["date"]).sort_values("date")
-    return df
-
-
-@st.cache_data(ttl=60)
-def load_paper_shadow_compare() -> dict:
-    """Return the Alpaca-vs-shadow comparison summary and table.
-
-    PLAIN ENGLISH: Prefer the JSON/CSV written by paper_shadow_compare.py.  If
-    they are not present yet, compute the same numbers in memory so the
-    dashboard can still show something useful.
-    """
-    summary = _read_json_safe(PAPER_SHADOW_COMPARE_JSON)
-    table = _read_csv_safe(PAPER_SHADOW_COMPARE_CSV)
-    if isinstance(summary, dict) and summary.get("status") == "ok":
-        return {"summary": summary, "table": table}
-    try:
-        from paper_shadow_compare import build_comparison_payload
-
-        computed_summary, computed_table = build_comparison_payload(
-            alpaca_path=ALPACA_EQUITY,
-            shadow_path=SHADOW_EQUITY,
-        )
-        return {"summary": computed_summary, "table": computed_table}
-    except Exception as exc:
-        return {
-            "summary": {"status": "error", "reason": str(exc)},
-            "table": pd.DataFrame(),
-        }
-
-
-@st.cache_data(ttl=60)
-def load_fractional_shadow() -> dict:
-    """Return the safe $400 fractional-shadow account and comparison evidence.
-
-    PLAIN ENGLISH: This is a pretend small account, not the Alpaca account.
-    Keeping all four files together prevents the dashboard from presenting an
-    old equity value beside a newer safety report without making that visible.
-    """
-    report = _read_json_safe(FRACTIONAL_SHADOW_REPORT)
-    comparison = _read_json_safe(FRACTIONAL_SHADOW_COMPARE_JSON)
-    return {
-        "report": report if isinstance(report, dict) else {},
-        "comparison": comparison if isinstance(comparison, dict) else {},
-        "equity": _read_csv_safe(FRACTIONAL_SHADOW_EQUITY),
-        "orders": _read_csv_safe(FRACTIONAL_SHADOW_ORDERS),
-        "comparison_table": _read_csv_safe(FRACTIONAL_SHADOW_COMPARE_CSV),
-    }
 
 
 @st.cache_data(ttl=60)
@@ -672,13 +586,6 @@ def account_alignment_evidence_state(health: dict | None) -> dict:
 def load_etf_data_health() -> dict | None:
     """Return the latest ETF data-health payload."""
     payload = _read_json_safe(ETF_DATA_HEALTH)
-    return payload if isinstance(payload, dict) else None
-
-
-@st.cache_data(ttl=60)
-def load_factor_data_health() -> dict | None:
-    """Return the latest factor-data health payload."""
-    payload = _read_json_safe(FACTOR_DATA_HEALTH)
     return payload if isinstance(payload, dict) else None
 
 
@@ -814,8 +721,8 @@ def build_action_checklist() -> pd.DataFrame:
             area="Broker truth",
             action="Review broker truth warnings",
             why=(
-                f"fail={int(truth_summary.get('fail_count') or 0)}, "
-                f"warn={int(truth_summary.get('warning_count') or 0)}"
+                f"fails: {int(truth_summary.get('fail_count') or 0)}, "
+                f"warnings: {int(truth_summary.get('warning_count') or 0)}"
             ),
             command="python broker_truth.py",
         )
@@ -836,20 +743,18 @@ def build_action_checklist() -> pd.DataFrame:
             severity="fail",
             area="Signal",
             action="Generate today's trading signal",
-            why="core_satellite_alpha_signal.csv is missing or unreadable",
-            command="python core_satellite_alpha.py",
+            why="the signal file is missing or unreadable",
+            command="python v_rule_signal.py",
         )
-    else:
-        gate_state = signal_trade_gate_state(signal)
-        if not gate_state["trade_ready"]:
-            _add_action(
-                actions,
-                severity="fail",
-                area="Signal gate",
-                action="Fix blocked signal gates before submit",
-                why=_brief_join(gate_state["block_reasons"]) or "submit gates are not all true",
-                command="python daily_run.py --alpaca --dry-run",
-            )
+    elif signal_problems(signal):
+        _add_action(
+            actions,
+            severity="fail",
+            area="Signal",
+            action="Fix the signal before orders can go out",
+            why=_brief_join(signal_problems(signal)),
+            command="python daily_run.py --alpaca --dry-run",
+        )
 
     last_run = load_latest_daily_run() or {}
     total = int(last_run.get("steps_total") or 0)
@@ -875,7 +780,7 @@ def build_action_checklist() -> pd.DataFrame:
             severity="fail" if failed else "warn",
             area="Daily run",
             action="Inspect incomplete daily run steps",
-            why=f"{passed}/{total} steps ok; {_brief_join(bad_steps)}",
+            why=f"failed: {_brief_join(bad_steps)} ({passed}/{total} steps ok)",
             command="python daily_run.py --alpaca --dry-run",
         )
 
@@ -940,37 +845,14 @@ def build_action_checklist() -> pd.DataFrame:
             command="python refresh_etf_data.py --refresh --force",
         )
 
-    factor_health = load_factor_data_health()
-    if not factor_health:
-        _add_action(
-            actions,
-            severity="warn",
-            area="Factor data",
-            action="Build factor data-health report",
-            why="signals/factor_data_health.json is missing",
-            command="python factor_data_health.py --strict",
-        )
-    elif not bool(factor_health.get("trade_ready", False)):
-        reasons = [str(item) for item in factor_health.get("reasons", []) or []]
-        _add_action(
-            actions,
-            severity="fail",
-            area="Factor data",
-            action="Fix factor data health before signal",
-            why=_brief_join(reasons) or "factor data is not trade-ready",
-            command="python factor_data_health.py --strict",
-        )
-
     file_table = file_status_table()
     if not file_table.empty:
         status_text = file_table["Status"].astype(str).str.lower()
         critical = {
             "Today's signal",
-            "Order plan",
             "Alpaca status",
             "Broker truth",
             "ETF data health",
-            "Factor data health",
             "Daily workflow",
         }
         critical_problem = file_table[
@@ -1013,7 +895,7 @@ def build_action_checklist() -> pd.DataFrame:
                 severity="warn",
                 area="Workflow",
                 action="Check latest workflow heartbeat",
-                why=_brief_join(bad_workflows),
+                why=f"{_brief_join(bad_workflows)} did not succeed",
                 command="gh run list --limit 5",
             )
 
@@ -1057,15 +939,31 @@ def load_workflow_heartbeats() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-# ── FEATURE HEALTH (which factors are active, decay state) ────────────
-@st.cache_data(ttl=120)
-def load_feature_health() -> dict | None:
-    return _read_json_safe(FEATURE_HEALTH)
+# ── FORWARD TEST ──────────────────────────────────────────────────────
+def v_rebalance_days() -> list[str]:
+    """Days on which rule V sent orders that were not skipped."""
+    log = load_alpaca_orders()
+    if log.empty or not {"submitted_at", "ticker"} <= set(log.columns):
+        return []
+    day = log["submitted_at"].astype(str).str[:10]
+    sent = (day > FV_FIRST_SIGNAL) & log["ticker"].isin(["QQQ", "BIL"])
+    if "fill_status" in log.columns:
+        sent &= log["fill_status"].astype(str) != "skipped"
+    return sorted(day[sent].unique())
 
 
-@st.cache_data(ttl=120)
-def load_feature_quality_summary() -> pd.DataFrame:
-    return _read_csv_safe(FEATURE_QUALITY)
+def load_forward_test_log() -> pd.DataFrame:
+    """The monthly log table at the end of the forward-test document."""
+    try:
+        text = FORWARD_TEST_DOC.read_text(encoding="utf-8")
+    except OSError:
+        return pd.DataFrame()
+    section = text.partition("## Monthly log")[2]
+    rows = [[cell.strip() for cell in line.strip().strip("|").split("|")]
+            for line in section.splitlines() if line.startswith("|")]
+    if len(rows) < 3:
+        return pd.DataFrame()
+    return pd.DataFrame(rows[2:], columns=rows[0])
 
 
 # ── SYSTEM HEALTH (last daily_run results, freshness, etc.) ───────────
@@ -1099,13 +997,23 @@ def load_etf_data(ticker: str = "QQQ", days: int = 365) -> pd.DataFrame:
         return pd.DataFrame()
 
 
+def covers_window(prices: pd.Series, window: pd.Series, slack_days: int = 7) -> bool:
+    """True when price dates reach both ends of the account's dates.
+
+    PLAIN ENGLISH: comparing a fund that stops weeks early with the whole
+    account period gives a wrong gap, so such a fund must not be compared.
+    """
+    if prices.empty or window.empty:
+        return False
+    prices, window = pd.to_datetime(prices), pd.to_datetime(window)
+    slack = pd.Timedelta(days=slack_days)
+    return prices.min() - window.min() <= slack and window.max() - prices.max() <= slack
+
+
 # ── FILE FRESHNESS (for system health page) ──────────────────────────
 def file_status_table() -> pd.DataFrame:
     """Return a DataFrame of every dashboard-tracked file with its age."""
     files = {
-        "Live config": LIVE_CONFIG_FILE,
-        "Walkforward CSV": WALKFORWARD_CSV,
-        "Walkforward JSON": WALKFORWARD_JSON,
         "Today's signal": SIGNAL_CSV,
         "Order plan": ORDERS_CSV,
         "Alpaca equity": ALPACA_EQUITY,
@@ -1116,16 +1024,8 @@ def file_status_table() -> pd.DataFrame:
         "ETF data health": ETF_DATA_HEALTH,
         "Broker truth": BROKER_TRUTH_JSON,
         "Alpaca orders log": ALPACA_LOG,
-        "Shadow equity": SHADOW_EQUITY,
-        "Paper vs shadow": PAPER_SHADOW_COMPARE_JSON,
-        "$400 fractional shadow": FRACTIONAL_SHADOW_REPORT,
-        "Fractional comparison": FRACTIONAL_SHADOW_COMPARE_JSON,
         "Daily workflow": WORKFLOW_HEARTBEATS["Daily paper"],
-        "Shadow workflow": WORKFLOW_HEARTBEATS["Shadow journal"],
-        "Factor data health": FACTOR_DATA_HEALTH,
-        "Quant performance audit": QUANT_AUDIT_JSON,
-        "Feature health": FEATURE_HEALTH,
-        "Feature quality": FEATURE_QUALITY,
+        "After-close workflow": WORKFLOW_HEARTBEATS["After-close check"],
         "Broker health": BROKER_HEALTH,
     }
 
@@ -1144,37 +1044,11 @@ def file_status_table() -> pd.DataFrame:
     #
     # Defaults reflect the actual update cadence of each file.  Add or
     # adjust entries here when a new file is plumbed into the panel.
+    # Everything else updates once per trading day.  Orders only happen after
+    # a month-end signal, so those two files may rightly be a month old.
     FRESHNESS_THRESHOLDS = {
-        # Walkforward outputs — monthly cadence.  Give 35 days fresh,
-        # 60 days stale before flagging red.
-        "Walkforward CSV":   (45 * 1440, 60 * 1440),
-        "Walkforward JSON":  (45 * 1440, 60 * 1440),
-        # Today's signal + orders + Alpaca log all update once per
-        # weekday cron.  Fresh window covers cron-to-cron (~26 h
-        # buffer for weekends).  Red only after a full missed day.
-        "Today's signal":    (26 * 60, 72 * 60),
-        "Order plan":        (26 * 60, 72 * 60),
-        "Alpaca orders log": (26 * 60, 72 * 60),
-        "Alpaca equity":     (26 * 60, 72 * 60),
-        "Alpaca status":     (26 * 60, 72 * 60),
-        "Alpaca health":     (26 * 60, 72 * 60),
-        "Alpaca execution":  (26 * 60, 72 * 60),
-        "Execution scorecard": (26 * 60, 72 * 60),
-        "ETF data health":   (26 * 60, 72 * 60),
-        "Broker truth":      (26 * 60, 72 * 60),
-        "Broker health":     (26 * 60, 72 * 60),
-        "Shadow equity":     (26 * 60, 72 * 60),
-        "Paper vs shadow":   (26 * 60, 72 * 60),
-        "$400 fractional shadow": (26 * 60, 72 * 60),
-        "Fractional comparison": (26 * 60, 72 * 60),
-        "Daily workflow":    (26 * 60, 72 * 60),
-        "Shadow workflow":   (26 * 60, 72 * 60),
-        "Factor data health": (26 * 60, 72 * 60),
-        # Feature health + quality update on the factor-data-refresh
-        # cron (also daily) but commits to signals/latest only after
-        # the trade workflow finishes.  Same 26h/72h works.
-        "Feature health":    (26 * 60, 72 * 60),
-        "Feature quality":   (26 * 60, 72 * 60),
+        "Order plan":        (35 * 1440, 40 * 1440),
+        "Alpaca orders log": (35 * 1440, 40 * 1440),
     }
     # Default for any file not explicitly listed above — sensible 24h/72h.
     DEFAULT_FRESH_MINUTES = 26 * 60

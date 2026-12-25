@@ -21,10 +21,6 @@ def _clear_dashboard_caches() -> None:
         data.load_slippage_reversal_report,
         data.load_execution_scorecard,
         data.load_etf_data_health,
-        data.load_factor_data_health,
-        data.load_quant_performance_audit,
-        data.load_paper_shadow_compare,
-        data.load_fractional_shadow,
         data.load_broker_truth,
     ):
         try:
@@ -176,32 +172,6 @@ def test_dashboard_trade_gate_state_ready_only_when_all_submit_gates_pass():
     assert gate_state["block_reasons"] == []
 
 
-def test_fractional_shadow_loader_keeps_safety_and_ledger_together(tmp_path, monkeypatch):
-    report_path = tmp_path / "fractional_shadow_report.json"
-    equity_path = tmp_path / "fractional_shadow_equity.csv"
-    orders_path = tmp_path / "fractional_shadow_orders.csv"
-    compare_json = tmp_path / "fractional_shadow_compare.json"
-    compare_csv = tmp_path / "fractional_shadow_compare.csv"
-    report_path.write_text(json.dumps({"status": "ok", "safety": {"shadow_only": True}}))
-    equity_path.write_text("valuation_date,equity\n2026-08-27,399.50\n")
-    orders_path.write_text("order_id,ticker,quantity\npretend,QQQ,0.33\n")
-    compare_json.write_text(json.dumps({"status": "ok"}))
-    compare_csv.write_text("date,shadow_equity\n2026-08-27,399.50\n")
-    monkeypatch.setattr(data, "FRACTIONAL_SHADOW_REPORT", report_path)
-    monkeypatch.setattr(data, "FRACTIONAL_SHADOW_EQUITY", equity_path)
-    monkeypatch.setattr(data, "FRACTIONAL_SHADOW_ORDERS", orders_path)
-    monkeypatch.setattr(data, "FRACTIONAL_SHADOW_COMPARE_JSON", compare_json)
-    monkeypatch.setattr(data, "FRACTIONAL_SHADOW_COMPARE_CSV", compare_csv)
-    _clear_dashboard_caches()
-
-    payload = data.load_fractional_shadow()
-
-    assert payload["report"]["safety"]["shadow_only"] is True
-    assert payload["comparison"]["status"] == "ok"
-    assert payload["equity"].iloc[-1]["equity"] == 399.50
-    assert payload["orders"].iloc[-1]["ticker"] == "QQQ"
-
-
 def test_broker_truth_loader_returns_payload_and_issue_table(tmp_path, monkeypatch):
     truth_json = tmp_path / "broker_truth.json"
     truth_csv = tmp_path / "broker_truth.csv"
@@ -262,32 +232,6 @@ def test_file_status_tracks_etf_data_health(tmp_path, monkeypatch):
     assert "ETF data health" in set(table["File"])
 
 
-def test_file_status_tracks_factor_data_health(tmp_path, monkeypatch):
-    factor_health = tmp_path / "factor_data_health.json"
-    factor_health.write_text("{}", encoding="utf-8")
-    monkeypatch.setattr(data, "FACTOR_DATA_HEALTH", factor_health)
-    _clear_dashboard_caches()
-
-    table = data.file_status_table()
-
-    assert "Factor data health" in set(table["File"])
-
-
-def test_quant_audit_loader_keeps_json_and_candidate_table_together(tmp_path, monkeypatch):
-    audit_json = tmp_path / "quant_performance_audit.json"
-    audit_csv = tmp_path / "quant_shadow_experiments.csv"
-    audit_json.write_text(json.dumps({"reference_audit_status": "blocked"}), encoding="utf-8")
-    audit_csv.write_text("name,gate_pass\nbaseline_frozen_active,true\n", encoding="utf-8")
-    monkeypatch.setattr(data, "QUANT_AUDIT_JSON", audit_json)
-    monkeypatch.setattr(data, "QUANT_AUDIT_CSV", audit_csv)
-    _clear_dashboard_caches()
-
-    loaded = data.load_quant_performance_audit()
-
-    assert loaded["payload"]["reference_audit_status"] == "blocked"
-    assert list(loaded["experiments"]["name"]) == ["baseline_frozen_active"]
-
-
 def test_action_checklist_prioritizes_broker_truth_fail(monkeypatch):
     monkeypatch.setattr(
         data,
@@ -314,7 +258,6 @@ def test_action_checklist_prioritizes_broker_truth_fail(monkeypatch):
     )
     monkeypatch.setattr(data, "load_execution_scorecard", lambda: {"status": "pass", "checks": []})
     monkeypatch.setattr(data, "load_etf_data_health", lambda: {"ok": True, "results": []})
-    monkeypatch.setattr(data, "load_factor_data_health", lambda: {"trade_ready": True, "reasons": []})
     monkeypatch.setattr(
         data,
         "file_status_table",
@@ -361,7 +304,6 @@ def test_action_checklist_flags_failed_etf_health(monkeypatch):
             "results": [{"symbol": "QQQ", "ok": False, "issues": ["stale_10_bdays"]}],
         },
     )
-    monkeypatch.setattr(data, "load_factor_data_health", lambda: {"trade_ready": True, "reasons": []})
     monkeypatch.setattr(
         data,
         "file_status_table",
@@ -378,50 +320,6 @@ def test_action_checklist_flags_failed_etf_health(monkeypatch):
     assert checklist.iloc[0]["severity"] == "fail"
     assert checklist.iloc[0]["area"] == "ETF data"
     assert "QQQ:stale_10_bdays" in checklist.iloc[0]["why"]
-
-
-def test_action_checklist_flags_failed_factor_data_health(monkeypatch):
-    monkeypatch.setattr(
-        data,
-        "load_broker_truth",
-        lambda: {
-            "payload": {"status": "pass", "summary": {"fail_count": 0, "warning_count": 0}},
-            "table": pd.DataFrame(),
-        },
-    )
-    monkeypatch.setattr(
-        data,
-        "load_current_signal",
-        lambda: {"paper_ready": True, "gates_all_pass": True, "medium_risk_review_pass": True},
-    )
-    monkeypatch.setattr(
-        data,
-        "load_latest_daily_run",
-        lambda: {"steps_total": 2, "steps_ok": 2, "steps_failed": 0, "results": []},
-    )
-    monkeypatch.setattr(data, "load_execution_scorecard", lambda: {"status": "pass", "checks": []})
-    monkeypatch.setattr(data, "load_etf_data_health", lambda: {"ok": True, "results": []})
-    monkeypatch.setattr(
-        data,
-        "load_factor_data_health",
-        lambda: {"trade_ready": False, "reasons": ["factor_data_missing_required_columns"]},
-    )
-    monkeypatch.setattr(
-        data,
-        "file_status_table",
-        lambda: pd.DataFrame({"File": ["Today's signal"], "Status": ["green fresh"]}),
-    )
-    monkeypatch.setattr(
-        data,
-        "load_workflow_heartbeats",
-        lambda: pd.DataFrame({"label": ["Daily paper"], "status": ["success"]}),
-    )
-
-    checklist = data.build_action_checklist()
-
-    assert checklist.iloc[0]["severity"] == "fail"
-    assert checklist.iloc[0]["area"] == "Factor data"
-    assert "factor_data_missing_required_columns" in checklist.iloc[0]["why"]
 
 
 def test_action_checklist_empty_when_core_system_clear(monkeypatch):
@@ -445,7 +343,6 @@ def test_action_checklist_empty_when_core_system_clear(monkeypatch):
     )
     monkeypatch.setattr(data, "load_execution_scorecard", lambda: {"status": "pass", "checks": []})
     monkeypatch.setattr(data, "load_etf_data_health", lambda: {"ok": True, "results": []})
-    monkeypatch.setattr(data, "load_factor_data_health", lambda: {"trade_ready": True, "reasons": []})
     monkeypatch.setattr(
         data,
         "file_status_table",
@@ -460,3 +357,41 @@ def test_action_checklist_empty_when_core_system_clear(monkeypatch):
     checklist = data.build_action_checklist()
 
     assert checklist.empty
+
+
+def test_signal_problems_are_plain_words():
+    blocked = {"paper_ready": False, "reason": "bil_prices_not_current:2026-11-30"}
+    ready = {"paper_ready": True, "gates_all_pass": True, "medium_risk_review_pass": True}
+
+    assert data.signal_problems(blocked) == ["BIL prices are out of date"]
+    assert data.signal_problems(ready) == []
+
+
+def test_v_rebalance_days_counts_sent_v_orders_only(monkeypatch):
+    log = pd.DataFrame({
+        "submitted_at": ["2026-10-13T14:00", "2026-11-02T15:00", "2026-11-02T15:00",
+                         "2026-11-20T15:00", "2026-12-01T15:00"],
+        "ticker": ["QQQ", "QQQ", "AMD", "QQQ", "BIL"],
+        "fill_status": ["filled", "filled", "filled", "skipped", "filled"],
+    })
+    monkeypatch.setattr(data, "load_alpaca_orders", lambda: log)
+
+    assert data.v_rebalance_days() == ["2026-11-02", "2026-12-01"]
+
+
+def test_forward_test_log_reads_the_document_table(tmp_path, monkeypatch):
+    doc = tmp_path / "fv.md"
+    doc.write_text("## Monthly log\n\n| Month | Rebalances done |\n|---|---|\n| 2026-11 | 1 |\n",
+                   encoding="utf-8")
+    monkeypatch.setattr(data, "FORWARD_TEST_DOC", doc)
+
+    assert data.load_forward_test_log().to_dict("records") == [{"Month": "2026-11", "Rebalances done": "1"}]
+
+
+def test_covers_window_rejects_prices_that_stop_early_or_start_late():
+    window = pd.Series(pd.date_range("2026-09-01", "2026-12-01"))
+
+    assert data.covers_window(pd.Series(pd.date_range("2026-09-02", "2026-11-28")), window)
+    assert not data.covers_window(pd.Series(pd.date_range("2026-09-01", "2026-10-18")), window)
+    assert not data.covers_window(pd.Series(pd.date_range("2026-10-01", "2026-12-01")), window)
+    assert not data.covers_window(pd.Series(dtype="datetime64[ns]"), window)

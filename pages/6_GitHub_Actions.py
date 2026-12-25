@@ -14,12 +14,12 @@ import streamlit as st
 # Importing dashboard.data triggers the load_dotenv() call inside, so
 # GITHUB_TOKEN gets picked up from .env even if you navigate straight here.
 from dashboard import data as _dashboard_data  # noqa: F401 (side effect: load .env)
-from dashboard.components import sidebar_refresh, status_chip
+from dashboard.components import top_bar, status_chip
 from safe_io import run_utf8
 
 
 st.set_page_config(page_title="GitHub Actions", page_icon="•", layout="wide")
-sidebar_refresh()
+top_bar()
 st.title("GitHub Actions")
 
 

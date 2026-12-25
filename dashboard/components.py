@@ -10,6 +10,7 @@ instead of duplicating the same layout code.
 from __future__ import annotations
 
 from datetime import datetime
+from html import escape
 from typing import Optional
 
 import pandas as pd
@@ -20,90 +21,130 @@ from safe_io import popen_utf8
 
 
 # ── Color palette (consistent across pages) ────────────────────────────
-COLOR_OK = "#22c55e"      # green
-COLOR_WARN = "#f59e0b"    # amber
-COLOR_FAIL = "#ef4444"    # red
+COLOR_OK = "#4ade80"      # green
+COLOR_WARN = "#ffb020"    # amber
+COLOR_FAIL = "#ff6b6b"    # red
 COLOR_NEUTRAL = "#94a3b8" # slate
 
 
 def status_chip(label: str, status: str) -> None:
-    """Render a colored status chip.
+    """Render a status pill: a colored dot plus plain text.
 
     status: 'ok' | 'warn' | 'fail' | 'unknown'
     """
-    colors = {
-        "ok": COLOR_OK,
-        "warn": COLOR_WARN,
-        "fail": COLOR_FAIL,
-        "unknown": COLOR_NEUTRAL,
-    }
-    # Minimal indicators — colored dots instead of emoji
-    color = colors.get(status, COLOR_NEUTRAL)
     st.markdown(
-        f"<span style='background-color:{color}1A;color:{color};"
-        f"padding:4px 12px;border-radius:14px;font-weight:600;"
-        f"font-size:13px;letter-spacing:0.2px;"
-        f"border:1px solid {color}55'>"
-        f"<span style='display:inline-block;width:8px;height:8px;"
-        f"border-radius:50%;background:{color};margin-right:6px;"
-        f"vertical-align:middle'></span>{label}</span>",
+        f"<span class='pill'>{_dot(status)}{escape(label)}</span>",
         unsafe_allow_html=True,
     )
 
 
+def _dot(status: str) -> str:
+    colors = {"ok": COLOR_OK, "warn": COLOR_WARN, "fail": COLOR_FAIL}
+    return f"<span class='dot' style='background:{colors.get(status, COLOR_NEUTRAL)}'></span>"
+
+
+def stat_row(stats: list[tuple[str, str, str]]) -> None:
+    """Render cards of (label, value, small note) that wrap on narrow screens."""
+    cards = "".join(
+        f"<div class='stat'><div class='stat-label'>{escape(label)}</div>"
+        f"<div class='stat-value'>{escape(value)}</div>"
+        f"<div class='stat-note'>{escape(note) or '&nbsp;'}</div></div>"
+        for label, value, note in stats
+    )
+    st.markdown(f"<div class='stats'>{cards}</div>", unsafe_allow_html=True)
+
+
+def status_list(rows: list[tuple[str, str, str]], ) -> None:
+    """Render (status, name, note) as one line each."""
+    body = "".join(
+        f"<div class='row'>{_dot(status)}<span class='row-name'>{escape(name)}</span>"
+        f"<span class='row-note'>{escape(note)}</span></div>"
+        for status, name, note in rows
+    )
+    st.markdown(f"<div class='rows'>{body}</div>", unsafe_allow_html=True)
+
+
+def account_block(total: str, today: str, rest: str, states: list[tuple[str, str]]) -> None:
+    """The account value, large, with its figures and any state flags under it."""
+    flags = "".join(f"<span>{_dot(s)}{escape(text)}</span>" for s, text in states)
+    st.markdown(
+        f"<div class='account'><b>{escape(total)}</b>{escape(today)} <i>{escape(rest)}</i>"
+        f"<div class='states'>{flags}</div></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def target_mix(qqq: float, bil: float) -> None:
+    """Rule V's two funds: the shares, then one bar."""
+    st.markdown(
+        f"<div class='label'>QQQ / BIL</div>"
+        f"<div class='big'>{qqq * 100:.1f} / {bil * 100:.1f}</div>"
+        f"<div class='mix'><span style='flex:{qqq};background:#6c6cff'></span>"
+        f"<span style='flex:{bil};background:#3a3c4a'></span></div>",
+        unsafe_allow_html=True,
+    )
+
+
+def big_figure(label: str, value: str, note: str) -> None:
+    st.markdown(f"<div class='label'>{escape(label)}</div><div class='big'>{escape(value)}</div>"
+                f"<div class='small'>{escape(note)}</div>", unsafe_allow_html=True)
+
+
+def progress_cells(label: str, done: int, total: int) -> None:
+    cells = "".join(f"<span class='{'on' if i < done else ''}'></span>" for i in range(total))
+    st.markdown(f"<div class='label'>{escape(label)}</div><div class='cells'>{cells}</div>",
+                unsafe_allow_html=True)
+
+
+def plain(text: object) -> str:
+    """Turn code-like words such as broker_status_missing into plain ones."""
+    return str(text).replace("=false", ": no").replace("_", " ")
+
+
+def friendly_columns(df: pd.DataFrame) -> pd.DataFrame:
+    """Turn file column names such as limit_price into 'Limit price'."""
+    return df.rename(columns=lambda c: str(c).replace("_", " ").capitalize())
+
+
+def as_of(generated_at: object) -> str:
+    """"as of 1 Dec 15:01", so old figures are not mistaken for current ones."""
+    if not generated_at:
+        return "date unknown"
+    try:
+        when = datetime.fromisoformat(str(generated_at).replace("Z", ""))
+    except ValueError:
+        return f"as of {generated_at}"
+    return f"as of {when.day} {when:%b %H:%M}"
+
+
 def account_summary_card(summary: dict) -> None:
-    """Render the top-of-page account summary (equity, P&L, drawdown).
+    """Render the top-of-page account summary (equity, cash, drawdown).
 
-    summary is the dict returned by data.compute_account_summary().
-    Designed to fit in a 4-column row.
+    summary is the dict returned by data.compute_account_summary().  With no
+    equity on file the cards show a dash, never a made-up $0.00.
     """
-    col1, col2, col3, col4 = st.columns(4)
-
-    with col1:
-        equity = summary.get("equity", 0)
-        change_pct = summary.get("change_pct_today", 0)
-        st.metric(
-            "Account Equity",
-            f"${equity:,.2f}",
-            delta=f"{change_pct:+.2f}%" if change_pct else None,
-        )
-
-    with col2:
-        cash = summary.get("cash", 0)
-        invested = summary.get("invested", 0)
-        cash_pct = (cash / equity * 100) if equity > 0 else 0
-        st.metric(
-            "Cash",
-            f"${cash:,.2f}",
-            delta=f"{cash_pct:.1f}% of equity",
-            delta_color="off",
-        )
-
-    with col3:
-        dd_pct = summary.get("current_drawdown_pct", 0)
-        peak = summary.get("peak_equity", 0)
-        dd_color = "inverse" if dd_pct < -5 else "normal"
-        st.metric(
-            "Drawdown from peak",
-            f"{dd_pct:.2f}%",
-            delta=f"peak ${peak:,.2f}",
-            delta_color="off",
-        )
-
-    with col4:
-        n_positions = summary.get("position_count", 0)
-        gen = summary.get("generated_at", "")
-        # Show how stale the snapshot is
-        if gen:
-            try:
-                gen_dt = datetime.fromisoformat(gen.replace("Z", ""))
-                age_min = (datetime.now() - gen_dt).total_seconds() / 60
-                age_label = f"{int(age_min)} min ago"
-            except Exception:
-                age_label = gen
-        else:
-            age_label = "no snapshot"
-        st.metric("Positions", n_positions, delta=age_label, delta_color="off")
+    equity = summary.get("equity", 0) or 0
+    gen = summary.get("generated_at", "")
+    age = ""
+    if gen:
+        try:
+            gen_dt = datetime.fromisoformat(gen.replace("Z", ""))
+            age = f"as of {gen_dt:%d %b %H:%M}"
+        except Exception:
+            age = str(gen)
+    if equity <= 0:
+        stat_row([(label, "—", "no account data yet")
+                  for label in ("Account value", "Cash", "Below peak", "Positions")])
+        return
+    cash = summary.get("cash", 0)
+    change = summary.get("change_pct_today", 0)
+    stat_row([
+        ("Account value", f"${equity:,.2f}", f"{change:+.2f}% day change" if change else age),
+        ("Cash", f"${cash:,.2f}", f"{cash / equity * 100:.1f}% of account"),
+        ("Below peak", f"{summary.get('current_drawdown_pct', 0):.2f}%",
+         f"peak ${summary.get('peak_equity', 0):,.2f}"),
+        ("Positions", str(summary.get("position_count", 0)), age),
+    ])
 
 
 def equity_curve_chart(equity_df: pd.DataFrame, qqq_df: Optional[pd.DataFrame] = None) -> go.Figure:
@@ -119,13 +160,19 @@ def equity_curve_chart(equity_df: pd.DataFrame, qqq_df: Optional[pd.DataFrame] =
         fig.add_trace(go.Scatter(
             x=equity_df["date"],
             y=equity_df["equity"],
-            name="Strategy",
+            name="Account",
             mode="lines",
-            line=dict(color="#3b82f6", width=2.5),
+            line=dict(color="#6c6cff", width=2.5),
+            fill="tozeroy",
+            fillcolor="rgba(108,108,255,0.13)",
         ))
 
         # Benchmark overlay (only if both have data)
-        if qqq_df is not None and not qqq_df.empty and "qqq_close" in qqq_df.columns:
+        # A comparison line that stops weeks early would mislead, so old prices
+        # are left out instead.
+        if (qqq_df is not None and not qqq_df.empty and "qqq_close" in qqq_df.columns
+                and pd.to_datetime(equity_df["date"]).max() - pd.to_datetime(qqq_df["date"]).max()
+                <= pd.Timedelta(days=7)):
             # Normalize QQQ to start at the strategy's starting equity
             start_equity = float(equity_df["equity"].iloc[0])
             qqq_aligned = qqq_df.copy()
@@ -134,15 +181,22 @@ def equity_curve_chart(equity_df: pd.DataFrame, qqq_df: Optional[pd.DataFrame] =
             fig.add_trace(go.Scatter(
                 x=qqq_aligned["date"],
                 y=qqq_aligned["qqq_normalized"],
-                name="QQQ (normalized)",
+                name="QQQ from the same start",
                 mode="lines",
                 line=dict(color="#94a3b8", width=1.5, dash="dash"),
             ))
 
+    if not equity_df.empty and "equity" in equity_df.columns:
+        # The fill reaches down to zero, so keep the axis on the account's range.
+        low, high = float(equity_df["equity"].min()), float(equity_df["equity"].max())
+        pad = (high - low) * 0.12 or high * 0.02
+        fig.update_yaxes(range=[low - pad, high + pad])
+
     fig.update_layout(
-        title="Equity Curve",
-        xaxis_title="Date",
-        yaxis_title="Account value ($)",
+        paper_bgcolor="rgba(0,0,0,0)",
+        plot_bgcolor="rgba(0,0,0,0)",
+        yaxis_title=None,
+        yaxis_tickprefix="$",
         hovermode="x unified",
         height=400,
         margin=dict(l=40, r=20, t=40, b=40),
@@ -180,45 +234,6 @@ def drawdown_chart(equity_df: pd.DataFrame) -> go.Figure:
     return fig
 
 
-def positions_pie(weights: dict, title: str = "Position Weights") -> go.Figure:
-    """Render a pie chart of ticker → weight."""
-    if not weights:
-        fig = go.Figure()
-        fig.update_layout(title=f"{title} (no positions)", height=300)
-        return fig
-
-    fig = go.Figure(data=[
-        go.Pie(
-            labels=list(weights.keys()),
-            values=list(weights.values()),
-            hole=0.4,
-            textposition="auto",
-        )
-    ])
-    fig.update_layout(title=title, height=350, margin=dict(l=20, r=20, t=40, b=20))
-    return fig
-
-
-def regime_indicator(regime: str) -> None:
-    """Render a regime banner: risk_on / neutral / risk_off."""
-    colors = {
-        "risk_on": "#22c55e",
-        "neutral": "#f59e0b",
-        "risk_off": "#ef4444",
-    }
-    color = colors.get(regime, COLOR_NEUTRAL)
-    label = regime.replace("_", " ").upper() if regime else "UNKNOWN"
-    st.markdown(
-        f"<div style='background:{color}14;border-left:4px solid {color};"
-        f"padding:14px 18px;border-radius:6px;font-size:15px;font-weight:600;"
-        f"letter-spacing:0.3px;color:{color}'>"
-        f"<span style='font-size:11px;font-weight:500;color:{COLOR_NEUTRAL};"
-        f"text-transform:uppercase;letter-spacing:0.8px'>Regime</span><br/>"
-        f"{label}</div>",
-        unsafe_allow_html=True,
-    )
-
-
 def freshness_badge(age_minutes: Optional[float]) -> None:
     """Show a small freshness indicator for the page top-right."""
     if age_minutes is None:
@@ -251,25 +266,18 @@ def broker_truth_panel(payload: dict, table: pd.DataFrame) -> None:
     else:
         chip_status = "unknown"
 
-    st.markdown("##### Broker truth")
-    b1, b2, b3, b4, b5 = st.columns(5)
-    with b1:
-        status_chip(f"Truth {status.upper()}", chip_status)
-    with b2:
-        score_label = "n/a" if score is None else f"{float(score):.1f}"
-        st.metric("Score", score_label)
-    with b3:
-        st.metric("Fails", int(summary.get("fail_count") or 0))
-    with b4:
-        st.metric("Warnings", int(summary.get("warning_count") or 0))
-    with b5:
-        live_orders = bool(summary.get("live_open_orders_available"))
-        st.metric(
-            "Live orders",
-            "yes" if live_orders else "no",
-            delta=str(summary.get("live_open_orders_count", 0)),
-            delta_color="off",
-        )
+    st.markdown("##### Broker check")
+    if status == "missing":
+        st.caption("No broker report yet. Run `python broker_truth.py`.")
+        return
+    status_chip(status.capitalize(), chip_status)
+    stat_row([
+        ("Score", "n/a" if score is None else f"{float(score):.1f}", ""),
+        ("Fails", str(int(summary.get("fail_count") or 0)), ""),
+        ("Warnings", str(int(summary.get("warning_count") or 0)), ""),
+        ("Open orders", str(summary.get("live_open_orders_count", 0)),
+         "live" if summary.get("live_open_orders_available") else "live check unavailable"),
+    ])
 
     if summary.get("latest_log_date"):
         st.caption(f"Latest paper-log date: {summary.get('latest_log_date')}")
@@ -277,7 +285,7 @@ def broker_truth_panel(payload: dict, table: pd.DataFrame) -> None:
     global_issues = payload.get("global_issues") or []
     if global_issues:
         issue_text = "; ".join(
-            str(item.get("issue", ""))
+            plain(item.get("issue", ""))
             for item in global_issues[:4]
             if isinstance(item, dict)
         )
@@ -318,198 +326,147 @@ def broker_truth_panel(payload: dict, table: pd.DataFrame) -> None:
         ]
         if col in issue_table.columns
     ]
+    shown = issue_table[display_cols].head(10).copy()
+    if "issues" in shown.columns:
+        shown["issues"] = shown["issues"].map(plain)
     st.dataframe(
-        issue_table[display_cols].head(10),
+        friendly_columns(shown),
         hide_index=True,
         use_container_width=True,
     )
 
 
 def action_checklist_panel(actions: pd.DataFrame) -> None:
-    """Render the dashboard operator checklist."""
-    st.markdown("##### Action checklist")
+    """Render what needs doing, most urgent first."""
+    st.markdown("##### To do")
     if actions is None or actions.empty:
-        status_chip("No pending actions", "ok")
-        st.caption("Broker truth, signal gates, workflow heartbeat, freshness, and execution scorecard are clear.")
+        status_chip("Nothing needs doing", "ok")
         return
 
-    actions = actions.copy()
-    top_severity = str(actions.iloc[0].get("severity", "warn")).lower()
-    chip_status = "fail" if top_severity == "fail" else "warn" if top_severity == "warn" else "unknown"
-    status_chip(f"{len(actions)} pending", chip_status)
-    st.caption("Highest priority items are shown first.")
-
-    display = actions.rename(
-        columns={
-            "severity": "Severity",
-            "area": "Area",
-            "action": "Action",
-            "why": "Why",
-            "command": "Command",
-        }
-    )
-    display = display[[col for col in ["Severity", "Area", "Action", "Why", "Command"] if col in display.columns]]
-    st.dataframe(display, hide_index=True, use_container_width=True)
+    rows = actions.to_dict("records")
+    status_list([
+        (str(r.get("severity", "warn")).lower(), str(r.get("action", "")), plain(r.get("why", "")))
+        for r in rows
+    ])
+    with st.expander("Commands to run"):
+        for r in rows:
+            if r.get("command"):
+                st.caption(str(r.get("action", "")))
+                st.code(str(r["command"]), language="bash")
 
 
 def apply_page_style() -> None:
     """Inject the shared CSS used on every page.
 
-    Theme-aware: uses Streamlit's CSS variables (--background-color,
-    --text-color, --secondary-background-color) so the look adapts to
-    both light and dark mode without hardcoding colors.  Idempotent —
-    safe to call from every page header.
+    The look: near-black ground, a blue bar across the top, large thin figures
+    and hairlines instead of boxes.
     """
     st.markdown(
         """
         <style>
-          /* ── Typography — system font stack, crisp on every OS ───── */
-          html, body, [class*="css"] {
-            font-family: -apple-system, BlinkMacSystemFont, "Inter",
-              "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
-          }
+          :root { --line: #23242e; --blue: #2b2bf5; --accent: #6c6cff; }
+          header[data-testid="stHeader"] { display: none; }
+          .block-container { max-width: 1360px; padding: 0 3rem 2rem !important;
+                             font-variant-numeric: tabular-nums; }
+          h1 { font-size: 1.7rem !important; font-weight: 600 !important; }
+          h2, h3, h4, h5 { font-size: 1rem !important; font-weight: 600 !important; }
+          hr { display: none !important; }
+          h1, .account b, .stat-value, .big, [data-testid="stMetricValue"] {
+              font-family: "Bahnschrift", "DIN Alternate", "Segoe UI", sans-serif !important; }
+          ::selection { background: rgba(108,108,255,.4); }
+          a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-          /* ── Layout — tighter container, more room to breathe ───── */
-          .block-container {
-            padding-top: 2rem !important;
-            padding-bottom: 4rem !important;
-            max-width: 1400px;
-          }
+          /* Top bar: the page links, on a blue band that spans the window. */
+          .st-key-topbar { background: var(--blue); box-sizing: border-box; width: 100vw !important;
+              max-width: 100vw !important; margin: -1rem 0 .5rem calc(50% - 50vw);
+              padding: .45rem max(1.5rem, calc(50vw - 640px)); }
+          .st-key-topbar [data-testid="stColumn"] { flex: 0 0 auto !important;
+              width: auto !important; min-width: 0 !important; }
+          .st-key-topbar [data-testid="stColumn"]:last-child { margin-left: auto; }
+          /* Links to detail pages read as links. */
+          [data-testid="stMain"] [data-testid="stPageLink"] a { padding-left: 0; }
+          [data-testid="stMain"] [data-testid="stPageLink"] p { color: #9d9dff; }
+          .st-key-topbar a, .st-key-topbar a * { color: #fff !important; }
+          .st-key-topbar a { border-radius: 6px; }
+          .st-key-topbar a:hover { background: rgba(255,255,255,.16) !important; }
+          .st-key-topbar a[aria-current="page"], .st-key-topbar a[disabled] {
+              background: rgba(255,255,255,.22) !important; }
+          .st-key-topbar button { background: transparent; border-color: rgba(255,255,255,.45);
+              color: #fff; }
 
-          /* ── Sidebar — adapts to theme via Streamlit's own vars ──── */
-          /* Use --secondary-background-color so it's slightly off the
-             main background in BOTH themes (light gray on light theme,
-             slightly lifted dark gray on dark theme).                 */
-          [data-testid="stSidebar"] > div:first-child {
-            background-color: var(--secondary-background-color);
-          }
+          /* Figures: a hairline above, no box. */
+          [data-testid="stMetric"], .stat { border-top: 1px solid var(--line); padding: .6rem 0; }
+          [data-testid="stMetricValue"], .stat-value { font-size: 1.6rem !important;
+              font-weight: 400; line-height: 1.35; }
+          [data-testid="stMetricLabel"], .stat-label { font-size: .85rem !important; opacity: .75; }
+          .stats { display: grid; gap: 2rem; margin-bottom: .75rem;
+              grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+          .stat-note { font-size: .8rem; opacity: .7; }
 
-          /* ── Headings — weight + tracking, color from theme ─────── */
-          h1 {
-            font-weight: 700 !important;
-            letter-spacing: -0.025em !important;
-            font-size: 2rem !important;
-          }
-          h2, h3 {
-            font-weight: 600 !important;
-            letter-spacing: -0.015em !important;
-          }
-          h4, h5 {
-            font-weight: 600 !important;
-            letter-spacing: -0.01em !important;
-            margin-bottom: 0.5rem !important;
-          }
+          .pill { display: inline-flex; align-items: center; gap: .45rem; font-size: .85rem; }
+          .dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+          .row { display: flex; gap: .75rem; align-items: baseline; padding: .45rem 0;
+              border-bottom: 1px solid var(--line); }
+          .row .dot { align-self: center; }
+          .row-name { flex: 0 0 12rem; }
+          .row-note { flex: 1; text-align: right; opacity: .75; font-size: .92rem; }
 
-          /* ── Metric cards — bigger numbers, subtle labels ───────── */
-          [data-testid="stMetricValue"] {
-            font-weight: 700 !important;
-            letter-spacing: -0.02em !important;
-            font-size: 1.75rem !important;
-          }
-          [data-testid="stMetricLabel"] {
-            font-size: 0.8rem !important;
-            font-weight: 500 !important;
-            opacity: 0.7;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-          }
-          [data-testid="stMetricDelta"] {
-            font-size: 0.8rem !important;
-            font-weight: 500 !important;
-          }
-
-          /* ── Buttons — flatter, with hover lift ─────────────────── */
-          .stButton button {
-            border-radius: 8px !important;
-            font-weight: 500 !important;
-            transition: all 0.15s ease !important;
-          }
-          .stButton button:hover {
-            transform: translateY(-1px);
-            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
-          }
-          .stButton button[kind="primary"] {
-            background-color: #3b82f6 !important;
-            border-color: #3b82f6 !important;
-            color: white !important;
-          }
-
-          /* ── Dividers — softer, theme-adaptive via currentColor ── */
-          hr {
-            margin: 1.75rem 0 !important;
-            opacity: 0.2;
-          }
-
-          /* ── Expanders ─────────────────────────────────────────── */
-          .streamlit-expanderHeader {
-            font-weight: 500 !important;
-            border-radius: 8px !important;
-          }
-
-          /* ── Tabs — modern blue underline ──────────────────────── */
-          .stTabs [data-baseweb="tab-list"] {
-            gap: 8px;
-            border-bottom: 1px solid;
-            border-color: rgba(128, 128, 128, 0.2);
-          }
-          .stTabs [data-baseweb="tab"] {
-            padding: 8px 16px !important;
-            font-weight: 500 !important;
-            border-radius: 8px 8px 0 0 !important;
-          }
-          .stTabs [aria-selected="true"] {
-            color: #3b82f6 !important;
-            border-bottom: 2px solid #3b82f6 !important;
-          }
-
-          /* ── Code blocks — use Streamlit's own bg vars ─────────── */
-          pre {
-            border-radius: 8px !important;
-            border: 1px solid rgba(128, 128, 128, 0.2) !important;
-          }
-          pre code { font-size: 0.85rem !important; }
-
-          /* ── Dataframes ───────────────────────────────────────── */
-          [data-testid="stDataFrame"] {
-            border-radius: 8px;
-            border: 1px solid rgba(128, 128, 128, 0.2);
-          }
-
-          /* ── Alerts ───────────────────────────────────────────── */
-          .stAlert {
-            border-radius: 8px !important;
-          }
+          /* Home page */
+          .account b { display: block; font-size: 6rem; font-weight: 300; line-height: 1;
+              letter-spacing: -.01em; }
+          .account i { font-style: normal; opacity: .7; }
+          .account .states { display: flex; gap: 1.25rem; margin-top: .25rem; }
+          .account .states span { display: inline-flex; align-items: center; gap: .45rem; }
+          .label { font-size: .9rem; opacity: .7; margin-bottom: .35rem; }
+          .big { font-size: 2.3rem; font-weight: 300; line-height: 1.15; }
+          .small { font-size: .85rem; opacity: .7; }
+          .mix, .cells { display: flex; gap: 3px; margin: .5rem 0 .25rem; }
+          .mix span { height: 12px; }
+          .cells span { flex: 1; height: 22px; background: #23242e; }
+          .cells span.on { background: var(--accent); }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
 
-def sidebar_refresh() -> None:
-    """One-button sidebar shown on every page.
+_PAGES = (
+    ("dashboard.py", "Overview"),
+    ("pages/1_Performance.py", "Performance"),
+    ("pages/2_Signal_and_Orders.py", "Orders"),
+    ("pages/3_Forward_Test.py", "Forward test"),
+    ("pages/5_System_Health.py", "Health"),
+    ("pages/7_Portfolio_Review.py", "Portfolio"),
+)
+
+
+def top_bar() -> None:
+    """The bar shown on every page: links to the other pages and Refresh.
 
     Also applies the shared page CSS so each page picks up the styling
     without each one repeating the markdown block.
     """
     apply_page_style()
-    with st.sidebar:
-        if st.button("🔄 Refresh", use_container_width=True):
+    with st.container(key="topbar"):
+        columns = st.columns([1.1] * len(_PAGES) + [1.2], vertical_alignment="center")
+        for column, (path, label) in zip(columns, _PAGES):
+            try:
+                column.page_link(path, label=label)
+            except KeyError:
+                # A page run on its own (as the tests do) has no other pages to link to.
+                column.markdown(label)
+        if columns[-1].button("Refresh", use_container_width=True):
             st.cache_data.clear()
             st.rerun()
-        st.divider()
-        st.session_state.dashboard_live_auto = st.checkbox(
-            "Live account refresh",
-            value=True,
-            help="Refresh only live account tiles on a timer. The whole page does not reload.",
-        )
-        st.session_state.dashboard_refresh_seconds = st.selectbox(
-            "Refresh every",
-            [30, 60, 120, 300],
-            index=0,
-            disabled=not st.session_state.dashboard_live_auto,
-        )
-        if st.session_state.dashboard_live_auto:
-            st.caption("Only the live account section refreshes; forms, filters, and scroll stay put.")
+
+
+def detail_links(links: list[tuple[str, str]]) -> None:
+    """A row of links to pages that are not in the top bar."""
+    for column, (path, label) in zip(st.columns([1, 1, 3]), links):
+        try:
+            column.page_link(path, label=label)
+        except KeyError:
+            column.markdown(label)
 
 
 def live_fragment_decorator():
@@ -522,10 +479,8 @@ def live_fragment_decorator():
     """
     if not hasattr(st, "fragment"):
         return None
-    if not st.session_state.get("dashboard_live_auto", True):
-        return st.fragment
-    seconds = int(st.session_state.get("dashboard_refresh_seconds", 60) or 60)
-    return st.fragment(run_every=f"{seconds}s")
+    # Only the account figures rerun on this timer, not the whole page.
+    return st.fragment(run_every="30s")
 
 
 # ── Subprocess runner with live streaming + logging ────────────────────

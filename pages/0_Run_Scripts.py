@@ -16,7 +16,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from dashboard.components import sidebar_refresh, run_script
+from dashboard.components import top_bar, run_script
 from dashboard.scripts import (
     Script,
     ScriptArg,
@@ -29,7 +29,7 @@ from dashboard.scripts import (
 # PAGE SETUP
 # ─────────────────────────────────────────────────────────────────────────
 st.set_page_config(page_title="Run Scripts", page_icon="•", layout="wide")
-sidebar_refresh()
+top_bar()
 
 st.title("Run Scripts")
 st.caption(
@@ -39,6 +39,8 @@ st.caption(
 )
 
 PY = sys.executable
+# These can place orders on the Alpaca paper account, so they need a tick first.
+ORDER_SCRIPTS = {"daily_run", "alpaca_paper_trading", "alpaca_paper_gauntlet"}
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 
 
@@ -165,8 +167,13 @@ def _render_script_card(script: Script) -> None:
         cmd = [PY, f"{script.stem}.py", *cli_tokens]
         st.code(" ".join(cmd), language="bash")
 
+        allowed = True
+        if script.stem in ORDER_SCRIPTS:
+            allowed = st.checkbox("I understand this can send paper orders",
+                                  key=f"confirm_card_{script.stem}")
         run_key = f"run_btn_{script.stem}"
-        if st.button("Run", key=run_key, type="primary", use_container_width=True):
+        if st.button("Run", key=run_key, type="primary", use_container_width=True,
+                     disabled=not allowed):
             # This call lives INSIDE the per-script outer expander
             # (`with st.expander(header, ...)` above), so pass
             # wrap_in_expander=False — Streamlit forbids nested
@@ -186,25 +193,26 @@ def _render_script_card(script: Script) -> None:
 # QUICK ACTIONS — pinned at top (curated, not auto-generated)
 # ─────────────────────────────────────────────────────────────────────────
 st.markdown("### Quick Actions")
-qa1, qa2, qa3, qa4 = st.columns(4)
+qa1, qa2, qa3 = st.columns(3)
 
 with qa1:
-    if st.button("Daily run (Alpaca)", type="primary", use_container_width=True,
+    # The tick box is drawn under the button, so its value is read from last time.
+    confirmed = st.session_state.get("confirm_daily_run", False)
+    if st.button("Daily run (Alpaca)", use_container_width=True, disabled=not confirmed,
                  help="daily_run.py --alpaca --skip-refresh --timeout 600"):
         run_script(
             [PY, "daily_run.py", "--alpaca", "--skip-refresh", "--timeout", "600"],
             "Daily run", cwd=PROJECT_ROOT,
         )
         st.cache_data.clear()
+    st.checkbox("I understand this can send paper orders", key="confirm_daily_run")
 
 with qa2:
     if st.button("Refresh data + signal", use_container_width=True,
-                 help="ETF refresh + research incremental + feature_quality + signal"):
+                 help="Refresh QQQ/BIL prices, then write the rule V signal"):
         for cmd, label in [
             ([PY, "refresh_etf_data.py", "--refresh", "--force"], "Refresh ETF"),
-            ([PY, "research.py", "--incremental"], "Refresh research"),
-            ([PY, "feature_quality_diagnostic.py", "--top", "48"], "Feature quality"),
-            ([PY, "core_satellite_alpha.py"], "Generate signal"),
+            ([PY, "v_rule_signal.py", "--print"], "Rule V signal"),
         ]:
             run_script(cmd, label, cwd=PROJECT_ROOT)
         st.cache_data.clear()
@@ -214,16 +222,6 @@ with qa3:
                  help="Read-only — print positions, cash, equity"):
         run_script([PY, "alpaca_paper_trading.py", "--status"], "Account status",
                    cwd=PROJECT_ROOT)
-        st.cache_data.clear()
-
-with qa4:
-    if st.button("Stable-grid walkforward", use_container_width=True,
-                 help="48-config research run — ~20 min"):
-        run_script(
-            [PY, "core_satellite_nested_walkforward.py",
-             "--stable-grid", "--workers", "4", "--no-publish-live-config"],
-            "Stable-grid walkforward", cwd=PROJECT_ROOT,
-        )
         st.cache_data.clear()
 
 st.divider()
@@ -246,7 +244,7 @@ st.markdown(f"### All Scripts  ·  *{total} discovered*")
 st.caption(
     "Each script's argparse is parsed safely (without executing the file). "
     "Booleans → checkboxes · choices → dropdowns · int/float → number inputs · "
-    "everything else → text inputs. Use the Refresh button in the sidebar to rescan."
+    "everything else → text inputs. Use the Refresh button at the top to rescan."
 )
 
 # Search filter — handy when scripts get numerous

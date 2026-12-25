@@ -1,76 +1,76 @@
 {
   "n_features": 42,
   "grade_counts": {
-    "A": 18,
-    "B": 15,
-    "C": 5,
-    "F": 2,
-    "D": 2
+    "A": 15,
+    "B": 13,
+    "C": 8,
+    "D": 5,
+    "F": 1
   },
   "features": [
     {
       "feature": "factor_liquidity_dollar_vol_20d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.017832,
-      "std_ic": 0.127169,
-      "t_stat": 9.0526,
-      "n_days": 4168,
+      "mean_ic": 0.018298,
+      "std_ic": 0.126972,
+      "t_stat": 9.3116,
+      "n_days": 4175,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.689,
-          "mean_rolling_ic": 0.018257,
-          "std_rolling_ic": 0.034326,
-          "stability_ratio": 0.5319,
-          "worst_window_ic": -0.084256,
-          "positive_windows": 2851,
-          "total_windows": 4138
+          "hit_rate": 0.691,
+          "mean_rolling_ic": 0.018334,
+          "std_rolling_ic": 0.034356,
+          "stability_ratio": 0.5336,
+          "worst_window_ic": -0.084209,
+          "positive_windows": 2864,
+          "total_windows": 4145
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7494,
-          "mean_rolling_ic": 0.018126,
-          "std_rolling_ic": 0.024687,
-          "stability_ratio": 0.7342,
-          "worst_window_ic": -0.042954,
-          "positive_windows": 3077,
-          "total_windows": 4106
+          "hit_rate": 0.7488,
+          "mean_rolling_ic": 0.018222,
+          "std_rolling_ic": 0.02466,
+          "stability_ratio": 0.7389,
+          "worst_window_ic": -0.042896,
+          "positive_windows": 3080,
+          "total_windows": 4113
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8427,
-          "mean_rolling_ic": 0.017872,
-          "std_rolling_ic": 0.016635,
-          "stability_ratio": 1.0744,
-          "worst_window_ic": -0.022588,
-          "positive_windows": 3407,
-          "total_windows": 4043
+          "hit_rate": 0.8444,
+          "mean_rolling_ic": 0.017935,
+          "std_rolling_ic": 0.016617,
+          "stability_ratio": 1.0793,
+          "worst_window_ic": -0.022518,
+          "positive_windows": 3420,
+          "total_windows": 4050
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.019917,
-        "bear_ic": 0.015906,
-        "bull_days": 2001,
-        "bear_days": 2167,
-        "regime_ratio": 0.7986,
+        "bull_ic": 0.016048,
+        "bear_ic": 0.020242,
+        "bull_days": 1935,
+        "bear_days": 2240,
+        "regime_ratio": 1.2614,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": -0.003642,
+            "ic": -0.002765,
             "available": true,
-            "n_days": 4168
+            "n_days": 4175
           },
           "10": {
-            "ic": -0.004406,
+            "ic": -0.004294,
             "available": true,
-            "n_days": 4163
+            "n_days": 4170
           },
           "20": {
-            "ic": -0.006071,
+            "ic": -0.006839,
             "available": true,
-            "n_days": 4153
+            "n_days": 4160
           },
           "40": {
             "ic": 0.0,
@@ -81,14 +81,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.006071,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.006839,
+        "half_life_days": 5,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 15.6,
-        "std_turnover_pct": 14.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 15.4,
+        "std_turnover_pct": 14.3,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -97,66 +97,66 @@
     {
       "feature": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.017832,
-      "std_ic": 0.127169,
-      "t_stat": 9.0526,
-      "n_days": 4168,
+      "mean_ic": 0.018298,
+      "std_ic": 0.126972,
+      "t_stat": 9.3116,
+      "n_days": 4175,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.689,
-          "mean_rolling_ic": 0.018257,
-          "std_rolling_ic": 0.034326,
-          "stability_ratio": 0.5319,
-          "worst_window_ic": -0.084256,
-          "positive_windows": 2851,
-          "total_windows": 4138
+          "hit_rate": 0.691,
+          "mean_rolling_ic": 0.018334,
+          "std_rolling_ic": 0.034356,
+          "stability_ratio": 0.5336,
+          "worst_window_ic": -0.084209,
+          "positive_windows": 2864,
+          "total_windows": 4145
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7494,
-          "mean_rolling_ic": 0.018126,
-          "std_rolling_ic": 0.024687,
-          "stability_ratio": 0.7342,
-          "worst_window_ic": -0.042954,
-          "positive_windows": 3077,
-          "total_windows": 4106
+          "hit_rate": 0.7488,
+          "mean_rolling_ic": 0.018222,
+          "std_rolling_ic": 0.02466,
+          "stability_ratio": 0.7389,
+          "worst_window_ic": -0.042896,
+          "positive_windows": 3080,
+          "total_windows": 4113
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8427,
-          "mean_rolling_ic": 0.017872,
-          "std_rolling_ic": 0.016635,
-          "stability_ratio": 1.0744,
-          "worst_window_ic": -0.022588,
-          "positive_windows": 3407,
-          "total_windows": 4043
+          "hit_rate": 0.8444,
+          "mean_rolling_ic": 0.017935,
+          "std_rolling_ic": 0.016617,
+          "stability_ratio": 1.0793,
+          "worst_window_ic": -0.022518,
+          "positive_windows": 3420,
+          "total_windows": 4050
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.019917,
-        "bear_ic": 0.015906,
-        "bull_days": 2001,
-        "bear_days": 2167,
-        "regime_ratio": 0.7986,
+        "bull_ic": 0.016048,
+        "bear_ic": 0.020242,
+        "bull_days": 1935,
+        "bear_days": 2240,
+        "regime_ratio": 1.2614,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": -0.003642,
+            "ic": -0.002765,
             "available": true,
-            "n_days": 4168
+            "n_days": 4175
           },
           "10": {
-            "ic": -0.004406,
+            "ic": -0.004294,
             "available": true,
-            "n_days": 4163
+            "n_days": 4170
           },
           "20": {
-            "ic": -0.006071,
+            "ic": -0.006839,
             "available": true,
-            "n_days": 4153
+            "n_days": 4160
           },
           "40": {
             "ic": 0.0,
@@ -167,14 +167,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.006071,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.006839,
+        "half_life_days": 5,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 15.6,
-        "std_turnover_pct": 14.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 15.4,
+        "std_turnover_pct": 14.3,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -183,66 +183,66 @@
     {
       "feature": "xs_rank_market_factor_illiquidity_amihud_20d",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.017006,
-      "std_ic": 0.144285,
-      "t_stat": 7.6031,
-      "n_days": 4161,
+      "mean_ic": 0.0171,
+      "std_ic": 0.143849,
+      "t_stat": 7.6791,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6611,
-          "mean_rolling_ic": 0.017531,
-          "std_rolling_ic": 0.039175,
-          "stability_ratio": 0.4475,
-          "worst_window_ic": -0.093878,
-          "positive_windows": 2731,
-          "total_windows": 4131
+          "hit_rate": 0.6553,
+          "mean_rolling_ic": 0.017248,
+          "std_rolling_ic": 0.039061,
+          "stability_ratio": 0.4416,
+          "worst_window_ic": -0.093879,
+          "positive_windows": 2715,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.686,
-          "mean_rolling_ic": 0.017401,
-          "std_rolling_ic": 0.029176,
-          "stability_ratio": 0.5964,
-          "worst_window_ic": -0.063359,
-          "positive_windows": 2812,
-          "total_windows": 4099
+          "hit_rate": 0.6838,
+          "mean_rolling_ic": 0.017064,
+          "std_rolling_ic": 0.029076,
+          "stability_ratio": 0.5869,
+          "worst_window_ic": -0.063289,
+          "positive_windows": 2811,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7958,
-          "mean_rolling_ic": 0.016927,
-          "std_rolling_ic": 0.019521,
-          "stability_ratio": 0.8671,
-          "worst_window_ic": -0.031286,
-          "positive_windows": 3212,
-          "total_windows": 4036
+          "hit_rate": 0.7915,
+          "mean_rolling_ic": 0.016496,
+          "std_rolling_ic": 0.019545,
+          "stability_ratio": 0.844,
+          "worst_window_ic": -0.031314,
+          "positive_windows": 3204,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.017791,
-        "bear_ic": 0.016283,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 0.9153,
+        "bull_ic": 0.013554,
+        "bear_ic": 0.020163,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.4876,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00079,
+            "ic": 0.001887,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.003761,
+            "ic": 0.005144,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.006731,
+            "ic": 0.007683,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -253,14 +253,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.006731,
+        "peak_ic": 0.007683,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 15.8,
-        "std_turnover_pct": 16.9,
-        "n_periods": 420,
+        "mean_turnover_pct": 15.5,
+        "std_turnover_pct": 15.3,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -269,66 +269,66 @@
     {
       "feature": "factor_illiquidity_amihud_20d",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.017006,
-      "std_ic": 0.144285,
-      "t_stat": 7.6031,
-      "n_days": 4161,
+      "mean_ic": 0.0171,
+      "std_ic": 0.143849,
+      "t_stat": 7.6791,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6611,
-          "mean_rolling_ic": 0.017531,
-          "std_rolling_ic": 0.039175,
-          "stability_ratio": 0.4475,
-          "worst_window_ic": -0.093878,
-          "positive_windows": 2731,
-          "total_windows": 4131
+          "hit_rate": 0.6553,
+          "mean_rolling_ic": 0.017248,
+          "std_rolling_ic": 0.039061,
+          "stability_ratio": 0.4416,
+          "worst_window_ic": -0.093879,
+          "positive_windows": 2715,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.686,
-          "mean_rolling_ic": 0.017401,
-          "std_rolling_ic": 0.029176,
-          "stability_ratio": 0.5964,
-          "worst_window_ic": -0.063359,
-          "positive_windows": 2812,
-          "total_windows": 4099
+          "hit_rate": 0.6838,
+          "mean_rolling_ic": 0.017064,
+          "std_rolling_ic": 0.029076,
+          "stability_ratio": 0.5869,
+          "worst_window_ic": -0.063289,
+          "positive_windows": 2811,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7958,
-          "mean_rolling_ic": 0.016927,
-          "std_rolling_ic": 0.019521,
-          "stability_ratio": 0.8671,
-          "worst_window_ic": -0.031286,
-          "positive_windows": 3212,
-          "total_windows": 4036
+          "hit_rate": 0.7915,
+          "mean_rolling_ic": 0.016496,
+          "std_rolling_ic": 0.019545,
+          "stability_ratio": 0.844,
+          "worst_window_ic": -0.031314,
+          "positive_windows": 3204,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.017791,
-        "bear_ic": 0.016283,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 0.9153,
+        "bull_ic": 0.013554,
+        "bear_ic": 0.020163,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.4876,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00079,
+            "ic": 0.001887,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.003761,
+            "ic": 0.005144,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.006731,
+            "ic": 0.007683,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -339,14 +339,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.006731,
+        "peak_ic": 0.007683,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 15.8,
-        "std_turnover_pct": 16.9,
-        "n_periods": 420,
+        "mean_turnover_pct": 15.5,
+        "std_turnover_pct": 15.3,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -355,66 +355,66 @@
     {
       "feature": "dist_ma5",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.013327,
-      "std_ic": 0.147123,
-      "t_stat": 5.8479,
-      "n_days": 4168,
+      "mean_ic": 0.013024,
+      "std_ic": 0.146715,
+      "t_stat": 5.7359,
+      "n_days": 4175,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6827,
-          "mean_rolling_ic": 0.013092,
-          "std_rolling_ic": 0.026481,
-          "stability_ratio": 0.4944,
-          "worst_window_ic": -0.05324,
-          "positive_windows": 2825,
-          "total_windows": 4138
+          "hit_rate": 0.6738,
+          "mean_rolling_ic": 0.012669,
+          "std_rolling_ic": 0.026451,
+          "stability_ratio": 0.479,
+          "worst_window_ic": -0.053239,
+          "positive_windows": 2793,
+          "total_windows": 4145
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7628,
-          "mean_rolling_ic": 0.012788,
-          "std_rolling_ic": 0.017641,
-          "stability_ratio": 0.7249,
-          "worst_window_ic": -0.025128,
-          "positive_windows": 3132,
-          "total_windows": 4106
+          "hit_rate": 0.7518,
+          "mean_rolling_ic": 0.012443,
+          "std_rolling_ic": 0.01764,
+          "stability_ratio": 0.7054,
+          "worst_window_ic": -0.025134,
+          "positive_windows": 3092,
+          "total_windows": 4113
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8929,
-          "mean_rolling_ic": 0.012751,
-          "std_rolling_ic": 0.011092,
-          "stability_ratio": 1.1495,
-          "worst_window_ic": -0.013771,
-          "positive_windows": 3610,
-          "total_windows": 4043
+          "hit_rate": 0.8899,
+          "mean_rolling_ic": 0.01248,
+          "std_rolling_ic": 0.011214,
+          "stability_ratio": 1.1129,
+          "worst_window_ic": -0.013766,
+          "positive_windows": 3604,
+          "total_windows": 4050
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.00876,
-        "bear_ic": 0.017543,
-        "bull_days": 2001,
-        "bear_days": 2167,
-        "regime_ratio": 2.0026,
+        "bull_ic": 0.012946,
+        "bear_ic": 0.013092,
+        "bull_days": 1935,
+        "bear_days": 2240,
+        "regime_ratio": 1.0113,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.009253,
+            "ic": 0.008418,
             "available": true,
-            "n_days": 4168
+            "n_days": 4175
           },
           "10": {
-            "ic": 0.008439,
+            "ic": 0.007944,
             "available": true,
-            "n_days": 4163
+            "n_days": 4170
           },
           "20": {
-            "ic": 0.002658,
+            "ic": 0.00171,
             "available": true,
-            "n_days": 4153
+            "n_days": 4160
           },
           "40": {
             "ic": 0.0,
@@ -425,14 +425,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.009253,
+        "peak_ic": 0.008418,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 86.9,
-        "std_turnover_pct": 16.1,
-        "n_periods": 420,
+        "mean_turnover_pct": 87.2,
+        "std_turnover_pct": 15.6,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -441,66 +441,66 @@
     {
       "feature": "ret_3d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012445,
-      "std_ic": 0.146724,
-      "t_stat": 5.4812,
-      "n_days": 4176,
+      "mean_ic": 0.012072,
+      "std_ic": 0.146484,
+      "t_stat": 5.3263,
+      "n_days": 4177,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6693,
-          "mean_rolling_ic": 0.012075,
-          "std_rolling_ic": 0.024973,
-          "stability_ratio": 0.4835,
+          "hit_rate": 0.6641,
+          "mean_rolling_ic": 0.011712,
+          "std_rolling_ic": 0.024861,
+          "stability_ratio": 0.4711,
           "worst_window_ic": -0.047223,
-          "positive_windows": 2775,
-          "total_windows": 4146
+          "positive_windows": 2754,
+          "total_windows": 4147
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7667,
-          "mean_rolling_ic": 0.011739,
-          "std_rolling_ic": 0.016465,
-          "stability_ratio": 0.713,
-          "worst_window_ic": -0.024938,
-          "positive_windows": 3154,
-          "total_windows": 4114
+          "hit_rate": 0.7606,
+          "mean_rolling_ic": 0.011452,
+          "std_rolling_ic": 0.016398,
+          "stability_ratio": 0.6984,
+          "worst_window_ic": -0.024948,
+          "positive_windows": 3130,
+          "total_windows": 4115
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8884,
-          "mean_rolling_ic": 0.011669,
-          "std_rolling_ic": 0.010609,
-          "stability_ratio": 1.0998,
-          "worst_window_ic": -0.012978,
-          "positive_windows": 3599,
-          "total_windows": 4051
+          "hit_rate": 0.8808,
+          "mean_rolling_ic": 0.011452,
+          "std_rolling_ic": 0.010659,
+          "stability_ratio": 1.0744,
+          "worst_window_ic": -0.012968,
+          "positive_windows": 3569,
+          "total_windows": 4052
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008507,
-        "bear_ic": 0.016078,
-        "bull_days": 2004,
-        "bear_days": 2172,
-        "regime_ratio": 1.8899,
+        "bull_ic": 0.012337,
+        "bear_ic": 0.011844,
+        "bull_days": 1936,
+        "bear_days": 2241,
+        "regime_ratio": 0.96,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008548,
+            "ic": 0.007833,
             "available": true,
-            "n_days": 4176
+            "n_days": 4177
           },
           "10": {
-            "ic": 0.007403,
+            "ic": 0.007065,
             "available": true,
-            "n_days": 4171
+            "n_days": 4172
           },
           "20": {
-            "ic": 0.002345,
+            "ic": 0.00171,
             "available": true,
-            "n_days": 4161
+            "n_days": 4162
           },
           "40": {
             "ic": 0.0,
@@ -511,14 +511,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.008548,
+        "peak_ic": 0.007833,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 86.9,
-        "std_turnover_pct": 16.2,
-        "n_periods": 420,
+        "mean_turnover_pct": 87.1,
+        "std_turnover_pct": 15.6,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -527,66 +527,66 @@
     {
       "feature": "dist_ma10",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012793,
-      "std_ic": 0.149582,
-      "t_stat": 5.5034,
-      "n_days": 4141,
+      "mean_ic": 0.012719,
+      "std_ic": 0.149024,
+      "t_stat": 5.5082,
+      "n_days": 4165,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6765,
-          "mean_rolling_ic": 0.012806,
-          "std_rolling_ic": 0.029891,
-          "stability_ratio": 0.4284,
-          "worst_window_ic": -0.080099,
-          "positive_windows": 2781,
-          "total_windows": 4111
+          "hit_rate": 0.6706,
+          "mean_rolling_ic": 0.012427,
+          "std_rolling_ic": 0.029987,
+          "stability_ratio": 0.4144,
+          "worst_window_ic": -0.08008,
+          "positive_windows": 2773,
+          "total_windows": 4135
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7249,
-          "mean_rolling_ic": 0.012474,
-          "std_rolling_ic": 0.020332,
-          "stability_ratio": 0.6135,
-          "worst_window_ic": -0.056135,
-          "positive_windows": 2957,
-          "total_windows": 4079
+          "hit_rate": 0.7202,
+          "mean_rolling_ic": 0.012141,
+          "std_rolling_ic": 0.020268,
+          "stability_ratio": 0.599,
+          "worst_window_ic": -0.056126,
+          "positive_windows": 2955,
+          "total_windows": 4103
         },
         {
           "window_days": 252,
-          "hit_rate": 0.823,
-          "mean_rolling_ic": 0.012202,
-          "std_rolling_ic": 0.013682,
-          "stability_ratio": 0.8918,
-          "worst_window_ic": -0.032923,
-          "positive_windows": 3305,
-          "total_windows": 4016
+          "hit_rate": 0.8171,
+          "mean_rolling_ic": 0.011928,
+          "std_rolling_ic": 0.013679,
+          "stability_ratio": 0.872,
+          "worst_window_ic": -0.032919,
+          "positive_windows": 3301,
+          "total_windows": 4040
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008946,
-        "bear_ic": 0.016348,
-        "bull_days": 1989,
-        "bear_days": 2152,
-        "regime_ratio": 1.8274,
+        "bull_ic": 0.011813,
+        "bear_ic": 0.013502,
+        "bull_days": 1930,
+        "bear_days": 2235,
+        "regime_ratio": 1.1429,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.009285,
+            "ic": 0.008679,
             "available": true,
-            "n_days": 4141
+            "n_days": 4165
           },
           "10": {
-            "ic": 0.0086,
+            "ic": 0.007192,
             "available": true,
-            "n_days": 4136
+            "n_days": 4160
           },
           "20": {
-            "ic": -0.000384,
+            "ic": -0.002144,
             "available": true,
-            "n_days": 4126
+            "n_days": 4150
           },
           "40": {
             "ic": 0.0,
@@ -597,14 +597,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.009285,
+        "peak_ic": 0.008679,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.4,
-        "std_turnover_pct": 15.6,
-        "n_periods": 420,
+        "mean_turnover_pct": 88.8,
+        "std_turnover_pct": 14.4,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -613,66 +613,66 @@
     {
       "feature": "ret_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012093,
-      "std_ic": 0.1471,
-      "t_stat": 5.3031,
-      "n_days": 4161,
+      "mean_ic": 0.011769,
+      "std_ic": 0.14671,
+      "t_stat": 5.1822,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6701,
-          "mean_rolling_ic": 0.0119,
-          "std_rolling_ic": 0.027812,
-          "stability_ratio": 0.4279,
-          "worst_window_ic": -0.071843,
-          "positive_windows": 2768,
-          "total_windows": 4131
+          "hit_rate": 0.6626,
+          "mean_rolling_ic": 0.011519,
+          "std_rolling_ic": 0.027827,
+          "stability_ratio": 0.4139,
+          "worst_window_ic": -0.071837,
+          "positive_windows": 2745,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7297,
-          "mean_rolling_ic": 0.011573,
-          "std_rolling_ic": 0.018301,
-          "stability_ratio": 0.6324,
-          "worst_window_ic": -0.042445,
-          "positive_windows": 2991,
-          "total_windows": 4099
+          "hit_rate": 0.7181,
+          "mean_rolling_ic": 0.011221,
+          "std_rolling_ic": 0.018279,
+          "stability_ratio": 0.6139,
+          "worst_window_ic": -0.042442,
+          "positive_windows": 2952,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8565,
-          "mean_rolling_ic": 0.011284,
-          "std_rolling_ic": 0.011818,
-          "stability_ratio": 0.9548,
-          "worst_window_ic": -0.02459,
-          "positive_windows": 3457,
-          "total_windows": 4036
+          "hit_rate": 0.8493,
+          "mean_rolling_ic": 0.011021,
+          "std_rolling_ic": 0.011782,
+          "stability_ratio": 0.9354,
+          "worst_window_ic": -0.024589,
+          "positive_windows": 3438,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009835,
-        "bear_ic": 0.014175,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.4413,
+        "bull_ic": 0.009172,
+        "bear_ic": 0.014013,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.5278,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00865,
+            "ic": 0.007813,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.008278,
+            "ic": 0.007113,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.00051,
+            "ic": -0.000674,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -683,14 +683,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.00865,
+        "peak_ic": 0.007813,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.5,
-        "std_turnover_pct": 15.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 88.7,
+        "std_turnover_pct": 14.7,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -699,66 +699,66 @@
     {
       "feature": "xs_rank_market_ret_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012093,
-      "std_ic": 0.1471,
-      "t_stat": 5.3031,
-      "n_days": 4161,
+      "mean_ic": 0.011769,
+      "std_ic": 0.14671,
+      "t_stat": 5.1822,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6701,
-          "mean_rolling_ic": 0.0119,
-          "std_rolling_ic": 0.027812,
-          "stability_ratio": 0.4279,
-          "worst_window_ic": -0.071843,
-          "positive_windows": 2768,
-          "total_windows": 4131
+          "hit_rate": 0.6626,
+          "mean_rolling_ic": 0.011519,
+          "std_rolling_ic": 0.027827,
+          "stability_ratio": 0.4139,
+          "worst_window_ic": -0.071837,
+          "positive_windows": 2745,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7297,
-          "mean_rolling_ic": 0.011573,
-          "std_rolling_ic": 0.018301,
-          "stability_ratio": 0.6324,
-          "worst_window_ic": -0.042445,
-          "positive_windows": 2991,
-          "total_windows": 4099
+          "hit_rate": 0.7181,
+          "mean_rolling_ic": 0.011221,
+          "std_rolling_ic": 0.018279,
+          "stability_ratio": 0.6139,
+          "worst_window_ic": -0.042442,
+          "positive_windows": 2952,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8565,
-          "mean_rolling_ic": 0.011284,
-          "std_rolling_ic": 0.011818,
-          "stability_ratio": 0.9548,
-          "worst_window_ic": -0.02459,
-          "positive_windows": 3457,
-          "total_windows": 4036
+          "hit_rate": 0.8493,
+          "mean_rolling_ic": 0.011021,
+          "std_rolling_ic": 0.011782,
+          "stability_ratio": 0.9354,
+          "worst_window_ic": -0.024589,
+          "positive_windows": 3438,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009835,
-        "bear_ic": 0.014175,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.4413,
+        "bull_ic": 0.009172,
+        "bear_ic": 0.014013,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.5278,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00865,
+            "ic": 0.007813,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.008278,
+            "ic": 0.007113,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.00051,
+            "ic": -0.000674,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -769,14 +769,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.00865,
+        "peak_ic": 0.007813,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.5,
-        "std_turnover_pct": 15.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 88.7,
+        "std_turnover_pct": 14.7,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -785,66 +785,66 @@
     {
       "feature": "ret_vs_spy_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012085,
-      "std_ic": 0.147031,
-      "t_stat": 5.3019,
-      "n_days": 4161,
+      "mean_ic": 0.011761,
+      "std_ic": 0.150576,
+      "t_stat": 5.0454,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6698,
-          "mean_rolling_ic": 0.01189,
-          "std_rolling_ic": 0.027812,
-          "stability_ratio": 0.4275,
-          "worst_window_ic": -0.071843,
-          "positive_windows": 2767,
-          "total_windows": 4131
+          "hit_rate": 0.651,
+          "mean_rolling_ic": 0.011512,
+          "std_rolling_ic": 0.028887,
+          "stability_ratio": 0.3985,
+          "worst_window_ic": -0.074661,
+          "positive_windows": 2697,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7312,
-          "mean_rolling_ic": 0.011564,
-          "std_rolling_ic": 0.018298,
-          "stability_ratio": 0.632,
-          "worst_window_ic": -0.043066,
-          "positive_windows": 2997,
-          "total_windows": 4099
+          "hit_rate": 0.7263,
+          "mean_rolling_ic": 0.011217,
+          "std_rolling_ic": 0.018291,
+          "stability_ratio": 0.6133,
+          "worst_window_ic": -0.040202,
+          "positive_windows": 2986,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8563,
-          "mean_rolling_ic": 0.011267,
-          "std_rolling_ic": 0.011796,
-          "stability_ratio": 0.9552,
-          "worst_window_ic": -0.024588,
-          "positive_windows": 3456,
-          "total_windows": 4036
+          "hit_rate": 0.8214,
+          "mean_rolling_ic": 0.010988,
+          "std_rolling_ic": 0.011686,
+          "stability_ratio": 0.9403,
+          "worst_window_ic": -0.018452,
+          "positive_windows": 3325,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009852,
-        "bear_ic": 0.014143,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.4356,
+        "bull_ic": 0.009813,
+        "bear_ic": 0.013443,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.37,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008554,
+            "ic": 0.007103,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.008138,
+            "ic": 0.005738,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.000339,
+            "ic": -0.001407,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -855,14 +855,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.008554,
+        "peak_ic": 0.007103,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.5,
-        "std_turnover_pct": 15.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 87.6,
+        "std_turnover_pct": 15.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -871,66 +871,66 @@
     {
       "feature": "ret_vs_qqq_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012047,
-      "std_ic": 0.147003,
-      "t_stat": 5.2863,
-      "n_days": 4161,
+      "mean_ic": 0.010483,
+      "std_ic": 0.152116,
+      "t_stat": 4.4519,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6698,
-          "mean_rolling_ic": 0.011853,
-          "std_rolling_ic": 0.027796,
-          "stability_ratio": 0.4264,
-          "worst_window_ic": -0.071874,
-          "positive_windows": 2767,
-          "total_windows": 4131
+          "hit_rate": 0.6256,
+          "mean_rolling_ic": 0.010237,
+          "std_rolling_ic": 0.029214,
+          "stability_ratio": 0.3504,
+          "worst_window_ic": -0.084734,
+          "positive_windows": 2592,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7294,
-          "mean_rolling_ic": 0.011527,
-          "std_rolling_ic": 0.018291,
-          "stability_ratio": 0.6302,
-          "worst_window_ic": -0.043289,
-          "positive_windows": 2990,
-          "total_windows": 4099
+          "hit_rate": 0.6989,
+          "mean_rolling_ic": 0.009897,
+          "std_rolling_ic": 0.019366,
+          "stability_ratio": 0.511,
+          "worst_window_ic": -0.048593,
+          "positive_windows": 2873,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8563,
-          "mean_rolling_ic": 0.011226,
-          "std_rolling_ic": 0.011772,
-          "stability_ratio": 0.9537,
-          "worst_window_ic": -0.024587,
-          "positive_windows": 3456,
-          "total_windows": 4036
+          "hit_rate": 0.8165,
+          "mean_rolling_ic": 0.009601,
+          "std_rolling_ic": 0.012132,
+          "stability_ratio": 0.7914,
+          "worst_window_ic": -0.031554,
+          "positive_windows": 3305,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009829,
-        "bear_ic": 0.014092,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.4338,
+        "bull_ic": 0.007748,
+        "bear_ic": 0.012846,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.658,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008528,
+            "ic": 0.006078,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.008101,
+            "ic": 0.006838,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.000308,
+            "ic": -0.001006,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -941,82 +941,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.008528,
+        "peak_ic": 0.006838,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.5,
-        "std_turnover_pct": 15.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 87.3,
+        "std_turnover_pct": 15.8,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "A"
+      "grade": "B"
     },
     {
       "feature": "xs_rank_sector_factor_illiquidity_amihud_20d",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.017647,
-      "std_ic": 0.161225,
-      "t_stat": 7.0942,
-      "n_days": 4201,
+      "mean_ic": 0.017719,
+      "std_ic": 0.161101,
+      "t_stat": 7.1133,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6564,
-          "mean_rolling_ic": 0.018153,
-          "std_rolling_ic": 0.043839,
-          "stability_ratio": 0.4141,
-          "worst_window_ic": -0.09788,
-          "positive_windows": 2738,
-          "total_windows": 4171
+          "hit_rate": 0.6569,
+          "mean_rolling_ic": 0.018029,
+          "std_rolling_ic": 0.043827,
+          "stability_ratio": 0.4114,
+          "worst_window_ic": -0.097652,
+          "positive_windows": 2728,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6876,
-          "mean_rolling_ic": 0.018076,
-          "std_rolling_ic": 0.032982,
-          "stability_ratio": 0.5481,
-          "worst_window_ic": -0.05878,
-          "positive_windows": 2846,
-          "total_windows": 4139
+          "hit_rate": 0.6773,
+          "mean_rolling_ic": 0.017783,
+          "std_rolling_ic": 0.0331,
+          "stability_ratio": 0.5372,
+          "worst_window_ic": -0.058579,
+          "positive_windows": 2791,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7323,
-          "mean_rolling_ic": 0.01737,
-          "std_rolling_ic": 0.022298,
-          "stability_ratio": 0.779,
-          "worst_window_ic": -0.039326,
-          "positive_windows": 2985,
-          "total_windows": 4076
+          "hit_rate": 0.7267,
+          "mean_rolling_ic": 0.016973,
+          "std_rolling_ic": 0.022347,
+          "stability_ratio": 0.7595,
+          "worst_window_ic": -0.039343,
+          "positive_windows": 2949,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.018936,
-        "bear_ic": 0.016457,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 0.8691,
+        "bull_ic": 0.014534,
+        "bear_ic": 0.020465,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 1.408,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.010479,
+            "ic": 0.00994,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.015438,
+            "ic": 0.01478,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.021091,
+            "ic": 0.020749,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -1027,14 +1027,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.021091,
+        "peak_ic": 0.020749,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 10.3,
-        "std_turnover_pct": 15.0,
-        "n_periods": 420,
+        "mean_turnover_pct": 9.9,
+        "std_turnover_pct": 14.1,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -1043,66 +1043,66 @@
     {
       "feature": "xs_rank_sector_ret_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.012349,
-      "std_ic": 0.159514,
-      "t_stat": 5.0178,
-      "n_days": 4201,
+      "mean_ic": 0.012082,
+      "std_ic": 0.159639,
+      "t_stat": 4.895,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.643,
-          "mean_rolling_ic": 0.012201,
-          "std_rolling_ic": 0.03118,
-          "stability_ratio": 0.3913,
-          "worst_window_ic": -0.08551,
-          "positive_windows": 2682,
-          "total_windows": 4171
+          "hit_rate": 0.6357,
+          "mean_rolling_ic": 0.011766,
+          "std_rolling_ic": 0.03127,
+          "stability_ratio": 0.3763,
+          "worst_window_ic": -0.085501,
+          "positive_windows": 2640,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7164,
-          "mean_rolling_ic": 0.011816,
-          "std_rolling_ic": 0.020371,
-          "stability_ratio": 0.58,
-          "worst_window_ic": -0.053809,
-          "positive_windows": 2965,
-          "total_windows": 4139
+          "hit_rate": 0.7076,
+          "mean_rolling_ic": 0.011457,
+          "std_rolling_ic": 0.020425,
+          "stability_ratio": 0.5609,
+          "worst_window_ic": -0.053805,
+          "positive_windows": 2916,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8207,
-          "mean_rolling_ic": 0.011457,
-          "std_rolling_ic": 0.013781,
-          "stability_ratio": 0.8314,
+          "hit_rate": 0.811,
+          "mean_rolling_ic": 0.011179,
+          "std_rolling_ic": 0.013807,
+          "stability_ratio": 0.8096,
           "worst_window_ic": -0.028719,
-          "positive_windows": 3345,
-          "total_windows": 4076
+          "positive_windows": 3291,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008635,
-        "bear_ic": 0.015776,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 1.8268,
+        "bull_ic": 0.008969,
+        "bear_ic": 0.014767,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 1.6464,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00598,
+            "ic": 0.006406,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.006628,
+            "ic": 0.00717,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.001056,
+            "ic": 0.001594,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -1113,82 +1113,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.006628,
+        "peak_ic": 0.00717,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 86.7,
-        "std_turnover_pct": 16.1,
-        "n_periods": 420,
+        "mean_turnover_pct": 86.9,
+        "std_turnover_pct": 15.6,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "A"
+      "grade": "B"
     },
     {
       "feature": "ret_vs_sector_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.013507,
-      "std_ic": 0.171044,
-      "t_stat": 5.0939,
-      "n_days": 4161,
+      "mean_ic": 0.01266,
+      "std_ic": 0.157848,
+      "t_stat": 5.1811,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6691,
-          "mean_rolling_ic": 0.013191,
-          "std_rolling_ic": 0.032985,
-          "stability_ratio": 0.3999,
-          "worst_window_ic": -0.080863,
-          "positive_windows": 2764,
-          "total_windows": 4131
+          "hit_rate": 0.6575,
+          "mean_rolling_ic": 0.012342,
+          "std_rolling_ic": 0.032312,
+          "stability_ratio": 0.382,
+          "worst_window_ic": -0.089683,
+          "positive_windows": 2724,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7321,
-          "mean_rolling_ic": 0.012761,
-          "std_rolling_ic": 0.020893,
-          "stability_ratio": 0.6108,
-          "worst_window_ic": -0.045511,
-          "positive_windows": 3001,
-          "total_windows": 4099
+          "hit_rate": 0.6952,
+          "mean_rolling_ic": 0.011906,
+          "std_rolling_ic": 0.021342,
+          "stability_ratio": 0.5579,
+          "worst_window_ic": -0.044053,
+          "positive_windows": 2858,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8389,
-          "mean_rolling_ic": 0.0123,
-          "std_rolling_ic": 0.013487,
-          "stability_ratio": 0.912,
-          "worst_window_ic": -0.025385,
-          "positive_windows": 3386,
-          "total_windows": 4036
+          "hit_rate": 0.7873,
+          "mean_rolling_ic": 0.011551,
+          "std_rolling_ic": 0.014372,
+          "stability_ratio": 0.8037,
+          "worst_window_ic": -0.023541,
+          "positive_windows": 3187,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009738,
-        "bear_ic": 0.016982,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.7438,
+        "bull_ic": 0.010669,
+        "bear_ic": 0.01438,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.3479,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.00801,
+            "ic": 0.007719,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.006521,
+            "ic": 0.006823,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.001308,
+            "ic": 0.002082,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -1199,14 +1199,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.00801,
+        "peak_ic": 0.007719,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
         "mean_turnover_pct": 86.2,
         "std_turnover_pct": 15.0,
-        "n_periods": 420,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -1215,66 +1215,66 @@
     {
       "feature": "sector_rs_slope_5d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.013469,
-      "std_ic": 0.171016,
-      "t_stat": 5.0802,
-      "n_days": 4161,
+      "mean_ic": 0.012651,
+      "std_ic": 0.157899,
+      "t_stat": 5.1758,
+      "n_days": 4173,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6657,
-          "mean_rolling_ic": 0.013152,
-          "std_rolling_ic": 0.033073,
-          "stability_ratio": 0.3977,
-          "worst_window_ic": -0.080986,
-          "positive_windows": 2750,
-          "total_windows": 4131
+          "hit_rate": 0.6577,
+          "mean_rolling_ic": 0.01233,
+          "std_rolling_ic": 0.032389,
+          "stability_ratio": 0.3807,
+          "worst_window_ic": -0.089594,
+          "positive_windows": 2725,
+          "total_windows": 4143
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7302,
-          "mean_rolling_ic": 0.012715,
-          "std_rolling_ic": 0.021008,
-          "stability_ratio": 0.6052,
-          "worst_window_ic": -0.046002,
-          "positive_windows": 2993,
-          "total_windows": 4099
+          "hit_rate": 0.6925,
+          "mean_rolling_ic": 0.011887,
+          "std_rolling_ic": 0.0214,
+          "stability_ratio": 0.5555,
+          "worst_window_ic": -0.044336,
+          "positive_windows": 2847,
+          "total_windows": 4111
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8362,
-          "mean_rolling_ic": 0.012253,
-          "std_rolling_ic": 0.013581,
-          "stability_ratio": 0.9022,
-          "worst_window_ic": -0.025786,
-          "positive_windows": 3375,
-          "total_windows": 4036
+          "hit_rate": 0.7856,
+          "mean_rolling_ic": 0.011532,
+          "std_rolling_ic": 0.014422,
+          "stability_ratio": 0.7996,
+          "worst_window_ic": -0.023389,
+          "positive_windows": 3180,
+          "total_windows": 4048
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009625,
-        "bear_ic": 0.017012,
-        "bull_days": 1996,
-        "bear_days": 2165,
-        "regime_ratio": 1.7676,
+        "bull_ic": 0.010628,
+        "bear_ic": 0.014398,
+        "bull_days": 1934,
+        "bear_days": 2239,
+        "regime_ratio": 1.3547,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008036,
+            "ic": 0.007751,
             "available": true,
-            "n_days": 4161
+            "n_days": 4173
           },
           "10": {
-            "ic": 0.006643,
+            "ic": 0.006919,
             "available": true,
-            "n_days": 4156
+            "n_days": 4168
           },
           "20": {
-            "ic": 0.001211,
+            "ic": 0.002073,
             "available": true,
-            "n_days": 4146
+            "n_days": 4158
           },
           "40": {
             "ic": 0.0,
@@ -1285,14 +1285,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.008036,
+        "peak_ic": 0.007751,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 86.5,
+        "mean_turnover_pct": 86.3,
         "std_turnover_pct": 15.0,
-        "n_periods": 420,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -1301,152 +1301,66 @@
     {
       "feature": "ret_1d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.010455,
-      "std_ic": 0.144418,
-      "t_stat": 4.6871,
-      "n_days": 4192,
+      "mean_ic": 0.010554,
+      "std_ic": 0.144027,
+      "t_stat": 4.7384,
+      "n_days": 4181,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6956,
-          "mean_rolling_ic": 0.010331,
-          "std_rolling_ic": 0.018927,
-          "stability_ratio": 0.5458,
+          "hit_rate": 0.6936,
+          "mean_rolling_ic": 0.010232,
+          "std_rolling_ic": 0.018714,
+          "stability_ratio": 0.5467,
           "worst_window_ic": -0.035297,
-          "positive_windows": 2895,
-          "total_windows": 4162
+          "positive_windows": 2879,
+          "total_windows": 4151
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7949,
-          "mean_rolling_ic": 0.010077,
-          "std_rolling_ic": 0.012997,
-          "stability_ratio": 0.7753,
-          "worst_window_ic": -0.024519,
-          "positive_windows": 3283,
-          "total_windows": 4130
+          "hit_rate": 0.7871,
+          "mean_rolling_ic": 0.010029,
+          "std_rolling_ic": 0.012744,
+          "stability_ratio": 0.7869,
+          "worst_window_ic": -0.018773,
+          "positive_windows": 3242,
+          "total_windows": 4119
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8643,
-          "mean_rolling_ic": 0.009925,
-          "std_rolling_ic": 0.008674,
-          "stability_ratio": 1.1443,
-          "worst_window_ic": -0.011566,
-          "positive_windows": 3515,
-          "total_windows": 4067
+          "hit_rate": 0.8715,
+          "mean_rolling_ic": 0.009945,
+          "std_rolling_ic": 0.00853,
+          "stability_ratio": 1.1659,
+          "worst_window_ic": -0.010686,
+          "positive_windows": 3535,
+          "total_windows": 4056
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.004603,
-        "bear_ic": 0.015861,
-        "bull_days": 2013,
-        "bear_days": 2179,
-        "regime_ratio": 3.4456,
-        "regime_stable": false
-      },
-      "ic_decay": {
-        "horizons": {
-          "5": {
-            "ic": 0.009391,
-            "available": true,
-            "n_days": 4192
-          },
-          "10": {
-            "ic": 0.008935,
-            "available": true,
-            "n_days": 4187
-          },
-          "20": {
-            "ic": 0.003295,
-            "available": true,
-            "n_days": 4177
-          },
-          "40": {
-            "ic": 0.0,
-            "available": false
-          },
-          "60": {
-            "ic": 0.0,
-            "available": false
-          }
-        },
-        "peak_ic": 0.009391,
-        "half_life_days": 20,
-        "decays_fast": false
-      },
-      "turnover_impact": {
-        "mean_turnover_pct": 88.1,
-        "std_turnover_pct": 15.3,
-        "n_periods": 420,
-        "available": true,
-        "high_turnover": true
-      },
-      "grade": "B"
-    },
-    {
-      "feature": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "preferred_direction": "low_is_good",
-      "mean_ic": 0.013698,
-      "std_ic": 0.141242,
-      "t_stat": 6.2859,
-      "n_days": 4201,
-      "rolling_stats": [
-        {
-          "window_days": 63,
-          "hit_rate": 0.6421,
-          "mean_rolling_ic": 0.014191,
-          "std_rolling_ic": 0.037664,
-          "stability_ratio": 0.3768,
-          "worst_window_ic": -0.091291,
-          "positive_windows": 2678,
-          "total_windows": 4171
-        },
-        {
-          "window_days": 126,
-          "hit_rate": 0.698,
-          "mean_rolling_ic": 0.014138,
-          "std_rolling_ic": 0.028091,
-          "stability_ratio": 0.5033,
-          "worst_window_ic": -0.057197,
-          "positive_windows": 2889,
-          "total_windows": 4139
-        },
-        {
-          "window_days": 252,
-          "hit_rate": 0.763,
-          "mean_rolling_ic": 0.013834,
-          "std_rolling_ic": 0.020409,
-          "stability_ratio": 0.6779,
-          "worst_window_ic": -0.045689,
-          "positive_windows": 3110,
-          "total_windows": 4076
-        }
-      ],
-      "regime_conditional": {
-        "bull_ic": 0.016325,
-        "bear_ic": 0.011274,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 0.6906,
+        "bull_ic": 0.010695,
+        "bear_ic": 0.010433,
+        "bull_days": 1937,
+        "bear_days": 2244,
+        "regime_ratio": 0.9756,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.004033,
+            "ic": 0.009218,
             "available": true,
-            "n_days": 4201
+            "n_days": 4181
           },
           "10": {
-            "ic": 0.005446,
+            "ic": 0.008938,
             "available": true,
-            "n_days": 4196
+            "n_days": 4176
           },
           "20": {
-            "ic": 0.008772,
+            "ic": 0.00311,
             "available": true,
-            "n_days": 4186
+            "n_days": 4166
           },
           "40": {
             "ic": 0.0,
@@ -1457,14 +1371,100 @@
             "available": false
           }
         },
-        "peak_ic": 0.008772,
+        "peak_ic": 0.009218,
+        "half_life_days": 20,
+        "decays_fast": false
+      },
+      "turnover_impact": {
+        "mean_turnover_pct": 88.1,
+        "std_turnover_pct": 15.4,
+        "n_periods": 418,
+        "available": true,
+        "high_turnover": true
+      },
+      "grade": "A"
+    },
+    {
+      "feature": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
+      "preferred_direction": "low_is_good",
+      "mean_ic": 0.014166,
+      "std_ic": 0.141335,
+      "t_stat": 6.4824,
+      "n_days": 4183,
+      "rolling_stats": [
+        {
+          "window_days": 63,
+          "hit_rate": 0.6419,
+          "mean_rolling_ic": 0.014302,
+          "std_rolling_ic": 0.03776,
+          "stability_ratio": 0.3788,
+          "worst_window_ic": -0.091223,
+          "positive_windows": 2666,
+          "total_windows": 4153
+        },
+        {
+          "window_days": 126,
+          "hit_rate": 0.6955,
+          "mean_rolling_ic": 0.014249,
+          "std_rolling_ic": 0.028161,
+          "stability_ratio": 0.506,
+          "worst_window_ic": -0.057027,
+          "positive_windows": 2866,
+          "total_windows": 4121
+        },
+        {
+          "window_days": 252,
+          "hit_rate": 0.7629,
+          "mean_rolling_ic": 0.013866,
+          "std_rolling_ic": 0.020434,
+          "stability_ratio": 0.6786,
+          "worst_window_ic": -0.045552,
+          "positive_windows": 3096,
+          "total_windows": 4058
+        }
+      ],
+      "regime_conditional": {
+        "bull_ic": 0.012343,
+        "bear_ic": 0.015738,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 1.2751,
+        "regime_stable": true
+      },
+      "ic_decay": {
+        "horizons": {
+          "5": {
+            "ic": 0.005031,
+            "available": true,
+            "n_days": 4183
+          },
+          "10": {
+            "ic": 0.006605,
+            "available": true,
+            "n_days": 4178
+          },
+          "20": {
+            "ic": 0.010187,
+            "available": true,
+            "n_days": 4168
+          },
+          "40": {
+            "ic": 0.0,
+            "available": false
+          },
+          "60": {
+            "ic": 0.0,
+            "available": false
+          }
+        },
+        "peak_ic": 0.010187,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 16.4,
-        "std_turnover_pct": 15.2,
-        "n_periods": 420,
+        "mean_turnover_pct": 16.5,
+        "std_turnover_pct": 15.4,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -1473,66 +1473,66 @@
     {
       "feature": "ret_vs_sector_1d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.011552,
-      "std_ic": 0.168237,
-      "t_stat": 4.4457,
-      "n_days": 4192,
+      "mean_ic": 0.01014,
+      "std_ic": 0.159455,
+      "t_stat": 4.1118,
+      "n_days": 4181,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6889,
-          "mean_rolling_ic": 0.011264,
-          "std_rolling_ic": 0.021901,
-          "stability_ratio": 0.5143,
-          "worst_window_ic": -0.043191,
+          "hit_rate": 0.6907,
+          "mean_rolling_ic": 0.009655,
+          "std_rolling_ic": 0.02037,
+          "stability_ratio": 0.474,
+          "worst_window_ic": -0.056993,
           "positive_windows": 2867,
-          "total_windows": 4162
+          "total_windows": 4151
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7877,
-          "mean_rolling_ic": 0.010916,
-          "std_rolling_ic": 0.01461,
-          "stability_ratio": 0.7472,
-          "worst_window_ic": -0.024063,
-          "positive_windows": 3253,
-          "total_windows": 4130
+          "hit_rate": 0.7521,
+          "mean_rolling_ic": 0.00944,
+          "std_rolling_ic": 0.013736,
+          "stability_ratio": 0.6872,
+          "worst_window_ic": -0.020661,
+          "positive_windows": 3098,
+          "total_windows": 4119
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8697,
-          "mean_rolling_ic": 0.010779,
-          "std_rolling_ic": 0.009623,
-          "stability_ratio": 1.1201,
-          "worst_window_ic": -0.013588,
-          "positive_windows": 3537,
-          "total_windows": 4067
+          "hit_rate": 0.8183,
+          "mean_rolling_ic": 0.009381,
+          "std_rolling_ic": 0.009524,
+          "stability_ratio": 0.9851,
+          "worst_window_ic": -0.013054,
+          "positive_windows": 3319,
+          "total_windows": 4056
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.005517,
-        "bear_ic": 0.017127,
-        "bull_days": 2013,
-        "bear_days": 2179,
-        "regime_ratio": 3.1045,
+        "bull_ic": 0.009145,
+        "bear_ic": 0.010998,
+        "bull_days": 1937,
+        "bear_days": 2244,
+        "regime_ratio": 1.2027,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008364,
+            "ic": 0.006639,
             "available": true,
-            "n_days": 4192
+            "n_days": 4181
           },
           "10": {
-            "ic": 0.006571,
+            "ic": 0.006804,
             "available": true,
-            "n_days": 4187
+            "n_days": 4176
           },
           "20": {
-            "ic": 0.002807,
+            "ic": 0.003301,
             "available": true,
-            "n_days": 4177
+            "n_days": 4166
           },
           "40": {
             "ic": 0.0,
@@ -1543,168 +1543,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.008364,
+        "peak_ic": 0.006804,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 86.8,
-        "std_turnover_pct": 16.2,
-        "n_periods": 420,
-        "available": true,
-        "high_turnover": true
-      },
-      "grade": "A"
-    },
-    {
-      "feature": "macd_hist",
-      "preferred_direction": "low_is_good",
-      "mean_ic": 0.009502,
-      "std_ic": 0.14031,
-      "t_stat": 4.3847,
-      "n_days": 4192,
-      "rolling_stats": [
-        {
-          "window_days": 63,
-          "hit_rate": 0.6002,
-          "mean_rolling_ic": 0.009828,
-          "std_rolling_ic": 0.034686,
-          "stability_ratio": 0.2833,
-          "worst_window_ic": -0.093395,
-          "positive_windows": 2498,
-          "total_windows": 4162
-        },
-        {
-          "window_days": 126,
-          "hit_rate": 0.6429,
-          "mean_rolling_ic": 0.009996,
-          "std_rolling_ic": 0.025017,
-          "stability_ratio": 0.3996,
-          "worst_window_ic": -0.056801,
-          "positive_windows": 2655,
-          "total_windows": 4130
-        },
-        {
-          "window_days": 252,
-          "hit_rate": 0.745,
-          "mean_rolling_ic": 0.009483,
-          "std_rolling_ic": 0.016928,
-          "stability_ratio": 0.5602,
-          "worst_window_ic": -0.0365,
-          "positive_windows": 3030,
-          "total_windows": 4067
-        }
-      ],
-      "regime_conditional": {
-        "bull_ic": 0.010717,
-        "bear_ic": 0.008379,
-        "bull_days": 2013,
-        "bear_days": 2179,
-        "regime_ratio": 0.7819,
-        "regime_stable": true
-      },
-      "ic_decay": {
-        "horizons": {
-          "5": {
-            "ic": 0.007446,
-            "available": true,
-            "n_days": 4192
-          },
-          "10": {
-            "ic": 0.002739,
-            "available": true,
-            "n_days": 4187
-          },
-          "20": {
-            "ic": -0.003313,
-            "available": true,
-            "n_days": 4177
-          },
-          "40": {
-            "ic": 0.0,
-            "available": false
-          },
-          "60": {
-            "ic": 0.0,
-            "available": false
-          }
-        },
-        "peak_ic": 0.007446,
-        "half_life_days": 10,
-        "decays_fast": true
-      },
-      "turnover_impact": {
-        "mean_turnover_pct": 80.1,
-        "std_turnover_pct": 18.8,
-        "n_periods": 420,
+        "mean_turnover_pct": 85.2,
+        "std_turnover_pct": 16.5,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
       "grade": "B"
     },
     {
-      "feature": "vwap_dist",
+      "feature": "macd_hist",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.011142,
-      "std_ic": 0.153573,
-      "t_stat": 4.649,
-      "n_days": 4106,
+      "mean_ic": 0.009515,
+      "std_ic": 0.13912,
+      "t_stat": 4.4223,
+      "n_days": 4181,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6239,
-          "mean_rolling_ic": 0.011282,
-          "std_rolling_ic": 0.033762,
-          "stability_ratio": 0.3342,
-          "worst_window_ic": -0.088195,
-          "positive_windows": 2543,
-          "total_windows": 4076
+          "hit_rate": 0.5929,
+          "mean_rolling_ic": 0.009471,
+          "std_rolling_ic": 0.034891,
+          "stability_ratio": 0.2715,
+          "worst_window_ic": -0.093324,
+          "positive_windows": 2461,
+          "total_windows": 4151
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6677,
-          "mean_rolling_ic": 0.011061,
-          "std_rolling_ic": 0.023885,
-          "stability_ratio": 0.4631,
-          "worst_window_ic": -0.067853,
-          "positive_windows": 2700,
-          "total_windows": 4044
+          "hit_rate": 0.6225,
+          "mean_rolling_ic": 0.009591,
+          "std_rolling_ic": 0.025094,
+          "stability_ratio": 0.3822,
+          "worst_window_ic": -0.056742,
+          "positive_windows": 2564,
+          "total_windows": 4119
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7154,
-          "mean_rolling_ic": 0.010758,
-          "std_rolling_ic": 0.016726,
-          "stability_ratio": 0.6432,
-          "worst_window_ic": -0.044983,
-          "positive_windows": 2848,
-          "total_windows": 3981
+          "hit_rate": 0.7308,
+          "mean_rolling_ic": 0.009033,
+          "std_rolling_ic": 0.016882,
+          "stability_ratio": 0.5351,
+          "worst_window_ic": -0.036506,
+          "positive_windows": 2964,
+          "total_windows": 4056
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008795,
-        "bear_ic": 0.013317,
-        "bull_days": 1975,
-        "bear_days": 2131,
-        "regime_ratio": 1.5141,
+        "bull_ic": 0.005,
+        "bear_ic": 0.013412,
+        "bull_days": 1937,
+        "bear_days": 2244,
+        "regime_ratio": 2.6822,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.004113,
+            "ic": 0.007405,
             "available": true,
-            "n_days": 4106
+            "n_days": 4181
           },
           "10": {
-            "ic": 0.00224,
+            "ic": 0.001693,
             "available": true,
-            "n_days": 4101
+            "n_days": 4176
           },
           "20": {
-            "ic": -0.004632,
+            "ic": -0.004968,
             "available": true,
-            "n_days": 4091
+            "n_days": 4166
           },
           "40": {
             "ic": 0.0,
@@ -1715,14 +1629,100 @@
             "available": false
           }
         },
-        "peak_ic": 0.004632,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.007405,
+        "half_life_days": 10,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 76.5,
-        "std_turnover_pct": 20.5,
-        "n_periods": 420,
+        "mean_turnover_pct": 80.0,
+        "std_turnover_pct": 18.8,
+        "n_periods": 418,
+        "available": true,
+        "high_turnover": true
+      },
+      "grade": "C"
+    },
+    {
+      "feature": "vwap_dist",
+      "preferred_direction": "low_is_good",
+      "mean_ic": 0.010649,
+      "std_ic": 0.152633,
+      "t_stat": 4.4918,
+      "n_days": 4145,
+      "rolling_stats": [
+        {
+          "window_days": 63,
+          "hit_rate": 0.6107,
+          "mean_rolling_ic": 0.010413,
+          "std_rolling_ic": 0.033721,
+          "stability_ratio": 0.3088,
+          "worst_window_ic": -0.088175,
+          "positive_windows": 2513,
+          "total_windows": 4115
+        },
+        {
+          "window_days": 126,
+          "hit_rate": 0.6444,
+          "mean_rolling_ic": 0.010173,
+          "std_rolling_ic": 0.023752,
+          "stability_ratio": 0.4283,
+          "worst_window_ic": -0.067843,
+          "positive_windows": 2631,
+          "total_windows": 4083
+        },
+        {
+          "window_days": 252,
+          "hit_rate": 0.7177,
+          "mean_rolling_ic": 0.00987,
+          "std_rolling_ic": 0.016074,
+          "stability_ratio": 0.6141,
+          "worst_window_ic": -0.044977,
+          "positive_windows": 2885,
+          "total_windows": 4020
+        }
+      ],
+      "regime_conditional": {
+        "bull_ic": 0.010585,
+        "bear_ic": 0.010704,
+        "bull_days": 1921,
+        "bear_days": 2224,
+        "regime_ratio": 1.0113,
+        "regime_stable": true
+      },
+      "ic_decay": {
+        "horizons": {
+          "5": {
+            "ic": 0.002673,
+            "available": true,
+            "n_days": 4145
+          },
+          "10": {
+            "ic": 0.000395,
+            "available": true,
+            "n_days": 4140
+          },
+          "20": {
+            "ic": -0.007417,
+            "available": true,
+            "n_days": 4130
+          },
+          "40": {
+            "ic": 0.0,
+            "available": false
+          },
+          "60": {
+            "ic": 0.0,
+            "available": false
+          }
+        },
+        "peak_ic": 0.007417,
+        "half_life_days": 5,
+        "decays_fast": true
+      },
+      "turnover_impact": {
+        "mean_turnover_pct": 77.1,
+        "std_turnover_pct": 19.4,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -1731,66 +1731,66 @@
     {
       "feature": "vol_trend_20_60",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.010411,
-      "std_ic": 0.132306,
-      "t_stat": 5.0637,
-      "n_days": 4141,
+      "mean_ic": 0.010288,
+      "std_ic": 0.132846,
+      "t_stat": 4.9981,
+      "n_days": 4165,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5979,
-          "mean_rolling_ic": 0.010591,
-          "std_rolling_ic": 0.035432,
-          "stability_ratio": 0.2989,
+          "hit_rate": 0.5985,
+          "mean_rolling_ic": 0.010582,
+          "std_rolling_ic": 0.035299,
+          "stability_ratio": 0.2998,
           "worst_window_ic": -0.087411,
-          "positive_windows": 2458,
-          "total_windows": 4111
+          "positive_windows": 2475,
+          "total_windows": 4135
         },
         {
           "window_days": 126,
-          "hit_rate": 0.646,
-          "mean_rolling_ic": 0.010757,
-          "std_rolling_ic": 0.026263,
-          "stability_ratio": 0.4096,
-          "worst_window_ic": -0.063107,
-          "positive_windows": 2635,
-          "total_windows": 4079
+          "hit_rate": 0.6442,
+          "mean_rolling_ic": 0.010766,
+          "std_rolling_ic": 0.026095,
+          "stability_ratio": 0.4126,
+          "worst_window_ic": -0.056436,
+          "positive_windows": 2643,
+          "total_windows": 4103
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7443,
-          "mean_rolling_ic": 0.011059,
-          "std_rolling_ic": 0.017915,
-          "stability_ratio": 0.6173,
-          "worst_window_ic": -0.033855,
-          "positive_windows": 2989,
-          "total_windows": 4016
+          "hit_rate": 0.745,
+          "mean_rolling_ic": 0.011005,
+          "std_rolling_ic": 0.017946,
+          "stability_ratio": 0.6132,
+          "worst_window_ic": -0.036436,
+          "positive_windows": 3010,
+          "total_windows": 4040
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.010406,
-        "bear_ic": 0.010416,
-        "bull_days": 1989,
-        "bear_days": 2152,
-        "regime_ratio": 1.0009,
+        "bull_ic": 0.008866,
+        "bear_ic": 0.011516,
+        "bull_days": 1930,
+        "bear_days": 2235,
+        "regime_ratio": 1.2989,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.011294,
+            "ic": 0.012,
             "available": true,
-            "n_days": 4141
+            "n_days": 4165
           },
           "10": {
-            "ic": 0.013828,
+            "ic": 0.014794,
             "available": true,
-            "n_days": 4136
+            "n_days": 4160
           },
           "20": {
-            "ic": 0.009973,
+            "ic": 0.011653,
             "available": true,
-            "n_days": 4126
+            "n_days": 4150
           },
           "40": {
             "ic": 0.0,
@@ -1801,14 +1801,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.013828,
+        "peak_ic": 0.014794,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 60.8,
-        "std_turnover_pct": 20.5,
-        "n_periods": 420,
+        "mean_turnover_pct": 60.3,
+        "std_turnover_pct": 20.0,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -1817,66 +1817,66 @@
     {
       "feature": "uptick_ratio",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.007236,
-      "std_ic": 0.136721,
-      "t_stat": 3.4164,
-      "n_days": 4167,
+      "mean_ic": 0.006854,
+      "std_ic": 0.136071,
+      "t_stat": 3.2548,
+      "n_days": 4175,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5961,
-          "mean_rolling_ic": 0.007133,
-          "std_rolling_ic": 0.02947,
-          "stability_ratio": 0.2421,
-          "worst_window_ic": -0.071811,
-          "positive_windows": 2466,
-          "total_windows": 4137
+          "hit_rate": 0.5899,
+          "mean_rolling_ic": 0.006675,
+          "std_rolling_ic": 0.029856,
+          "stability_ratio": 0.2236,
+          "worst_window_ic": -0.073879,
+          "positive_windows": 2445,
+          "total_windows": 4145
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5993,
-          "mean_rolling_ic": 0.006805,
-          "std_rolling_ic": 0.020309,
-          "stability_ratio": 0.3351,
-          "worst_window_ic": -0.05244,
-          "positive_windows": 2460,
-          "total_windows": 4105
+          "hit_rate": 0.5903,
+          "mean_rolling_ic": 0.006242,
+          "std_rolling_ic": 0.020555,
+          "stability_ratio": 0.3037,
+          "worst_window_ic": -0.053009,
+          "positive_windows": 2428,
+          "total_windows": 4113
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6964,
-          "mean_rolling_ic": 0.006527,
-          "std_rolling_ic": 0.012871,
-          "stability_ratio": 0.5071,
-          "worst_window_ic": -0.024573,
-          "positive_windows": 2815,
-          "total_windows": 4042
+          "hit_rate": 0.6827,
+          "mean_rolling_ic": 0.006038,
+          "std_rolling_ic": 0.013117,
+          "stability_ratio": 0.4603,
+          "worst_window_ic": -0.024582,
+          "positive_windows": 2765,
+          "total_windows": 4050
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.004788,
-        "bear_ic": 0.009495,
-        "bull_days": 2000,
-        "bear_days": 2167,
-        "regime_ratio": 1.9829,
+        "bull_ic": 0.003284,
+        "bear_ic": 0.009938,
+        "bull_days": 1935,
+        "bear_days": 2240,
+        "regime_ratio": 3.0259,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.007141,
+            "ic": 0.006196,
             "available": true,
-            "n_days": 4167
+            "n_days": 4175
           },
           "10": {
-            "ic": 0.008565,
+            "ic": 0.007257,
             "available": true,
-            "n_days": 4162
+            "n_days": 4170
           },
           "20": {
-            "ic": 0.001916,
+            "ic": 0.000465,
             "available": true,
-            "n_days": 4152
+            "n_days": 4160
           },
           "40": {
             "ic": 0.0,
@@ -1887,14 +1887,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.008565,
+        "peak_ic": 0.007257,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 87.8,
-        "std_turnover_pct": 14.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 88.1,
+        "std_turnover_pct": 14.1,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -1903,66 +1903,66 @@
     {
       "feature": "dist_ma20",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.010876,
-      "std_ic": 0.15315,
-      "t_stat": 4.5505,
-      "n_days": 4106,
+      "mean_ic": 0.010242,
+      "std_ic": 0.152164,
+      "t_stat": 4.3333,
+      "n_days": 4145,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6192,
-          "mean_rolling_ic": 0.010978,
-          "std_rolling_ic": 0.033892,
-          "stability_ratio": 0.3239,
-          "worst_window_ic": -0.084579,
-          "positive_windows": 2524,
-          "total_windows": 4076
+          "hit_rate": 0.6051,
+          "mean_rolling_ic": 0.009968,
+          "std_rolling_ic": 0.033811,
+          "stability_ratio": 0.2948,
+          "worst_window_ic": -0.084561,
+          "positive_windows": 2490,
+          "total_windows": 4115
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6521,
-          "mean_rolling_ic": 0.010761,
-          "std_rolling_ic": 0.02399,
-          "stability_ratio": 0.4486,
-          "worst_window_ic": -0.064917,
-          "positive_windows": 2637,
-          "total_windows": 4044
+          "hit_rate": 0.6297,
+          "mean_rolling_ic": 0.009751,
+          "std_rolling_ic": 0.023777,
+          "stability_ratio": 0.4101,
+          "worst_window_ic": -0.064887,
+          "positive_windows": 2571,
+          "total_windows": 4083
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6986,
-          "mean_rolling_ic": 0.010557,
-          "std_rolling_ic": 0.016846,
-          "stability_ratio": 0.6267,
-          "worst_window_ic": -0.041787,
-          "positive_windows": 2781,
-          "total_windows": 3981
+          "hit_rate": 0.7012,
+          "mean_rolling_ic": 0.009543,
+          "std_rolling_ic": 0.016023,
+          "stability_ratio": 0.5955,
+          "worst_window_ic": -0.041771,
+          "positive_windows": 2819,
+          "total_windows": 4020
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008463,
-        "bear_ic": 0.013112,
-        "bull_days": 1975,
-        "bear_days": 2131,
-        "regime_ratio": 1.5493,
+        "bull_ic": 0.010497,
+        "bear_ic": 0.010021,
+        "bull_days": 1921,
+        "bear_days": 2224,
+        "regime_ratio": 0.9546,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.003685,
+            "ic": 0.002169,
             "available": true,
-            "n_days": 4106
+            "n_days": 4145
           },
           "10": {
-            "ic": 0.001379,
+            "ic": -0.00053,
             "available": true,
-            "n_days": 4101
+            "n_days": 4140
           },
           "20": {
-            "ic": -0.005391,
+            "ic": -0.008283,
             "available": true,
-            "n_days": 4091
+            "n_days": 4130
           },
           "40": {
             "ic": 0.0,
@@ -1973,82 +1973,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.005391,
-        "half_life_days": 10,
+        "peak_ic": 0.008283,
+        "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 76.2,
-        "std_turnover_pct": 20.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 76.8,
+        "std_turnover_pct": 19.3,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "B"
+      "grade": "C"
     },
     {
       "feature": "bb_pos",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.007803,
-      "std_ic": 0.144441,
-      "t_stat": 3.4618,
-      "n_days": 4106,
+      "mean_ic": 0.00754,
+      "std_ic": 0.143824,
+      "t_stat": 3.3753,
+      "n_days": 4145,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5711,
-          "mean_rolling_ic": 0.007686,
-          "std_rolling_ic": 0.03311,
-          "stability_ratio": 0.2321,
-          "worst_window_ic": -0.088997,
-          "positive_windows": 2328,
-          "total_windows": 4076
+          "hit_rate": 0.5623,
+          "mean_rolling_ic": 0.00714,
+          "std_rolling_ic": 0.03279,
+          "stability_ratio": 0.2177,
+          "worst_window_ic": -0.088993,
+          "positive_windows": 2314,
+          "total_windows": 4115
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5997,
-          "mean_rolling_ic": 0.007436,
-          "std_rolling_ic": 0.024012,
-          "stability_ratio": 0.3097,
-          "worst_window_ic": -0.065776,
-          "positive_windows": 2425,
-          "total_windows": 4044
+          "hit_rate": 0.591,
+          "mean_rolling_ic": 0.006904,
+          "std_rolling_ic": 0.02367,
+          "stability_ratio": 0.2917,
+          "worst_window_ic": -0.065767,
+          "positive_windows": 2413,
+          "total_windows": 4083
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6569,
-          "mean_rolling_ic": 0.007186,
-          "std_rolling_ic": 0.016553,
-          "stability_ratio": 0.4341,
-          "worst_window_ic": -0.04268,
-          "positive_windows": 2615,
-          "total_windows": 3981
+          "hit_rate": 0.657,
+          "mean_rolling_ic": 0.006675,
+          "std_rolling_ic": 0.01614,
+          "stability_ratio": 0.4135,
+          "worst_window_ic": -0.042671,
+          "positive_windows": 2641,
+          "total_windows": 4020
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.005469,
-        "bear_ic": 0.009967,
-        "bull_days": 1975,
-        "bear_days": 2131,
-        "regime_ratio": 1.8226,
+        "bull_ic": 0.007146,
+        "bear_ic": 0.007881,
+        "bull_days": 1921,
+        "bear_days": 2224,
+        "regime_ratio": 1.1029,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.001749,
+            "ic": 0.000135,
             "available": true,
-            "n_days": 4106
+            "n_days": 4145
           },
           "10": {
-            "ic": 0.003557,
+            "ic": 0.001643,
             "available": true,
-            "n_days": 4101
+            "n_days": 4140
           },
           "20": {
-            "ic": -0.002399,
+            "ic": -0.005246,
             "available": true,
-            "n_days": 4091
+            "n_days": 4130
           },
           "40": {
             "ic": 0.0,
@@ -2059,14 +2059,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.003557,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.005246,
+        "half_life_days": 5,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 87.7,
-        "std_turnover_pct": 18.4,
-        "n_periods": 420,
+        "mean_turnover_pct": 88.1,
+        "std_turnover_pct": 17.4,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -2075,66 +2075,66 @@
     {
       "feature": "rsi_7",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.008307,
-      "std_ic": 0.140812,
-      "t_stat": 3.8003,
-      "n_days": 4150,
+      "mean_ic": 0.008392,
+      "std_ic": 0.140484,
+      "t_stat": 3.8569,
+      "n_days": 4169,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5896,
-          "mean_rolling_ic": 0.00842,
-          "std_rolling_ic": 0.030255,
-          "stability_ratio": 0.2783,
-          "worst_window_ic": -0.07746,
-          "positive_windows": 2429,
-          "total_windows": 4120
+          "hit_rate": 0.5873,
+          "mean_rolling_ic": 0.008151,
+          "std_rolling_ic": 0.03029,
+          "stability_ratio": 0.2691,
+          "worst_window_ic": -0.077399,
+          "positive_windows": 2431,
+          "total_windows": 4139
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6355,
-          "mean_rolling_ic": 0.008066,
-          "std_rolling_ic": 0.021503,
-          "stability_ratio": 0.3751,
-          "worst_window_ic": -0.064318,
-          "positive_windows": 2598,
-          "total_windows": 4088
+          "hit_rate": 0.6384,
+          "mean_rolling_ic": 0.007791,
+          "std_rolling_ic": 0.021332,
+          "stability_ratio": 0.3652,
+          "worst_window_ic": -0.064298,
+          "positive_windows": 2622,
+          "total_windows": 4107
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7381,
-          "mean_rolling_ic": 0.007529,
-          "std_rolling_ic": 0.014861,
-          "stability_ratio": 0.5066,
-          "worst_window_ic": -0.039645,
-          "positive_windows": 2971,
-          "total_windows": 4025
+          "hit_rate": 0.7379,
+          "mean_rolling_ic": 0.007296,
+          "std_rolling_ic": 0.014664,
+          "stability_ratio": 0.4975,
+          "worst_window_ic": -0.039637,
+          "positive_windows": 2984,
+          "total_windows": 4044
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.006567,
-        "bear_ic": 0.009914,
-        "bull_days": 1993,
-        "bear_days": 2157,
-        "regime_ratio": 1.5096,
+        "bull_ic": 0.00606,
+        "bear_ic": 0.010405,
+        "bull_days": 1932,
+        "bear_days": 2237,
+        "regime_ratio": 1.7171,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.005953,
+            "ic": 0.00535,
             "available": true,
-            "n_days": 4150
+            "n_days": 4169
           },
           "10": {
-            "ic": 0.004007,
+            "ic": 0.002299,
             "available": true,
-            "n_days": 4145
+            "n_days": 4164
           },
           "20": {
-            "ic": -0.002283,
+            "ic": -0.003924,
             "available": true,
-            "n_days": 4135
+            "n_days": 4154
           },
           "40": {
             "ic": 0.0,
@@ -2145,82 +2145,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.005953,
-        "half_life_days": 20,
-        "decays_fast": false
+        "peak_ic": 0.00535,
+        "half_life_days": 10,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 91.0,
-        "std_turnover_pct": 14.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 91.1,
+        "std_turnover_pct": 13.8,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "B"
+      "grade": "C"
     },
     {
       "feature": "xs_rank_sector_factor_mom_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.011432,
-      "std_ic": 0.179521,
-      "t_stat": 4.1275,
-      "n_days": 4201,
+      "mean_ic": 0.01105,
+      "std_ic": 0.180078,
+      "t_stat": 3.9685,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5742,
-          "mean_rolling_ic": 0.011329,
-          "std_rolling_ic": 0.043125,
-          "stability_ratio": 0.2627,
-          "worst_window_ic": -0.102939,
-          "positive_windows": 2395,
-          "total_windows": 4171
+          "hit_rate": 0.5772,
+          "mean_rolling_ic": 0.01128,
+          "std_rolling_ic": 0.043562,
+          "stability_ratio": 0.2589,
+          "worst_window_ic": -0.102941,
+          "positive_windows": 2397,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6451,
-          "mean_rolling_ic": 0.011445,
-          "std_rolling_ic": 0.030879,
-          "stability_ratio": 0.3706,
-          "worst_window_ic": -0.085128,
-          "positive_windows": 2670,
-          "total_windows": 4139
+          "hit_rate": 0.6452,
+          "mean_rolling_ic": 0.011395,
+          "std_rolling_ic": 0.031125,
+          "stability_ratio": 0.3661,
+          "worst_window_ic": -0.08512,
+          "positive_windows": 2659,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7255,
-          "mean_rolling_ic": 0.011676,
-          "std_rolling_ic": 0.020156,
-          "stability_ratio": 0.5793,
-          "worst_window_ic": -0.03852,
-          "positive_windows": 2957,
-          "total_windows": 4076
+          "hit_rate": 0.7238,
+          "mean_rolling_ic": 0.01165,
+          "std_rolling_ic": 0.020306,
+          "stability_ratio": 0.5737,
+          "worst_window_ic": -0.038517,
+          "positive_windows": 2937,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.010888,
-        "bear_ic": 0.011934,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 1.096,
+        "bull_ic": 0.008864,
+        "bear_ic": 0.012935,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 1.4592,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.016979,
+            "ic": 0.015797,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.018216,
+            "ic": 0.016489,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.018894,
+            "ic": 0.017325,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -2231,14 +2231,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.018894,
+        "peak_ic": 0.017325,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 18.8,
-        "std_turnover_pct": 19.6,
-        "n_periods": 420,
+        "mean_turnover_pct": 19.5,
+        "std_turnover_pct": 20.0,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -2247,66 +2247,66 @@
     {
       "feature": "ret_10d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.010301,
-      "std_ic": 0.151448,
-      "t_stat": 4.3747,
-      "n_days": 4137,
+      "mean_ic": 0.01022,
+      "std_ic": 0.150858,
+      "t_stat": 4.3709,
+      "n_days": 4163,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6238,
-          "mean_rolling_ic": 0.010283,
-          "std_rolling_ic": 0.03203,
-          "stability_ratio": 0.321,
-          "worst_window_ic": -0.094523,
-          "positive_windows": 2562,
-          "total_windows": 4107
+          "hit_rate": 0.618,
+          "mean_rolling_ic": 0.009937,
+          "std_rolling_ic": 0.032155,
+          "stability_ratio": 0.309,
+          "worst_window_ic": -0.094485,
+          "positive_windows": 2554,
+          "total_windows": 4133
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6915,
-          "mean_rolling_ic": 0.010103,
-          "std_rolling_ic": 0.022322,
-          "stability_ratio": 0.4526,
-          "worst_window_ic": -0.080088,
-          "positive_windows": 2818,
-          "total_windows": 4075
+          "hit_rate": 0.6845,
+          "mean_rolling_ic": 0.009831,
+          "std_rolling_ic": 0.022289,
+          "stability_ratio": 0.4411,
+          "worst_window_ic": -0.080069,
+          "positive_windows": 2807,
+          "total_windows": 4101
         },
         {
           "window_days": 252,
-          "hit_rate": 0.762,
-          "mean_rolling_ic": 0.009812,
-          "std_rolling_ic": 0.015363,
-          "stability_ratio": 0.6387,
-          "worst_window_ic": -0.046339,
-          "positive_windows": 3057,
-          "total_windows": 4012
+          "hit_rate": 0.7632,
+          "mean_rolling_ic": 0.00953,
+          "std_rolling_ic": 0.015216,
+          "stability_ratio": 0.6263,
+          "worst_window_ic": -0.046321,
+          "positive_windows": 3082,
+          "total_windows": 4038
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008924,
-        "bear_ic": 0.011576,
-        "bull_days": 1989,
-        "bear_days": 2148,
-        "regime_ratio": 1.2972,
+        "bull_ic": 0.011248,
+        "bear_ic": 0.009332,
+        "bull_days": 1929,
+        "bear_days": 2234,
+        "regime_ratio": 0.8297,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.004975,
+            "ic": 0.004078,
             "available": true,
-            "n_days": 4137
+            "n_days": 4163
           },
           "10": {
-            "ic": 0.004324,
+            "ic": 0.002743,
             "available": true,
-            "n_days": 4132
+            "n_days": 4158
           },
           "20": {
-            "ic": -0.004445,
+            "ic": -0.006363,
             "available": true,
-            "n_days": 4122
+            "n_days": 4148
           },
           "40": {
             "ic": 0.0,
@@ -2317,14 +2317,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.004975,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.006363,
+        "half_life_days": 10,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 89.0,
-        "std_turnover_pct": 15.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 89.2,
+        "std_turnover_pct": 15.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -2333,66 +2333,66 @@
     {
       "feature": "xs_rank_market_ret_10d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.010301,
-      "std_ic": 0.151448,
-      "t_stat": 4.3747,
-      "n_days": 4137,
+      "mean_ic": 0.01022,
+      "std_ic": 0.150858,
+      "t_stat": 4.3709,
+      "n_days": 4163,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6238,
-          "mean_rolling_ic": 0.010283,
-          "std_rolling_ic": 0.03203,
-          "stability_ratio": 0.321,
-          "worst_window_ic": -0.094523,
-          "positive_windows": 2562,
-          "total_windows": 4107
+          "hit_rate": 0.618,
+          "mean_rolling_ic": 0.009937,
+          "std_rolling_ic": 0.032155,
+          "stability_ratio": 0.309,
+          "worst_window_ic": -0.094485,
+          "positive_windows": 2554,
+          "total_windows": 4133
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6915,
-          "mean_rolling_ic": 0.010103,
-          "std_rolling_ic": 0.022322,
-          "stability_ratio": 0.4526,
-          "worst_window_ic": -0.080088,
-          "positive_windows": 2818,
-          "total_windows": 4075
+          "hit_rate": 0.6845,
+          "mean_rolling_ic": 0.009831,
+          "std_rolling_ic": 0.022289,
+          "stability_ratio": 0.4411,
+          "worst_window_ic": -0.080069,
+          "positive_windows": 2807,
+          "total_windows": 4101
         },
         {
           "window_days": 252,
-          "hit_rate": 0.762,
-          "mean_rolling_ic": 0.009812,
-          "std_rolling_ic": 0.015363,
-          "stability_ratio": 0.6387,
-          "worst_window_ic": -0.046339,
-          "positive_windows": 3057,
-          "total_windows": 4012
+          "hit_rate": 0.7632,
+          "mean_rolling_ic": 0.00953,
+          "std_rolling_ic": 0.015216,
+          "stability_ratio": 0.6263,
+          "worst_window_ic": -0.046321,
+          "positive_windows": 3082,
+          "total_windows": 4038
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008924,
-        "bear_ic": 0.011576,
-        "bull_days": 1989,
-        "bear_days": 2148,
-        "regime_ratio": 1.2972,
+        "bull_ic": 0.011248,
+        "bear_ic": 0.009332,
+        "bull_days": 1929,
+        "bear_days": 2234,
+        "regime_ratio": 0.8297,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.004975,
+            "ic": 0.004078,
             "available": true,
-            "n_days": 4137
+            "n_days": 4163
           },
           "10": {
-            "ic": 0.004324,
+            "ic": 0.002743,
             "available": true,
-            "n_days": 4132
+            "n_days": 4158
           },
           "20": {
-            "ic": -0.004445,
+            "ic": -0.006363,
             "available": true,
-            "n_days": 4122
+            "n_days": 4148
           },
           "40": {
             "ic": 0.0,
@@ -2403,14 +2403,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.004975,
-        "half_life_days": null,
-        "decays_fast": false
+        "peak_ic": 0.006363,
+        "half_life_days": 10,
+        "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 89.0,
-        "std_turnover_pct": 15.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 89.2,
+        "std_turnover_pct": 15.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -2419,66 +2419,66 @@
     {
       "feature": "xs_rank_sector_factor_resid_mom_sector_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.009392,
-      "std_ic": 0.182479,
-      "t_stat": 3.3359,
-      "n_days": 4201,
+      "mean_ic": 0.005257,
+      "std_ic": 0.171179,
+      "t_stat": 1.9863,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5641,
-          "mean_rolling_ic": 0.009246,
-          "std_rolling_ic": 0.044474,
-          "stability_ratio": 0.2079,
-          "worst_window_ic": -0.114961,
-          "positive_windows": 2353,
-          "total_windows": 4171
+          "hit_rate": 0.5442,
+          "mean_rolling_ic": 0.005464,
+          "std_rolling_ic": 0.04326,
+          "stability_ratio": 0.1263,
+          "worst_window_ic": -0.13209,
+          "positive_windows": 2260,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6352,
-          "mean_rolling_ic": 0.009347,
-          "std_rolling_ic": 0.030941,
-          "stability_ratio": 0.3021,
-          "worst_window_ic": -0.09256,
-          "positive_windows": 2629,
-          "total_windows": 4139
+          "hit_rate": 0.5989,
+          "mean_rolling_ic": 0.005535,
+          "std_rolling_ic": 0.030987,
+          "stability_ratio": 0.1786,
+          "worst_window_ic": -0.106215,
+          "positive_windows": 2468,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.723,
-          "mean_rolling_ic": 0.009547,
-          "std_rolling_ic": 0.020831,
-          "stability_ratio": 0.4583,
-          "worst_window_ic": -0.048196,
-          "positive_windows": 2947,
-          "total_windows": 4076
+          "hit_rate": 0.6658,
+          "mean_rolling_ic": 0.005699,
+          "std_rolling_ic": 0.020598,
+          "stability_ratio": 0.2767,
+          "worst_window_ic": -0.056423,
+          "positive_windows": 2702,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.008572,
-        "bear_ic": 0.010148,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 1.184,
-        "regime_stable": true
+        "bull_ic": 0.004798,
+        "bear_ic": 0.005654,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 1.1784,
+        "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.016464,
+            "ic": 0.011247,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.019344,
+            "ic": 0.012542,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.022633,
+            "ic": 0.013694,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -2489,82 +2489,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.022633,
+        "peak_ic": 0.013694,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 17.7,
-        "std_turnover_pct": 19.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 18.6,
+        "std_turnover_pct": 20.7,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
-      "grade": "B"
+      "grade": "C"
     },
     {
       "feature": "xs_rank_market_factor_mom_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.010225,
-      "std_ic": 0.180664,
-      "t_stat": 3.4028,
-      "n_days": 3615,
+      "mean_ic": 0.009253,
+      "std_ic": 0.179974,
+      "t_stat": 3.1185,
+      "n_days": 3679,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5615,
-          "mean_rolling_ic": 0.009757,
-          "std_rolling_ic": 0.045882,
-          "stability_ratio": 0.2127,
+          "hit_rate": 0.5667,
+          "mean_rolling_ic": 0.010046,
+          "std_rolling_ic": 0.045834,
+          "stability_ratio": 0.2192,
           "worst_window_ic": -0.115237,
-          "positive_windows": 2013,
-          "total_windows": 3585
+          "positive_windows": 2068,
+          "total_windows": 3649
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6153,
-          "mean_rolling_ic": 0.009702,
-          "std_rolling_ic": 0.033512,
-          "stability_ratio": 0.2895,
-          "worst_window_ic": -0.088623,
-          "positive_windows": 2186,
-          "total_windows": 3553
+          "hit_rate": 0.6182,
+          "mean_rolling_ic": 0.0098,
+          "std_rolling_ic": 0.033311,
+          "stability_ratio": 0.2942,
+          "worst_window_ic": -0.088612,
+          "positive_windows": 2236,
+          "total_windows": 3617
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6903,
-          "mean_rolling_ic": 0.009666,
-          "std_rolling_ic": 0.021851,
-          "stability_ratio": 0.4423,
-          "worst_window_ic": -0.049763,
-          "positive_windows": 2409,
-          "total_windows": 3490
+          "hit_rate": 0.6958,
+          "mean_rolling_ic": 0.009779,
+          "std_rolling_ic": 0.021683,
+          "stability_ratio": 0.451,
+          "worst_window_ic": -0.049758,
+          "positive_windows": 2473,
+          "total_windows": 3554
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009713,
-        "bear_ic": 0.0107,
-        "bull_days": 1741,
-        "bear_days": 1874,
-        "regime_ratio": 1.1017,
+        "bull_ic": 0.008081,
+        "bear_ic": 0.010239,
+        "bull_days": 1681,
+        "bear_days": 1998,
+        "regime_ratio": 1.2671,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.020534,
+            "ic": 0.019263,
             "available": true,
-            "n_days": 3615
+            "n_days": 3679
           },
           "10": {
-            "ic": 0.021932,
+            "ic": 0.020247,
             "available": true,
-            "n_days": 3610
+            "n_days": 3674
           },
           "20": {
-            "ic": 0.025101,
+            "ic": 0.023597,
             "available": true,
-            "n_days": 3600
+            "n_days": 3672
           },
           "40": {
             "ic": 0.0,
@@ -2575,14 +2575,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.025101,
+        "peak_ic": 0.023597,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 16.4,
-        "std_turnover_pct": 15.4,
-        "n_periods": 420,
+        "mean_turnover_pct": 16.9,
+        "std_turnover_pct": 15.5,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -2591,66 +2591,66 @@
     {
       "feature": "factor_mom_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.010225,
-      "std_ic": 0.180664,
-      "t_stat": 3.4028,
-      "n_days": 3615,
+      "mean_ic": 0.009253,
+      "std_ic": 0.179974,
+      "t_stat": 3.1185,
+      "n_days": 3679,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5615,
-          "mean_rolling_ic": 0.009757,
-          "std_rolling_ic": 0.045882,
-          "stability_ratio": 0.2127,
+          "hit_rate": 0.5667,
+          "mean_rolling_ic": 0.010046,
+          "std_rolling_ic": 0.045834,
+          "stability_ratio": 0.2192,
           "worst_window_ic": -0.115237,
-          "positive_windows": 2013,
-          "total_windows": 3585
+          "positive_windows": 2068,
+          "total_windows": 3649
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6153,
-          "mean_rolling_ic": 0.009702,
-          "std_rolling_ic": 0.033512,
-          "stability_ratio": 0.2895,
-          "worst_window_ic": -0.088623,
-          "positive_windows": 2186,
-          "total_windows": 3553
+          "hit_rate": 0.6182,
+          "mean_rolling_ic": 0.0098,
+          "std_rolling_ic": 0.033311,
+          "stability_ratio": 0.2942,
+          "worst_window_ic": -0.088612,
+          "positive_windows": 2236,
+          "total_windows": 3617
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6903,
-          "mean_rolling_ic": 0.009666,
-          "std_rolling_ic": 0.021851,
-          "stability_ratio": 0.4423,
-          "worst_window_ic": -0.049763,
-          "positive_windows": 2409,
-          "total_windows": 3490
+          "hit_rate": 0.6958,
+          "mean_rolling_ic": 0.009779,
+          "std_rolling_ic": 0.021683,
+          "stability_ratio": 0.451,
+          "worst_window_ic": -0.049758,
+          "positive_windows": 2473,
+          "total_windows": 3554
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.009713,
-        "bear_ic": 0.0107,
-        "bull_days": 1741,
-        "bear_days": 1874,
-        "regime_ratio": 1.1017,
+        "bull_ic": 0.008081,
+        "bear_ic": 0.010239,
+        "bull_days": 1681,
+        "bear_days": 1998,
+        "regime_ratio": 1.2671,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.020534,
+            "ic": 0.019263,
             "available": true,
-            "n_days": 3615
+            "n_days": 3679
           },
           "10": {
-            "ic": 0.021932,
+            "ic": 0.020247,
             "available": true,
-            "n_days": 3610
+            "n_days": 3674
           },
           "20": {
-            "ic": 0.025101,
+            "ic": 0.023597,
             "available": true,
-            "n_days": 3600
+            "n_days": 3672
           },
           "40": {
             "ic": 0.0,
@@ -2661,14 +2661,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.025101,
+        "peak_ic": 0.023597,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 16.4,
-        "std_turnover_pct": 15.4,
-        "n_periods": 420,
+        "mean_turnover_pct": 16.9,
+        "std_turnover_pct": 15.5,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -2677,66 +2677,66 @@
     {
       "feature": "xs_rank_sector_factor_idio_vol_252_spy",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.002745,
-      "std_ic": 0.188685,
-      "t_stat": 0.9428,
-      "n_days": 4201,
+      "mean_ic": 0.003222,
+      "std_ic": 0.170153,
+      "t_stat": 1.2247,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.4936,
-          "mean_rolling_ic": 0.002657,
-          "std_rolling_ic": 0.047311,
-          "stability_ratio": 0.0562,
-          "worst_window_ic": -0.14301,
-          "positive_windows": 2059,
-          "total_windows": 4171
+          "hit_rate": 0.5244,
+          "mean_rolling_ic": 0.003403,
+          "std_rolling_ic": 0.041268,
+          "stability_ratio": 0.0825,
+          "worst_window_ic": -0.115378,
+          "positive_windows": 2178,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5199,
-          "mean_rolling_ic": 0.002841,
-          "std_rolling_ic": 0.033361,
-          "stability_ratio": 0.0852,
-          "worst_window_ic": -0.083651,
-          "positive_windows": 2152,
-          "total_windows": 4139
+          "hit_rate": 0.5268,
+          "mean_rolling_ic": 0.003222,
+          "std_rolling_ic": 0.027953,
+          "stability_ratio": 0.1153,
+          "worst_window_ic": -0.06732,
+          "positive_windows": 2171,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.5299,
-          "mean_rolling_ic": 0.002896,
-          "std_rolling_ic": 0.023532,
-          "stability_ratio": 0.1231,
-          "worst_window_ic": -0.054435,
-          "positive_windows": 2160,
-          "total_windows": 4076
+          "hit_rate": 0.5488,
+          "mean_rolling_ic": 0.003044,
+          "std_rolling_ic": 0.019279,
+          "stability_ratio": 0.1579,
+          "worst_window_ic": -0.045397,
+          "positive_windows": 2227,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": -0.000289,
-        "bear_ic": 0.005544,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": -19.1995,
+        "bull_ic": -0.0032,
+        "bear_ic": 0.008761,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": -2.7377,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.007175,
+            "ic": 0.004826,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.014886,
+            "ic": 0.009712,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.019563,
+            "ic": 0.011915,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -2747,82 +2747,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.019563,
+        "peak_ic": 0.011915,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 5.8,
-        "std_turnover_pct": 12.2,
-        "n_periods": 420,
+        "mean_turnover_pct": 5.2,
+        "std_turnover_pct": 12.8,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
-      "grade": "F"
+      "grade": "D"
     },
     {
       "feature": "xs_rank_sector_ret_10d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.00918,
-      "std_ic": 0.161914,
-      "t_stat": 3.6748,
-      "n_days": 4201,
+      "mean_ic": 0.009118,
+      "std_ic": 0.162022,
+      "t_stat": 3.6399,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.603,
-          "mean_rolling_ic": 0.009174,
-          "std_rolling_ic": 0.03482,
-          "stability_ratio": 0.2635,
-          "worst_window_ic": -0.112959,
-          "positive_windows": 2515,
-          "total_windows": 4171
+          "hit_rate": 0.5962,
+          "mean_rolling_ic": 0.008799,
+          "std_rolling_ic": 0.035084,
+          "stability_ratio": 0.2508,
+          "worst_window_ic": -0.112922,
+          "positive_windows": 2476,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.682,
-          "mean_rolling_ic": 0.009118,
-          "std_rolling_ic": 0.024308,
-          "stability_ratio": 0.3751,
-          "worst_window_ic": -0.099609,
-          "positive_windows": 2823,
-          "total_windows": 4139
+          "hit_rate": 0.6678,
+          "mean_rolling_ic": 0.008883,
+          "std_rolling_ic": 0.024421,
+          "stability_ratio": 0.3637,
+          "worst_window_ic": -0.09959,
+          "positive_windows": 2752,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7451,
-          "mean_rolling_ic": 0.008761,
-          "std_rolling_ic": 0.016653,
-          "stability_ratio": 0.5261,
-          "worst_window_ic": -0.053656,
-          "positive_windows": 3037,
-          "total_windows": 4076
+          "hit_rate": 0.7435,
+          "mean_rolling_ic": 0.008476,
+          "std_rolling_ic": 0.0166,
+          "stability_ratio": 0.5106,
+          "worst_window_ic": -0.053647,
+          "positive_windows": 3017,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.006898,
-        "bear_ic": 0.011286,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 1.6362,
+        "bull_ic": 0.01054,
+        "bear_ic": 0.007892,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 0.7488,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.002206,
+            "ic": 0.003052,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.002755,
+            "ic": 0.003811,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": -0.003613,
+            "ic": -0.003226,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -2833,14 +2833,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.003613,
+        "peak_ic": 0.003811,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 88.7,
+        "mean_turnover_pct": 88.5,
         "std_turnover_pct": 15.3,
-        "n_periods": 420,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -2849,66 +2849,66 @@
     {
       "feature": "rsi_divergence",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.011844,
-      "std_ic": 0.135847,
-      "t_stat": 5.5867,
-      "n_days": 4106,
+      "mean_ic": 0.011327,
+      "std_ic": 0.135478,
+      "t_stat": 5.3826,
+      "n_days": 4145,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.6516,
-          "mean_rolling_ic": 0.011681,
-          "std_rolling_ic": 0.026708,
-          "stability_ratio": 0.4374,
-          "worst_window_ic": -0.061858,
-          "positive_windows": 2656,
-          "total_windows": 4076
+          "hit_rate": 0.6389,
+          "mean_rolling_ic": 0.01121,
+          "std_rolling_ic": 0.026786,
+          "stability_ratio": 0.4185,
+          "worst_window_ic": -0.061839,
+          "positive_windows": 2629,
+          "total_windows": 4115
         },
         {
           "window_days": 126,
-          "hit_rate": 0.7015,
-          "mean_rolling_ic": 0.01174,
-          "std_rolling_ic": 0.018447,
-          "stability_ratio": 0.6364,
-          "worst_window_ic": -0.046207,
-          "positive_windows": 2837,
-          "total_windows": 4044
+          "hit_rate": 0.6882,
+          "mean_rolling_ic": 0.011212,
+          "std_rolling_ic": 0.018594,
+          "stability_ratio": 0.603,
+          "worst_window_ic": -0.04621,
+          "positive_windows": 2810,
+          "total_windows": 4083
         },
         {
           "window_days": 252,
-          "hit_rate": 0.8144,
-          "mean_rolling_ic": 0.011385,
-          "std_rolling_ic": 0.012362,
-          "stability_ratio": 0.921,
-          "worst_window_ic": -0.015402,
-          "positive_windows": 3242,
-          "total_windows": 3981
+          "hit_rate": 0.801,
+          "mean_rolling_ic": 0.010907,
+          "std_rolling_ic": 0.012506,
+          "stability_ratio": 0.8721,
+          "worst_window_ic": -0.015409,
+          "positive_windows": 3220,
+          "total_windows": 4020
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.010352,
-        "bear_ic": 0.013227,
-        "bull_days": 1975,
-        "bear_days": 2131,
-        "regime_ratio": 1.2778,
+        "bull_ic": 0.010235,
+        "bear_ic": 0.012269,
+        "bull_days": 1921,
+        "bear_days": 2224,
+        "regime_ratio": 1.1987,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.007896,
+            "ic": 0.007852,
             "available": true,
-            "n_days": 4106
+            "n_days": 4145
           },
           "10": {
-            "ic": 0.006668,
+            "ic": 0.006804,
             "available": true,
-            "n_days": 4101
+            "n_days": 4140
           },
           "20": {
-            "ic": -0.002661,
+            "ic": -0.002452,
             "available": true,
-            "n_days": 4091
+            "n_days": 4130
           },
           "40": {
             "ic": 0.0,
@@ -2919,82 +2919,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.007896,
+        "peak_ic": 0.007852,
         "half_life_days": 20,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 91.6,
-        "std_turnover_pct": 16.6,
-        "n_periods": 420,
+        "mean_turnover_pct": 92.4,
+        "std_turnover_pct": 14.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "A"
+      "grade": "B"
     },
     {
       "feature": "xs_rank_sector_factor_beta_252_spy",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.008049,
-      "std_ic": 0.181937,
-      "t_stat": 2.8675,
-      "n_days": 4201,
+      "mean_ic": 0.009705,
+      "std_ic": 0.172289,
+      "t_stat": 3.6432,
+      "n_days": 4183,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5716,
-          "mean_rolling_ic": 0.00812,
-          "std_rolling_ic": 0.047397,
-          "stability_ratio": 0.1713,
-          "worst_window_ic": -0.146237,
-          "positive_windows": 2384,
-          "total_windows": 4171
+          "hit_rate": 0.6078,
+          "mean_rolling_ic": 0.010275,
+          "std_rolling_ic": 0.044072,
+          "stability_ratio": 0.2331,
+          "worst_window_ic": -0.136064,
+          "positive_windows": 2524,
+          "total_windows": 4153
         },
         {
           "window_days": 126,
-          "hit_rate": 0.597,
-          "mean_rolling_ic": 0.008051,
-          "std_rolling_ic": 0.035584,
-          "stability_ratio": 0.2263,
-          "worst_window_ic": -0.111773,
-          "positive_windows": 2471,
-          "total_windows": 4139
+          "hit_rate": 0.6292,
+          "mean_rolling_ic": 0.009794,
+          "std_rolling_ic": 0.032905,
+          "stability_ratio": 0.2977,
+          "worst_window_ic": -0.093124,
+          "positive_windows": 2593,
+          "total_windows": 4121
         },
         {
           "window_days": 252,
-          "hit_rate": 0.6173,
-          "mean_rolling_ic": 0.007177,
-          "std_rolling_ic": 0.023911,
-          "stability_ratio": 0.3001,
-          "worst_window_ic": -0.060896,
-          "positive_windows": 2516,
-          "total_windows": 4076
+          "hit_rate": 0.6774,
+          "mean_rolling_ic": 0.009017,
+          "std_rolling_ic": 0.021991,
+          "stability_ratio": 0.41,
+          "worst_window_ic": -0.048488,
+          "positive_windows": 2749,
+          "total_windows": 4058
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.007542,
-        "bear_ic": 0.008517,
-        "bull_days": 2016,
-        "bear_days": 2185,
-        "regime_ratio": 1.1294,
+        "bull_ic": 0.005313,
+        "bear_ic": 0.013493,
+        "bull_days": 1937,
+        "bear_days": 2246,
+        "regime_ratio": 2.5394,
         "regime_stable": true
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.008624,
+            "ic": 0.010847,
             "available": true,
-            "n_days": 4201
+            "n_days": 4183
           },
           "10": {
-            "ic": 0.014955,
+            "ic": 0.017134,
             "available": true,
-            "n_days": 4196
+            "n_days": 4178
           },
           "20": {
-            "ic": 0.020913,
+            "ic": 0.02432,
             "available": true,
-            "n_days": 4186
+            "n_days": 4168
           },
           "40": {
             "ic": 0.0,
@@ -3005,82 +3005,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.020913,
+        "peak_ic": 0.02432,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 7.2,
-        "std_turnover_pct": 12.7,
-        "n_periods": 420,
+        "mean_turnover_pct": 7.1,
+        "std_turnover_pct": 14.0,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
-      "grade": "C"
+      "grade": "B"
     },
     {
       "feature": "xs_rank_market_factor_resid_mom_sector_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.00896,
-      "std_ic": 0.192287,
-      "t_stat": 2.8015,
-      "n_days": 3615,
+      "mean_ic": 0.004959,
+      "std_ic": 0.17793,
+      "t_stat": 1.6904,
+      "n_days": 3679,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5556,
-          "mean_rolling_ic": 0.008146,
-          "std_rolling_ic": 0.047865,
-          "stability_ratio": 0.1702,
-          "worst_window_ic": -0.120539,
-          "positive_windows": 1992,
-          "total_windows": 3585
+          "hit_rate": 0.5278,
+          "mean_rolling_ic": 0.005387,
+          "std_rolling_ic": 0.044835,
+          "stability_ratio": 0.1202,
+          "worst_window_ic": -0.126307,
+          "positive_windows": 1926,
+          "total_windows": 3649
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6234,
-          "mean_rolling_ic": 0.008137,
-          "std_rolling_ic": 0.033185,
-          "stability_ratio": 0.2452,
-          "worst_window_ic": -0.096507,
-          "positive_windows": 2215,
-          "total_windows": 3553
+          "hit_rate": 0.5789,
+          "mean_rolling_ic": 0.005112,
+          "std_rolling_ic": 0.031666,
+          "stability_ratio": 0.1614,
+          "worst_window_ic": -0.104338,
+          "positive_windows": 2094,
+          "total_windows": 3617
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7026,
-          "mean_rolling_ic": 0.008129,
-          "std_rolling_ic": 0.022001,
-          "stability_ratio": 0.3695,
-          "worst_window_ic": -0.050661,
-          "positive_windows": 2452,
-          "total_windows": 3490
+          "hit_rate": 0.6773,
+          "mean_rolling_ic": 0.005086,
+          "std_rolling_ic": 0.020266,
+          "stability_ratio": 0.251,
+          "worst_window_ic": -0.057669,
+          "positive_windows": 2407,
+          "total_windows": 3554
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.006667,
-        "bear_ic": 0.01109,
-        "bull_days": 1741,
-        "bear_days": 1874,
-        "regime_ratio": 1.6634,
-        "regime_stable": true
+        "bull_ic": 0.005999,
+        "bear_ic": 0.004083,
+        "bull_days": 1681,
+        "bear_days": 1998,
+        "regime_ratio": 0.6806,
+        "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.018812,
+            "ic": 0.013892,
             "available": true,
-            "n_days": 3615
+            "n_days": 3679
           },
           "10": {
-            "ic": 0.022543,
+            "ic": 0.016819,
             "available": true,
-            "n_days": 3610
+            "n_days": 3674
           },
           "20": {
-            "ic": 0.028766,
+            "ic": 0.020628,
             "available": true,
-            "n_days": 3600
+            "n_days": 3672
           },
           "40": {
             "ic": 0.0,
@@ -3091,82 +3091,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.028766,
+        "peak_ic": 0.020628,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 13.9,
-        "std_turnover_pct": 16.5,
-        "n_periods": 420,
+        "mean_turnover_pct": 13.2,
+        "std_turnover_pct": 16.0,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
-      "grade": "B"
+      "grade": "C"
     },
     {
       "feature": "factor_resid_mom_sector_12_1",
       "preferred_direction": "high_is_good",
-      "mean_ic": 0.00896,
-      "std_ic": 0.192287,
-      "t_stat": 2.8015,
-      "n_days": 3615,
+      "mean_ic": 0.004959,
+      "std_ic": 0.17793,
+      "t_stat": 1.6904,
+      "n_days": 3679,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5556,
-          "mean_rolling_ic": 0.008146,
-          "std_rolling_ic": 0.047865,
-          "stability_ratio": 0.1702,
-          "worst_window_ic": -0.120539,
-          "positive_windows": 1992,
-          "total_windows": 3585
+          "hit_rate": 0.5278,
+          "mean_rolling_ic": 0.005387,
+          "std_rolling_ic": 0.044835,
+          "stability_ratio": 0.1202,
+          "worst_window_ic": -0.126307,
+          "positive_windows": 1926,
+          "total_windows": 3649
         },
         {
           "window_days": 126,
-          "hit_rate": 0.6234,
-          "mean_rolling_ic": 0.008137,
-          "std_rolling_ic": 0.033185,
-          "stability_ratio": 0.2452,
-          "worst_window_ic": -0.096507,
-          "positive_windows": 2215,
-          "total_windows": 3553
+          "hit_rate": 0.5789,
+          "mean_rolling_ic": 0.005112,
+          "std_rolling_ic": 0.031666,
+          "stability_ratio": 0.1614,
+          "worst_window_ic": -0.104338,
+          "positive_windows": 2094,
+          "total_windows": 3617
         },
         {
           "window_days": 252,
-          "hit_rate": 0.7026,
-          "mean_rolling_ic": 0.008129,
-          "std_rolling_ic": 0.022001,
-          "stability_ratio": 0.3695,
-          "worst_window_ic": -0.050661,
-          "positive_windows": 2452,
-          "total_windows": 3490
+          "hit_rate": 0.6773,
+          "mean_rolling_ic": 0.005086,
+          "std_rolling_ic": 0.020266,
+          "stability_ratio": 0.251,
+          "worst_window_ic": -0.057669,
+          "positive_windows": 2407,
+          "total_windows": 3554
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.006667,
-        "bear_ic": 0.01109,
-        "bull_days": 1741,
-        "bear_days": 1874,
-        "regime_ratio": 1.6634,
-        "regime_stable": true
+        "bull_ic": 0.005999,
+        "bear_ic": 0.004083,
+        "bull_days": 1681,
+        "bear_days": 1998,
+        "regime_ratio": 0.6806,
+        "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.018812,
+            "ic": 0.013892,
             "available": true,
-            "n_days": 3615
+            "n_days": 3679
           },
           "10": {
-            "ic": 0.022543,
+            "ic": 0.016819,
             "available": true,
-            "n_days": 3610
+            "n_days": 3674
           },
           "20": {
-            "ic": 0.028766,
+            "ic": 0.020628,
             "available": true,
-            "n_days": 3600
+            "n_days": 3672
           },
           "40": {
             "ic": 0.0,
@@ -3177,82 +3177,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.028766,
+        "peak_ic": 0.020628,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 13.9,
-        "std_turnover_pct": 16.5,
-        "n_periods": 420,
+        "mean_turnover_pct": 13.2,
+        "std_turnover_pct": 16.0,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
-      "grade": "B"
+      "grade": "C"
     },
     {
       "feature": "ret_vs_spy_20d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.005258,
-      "std_ic": 0.152309,
-      "t_stat": 2.2112,
-      "n_days": 4103,
+      "mean_ic": 0.004786,
+      "std_ic": 0.157005,
+      "t_stat": 1.962,
+      "n_days": 4143,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5581,
-          "mean_rolling_ic": 0.005386,
-          "std_rolling_ic": 0.035336,
-          "stability_ratio": 0.1524,
-          "worst_window_ic": -0.094403,
-          "positive_windows": 2273,
-          "total_windows": 4073
+          "hit_rate": 0.5478,
+          "mean_rolling_ic": 0.004491,
+          "std_rolling_ic": 0.036737,
+          "stability_ratio": 0.1223,
+          "worst_window_ic": -0.103963,
+          "positive_windows": 2253,
+          "total_windows": 4113
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5761,
-          "mean_rolling_ic": 0.005081,
-          "std_rolling_ic": 0.025983,
-          "stability_ratio": 0.1955,
-          "worst_window_ic": -0.059539,
-          "positive_windows": 2328,
-          "total_windows": 4041
+          "hit_rate": 0.5673,
+          "mean_rolling_ic": 0.004206,
+          "std_rolling_ic": 0.025984,
+          "stability_ratio": 0.1619,
+          "worst_window_ic": -0.065657,
+          "positive_windows": 2315,
+          "total_windows": 4081
         },
         {
           "window_days": 252,
-          "hit_rate": 0.5772,
-          "mean_rolling_ic": 0.00502,
-          "std_rolling_ic": 0.019005,
-          "stability_ratio": 0.2641,
-          "worst_window_ic": -0.041628,
-          "positive_windows": 2296,
-          "total_windows": 3978
+          "hit_rate": 0.5314,
+          "mean_rolling_ic": 0.004107,
+          "std_rolling_ic": 0.018085,
+          "stability_ratio": 0.2271,
+          "worst_window_ic": -0.037662,
+          "positive_windows": 2135,
+          "total_windows": 4018
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.003813,
-        "bear_ic": 0.006599,
-        "bull_days": 1975,
-        "bear_days": 2128,
-        "regime_ratio": 1.7305,
+        "bull_ic": 0.003558,
+        "bear_ic": 0.005847,
+        "bull_days": 1921,
+        "bear_days": 2222,
+        "regime_ratio": 1.6434,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": -0.002259,
+            "ic": -0.003704,
             "available": true,
-            "n_days": 4103
+            "n_days": 4143
           },
           "10": {
-            "ic": -0.002905,
+            "ic": -0.004851,
             "available": true,
-            "n_days": 4098
+            "n_days": 4138
           },
           "20": {
-            "ic": -0.004081,
+            "ic": -0.007184,
             "available": true,
-            "n_days": 4088
+            "n_days": 4128
           },
           "40": {
             "ic": 0.0,
@@ -3263,82 +3263,82 @@
             "available": false
           }
         },
-        "peak_ic": 0.004081,
+        "peak_ic": 0.007184,
         "half_life_days": null,
         "decays_fast": false
       },
       "turnover_impact": {
-        "mean_turnover_pct": 65.0,
-        "std_turnover_pct": 23.3,
-        "n_periods": 420,
+        "mean_turnover_pct": 64.4,
+        "std_turnover_pct": 22.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
-      "grade": "C"
+      "grade": "D"
     },
     {
       "feature": "ret_vs_qqq_20d",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.005233,
-      "std_ic": 0.152303,
-      "t_stat": 2.2008,
-      "n_days": 4103,
+      "mean_ic": 0.003473,
+      "std_ic": 0.157238,
+      "t_stat": 1.4219,
+      "n_days": 4143,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5576,
-          "mean_rolling_ic": 0.005361,
-          "std_rolling_ic": 0.035344,
-          "stability_ratio": 0.1517,
-          "worst_window_ic": -0.094403,
-          "positive_windows": 2271,
-          "total_windows": 4073
+          "hit_rate": 0.5553,
+          "mean_rolling_ic": 0.003111,
+          "std_rolling_ic": 0.036114,
+          "stability_ratio": 0.0862,
+          "worst_window_ic": -0.111268,
+          "positive_windows": 2284,
+          "total_windows": 4113
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5756,
-          "mean_rolling_ic": 0.005056,
-          "std_rolling_ic": 0.025989,
-          "stability_ratio": 0.1945,
-          "worst_window_ic": -0.060044,
-          "positive_windows": 2326,
-          "total_windows": 4041
+          "hit_rate": 0.5533,
+          "mean_rolling_ic": 0.00285,
+          "std_rolling_ic": 0.026752,
+          "stability_ratio": 0.1065,
+          "worst_window_ic": -0.071479,
+          "positive_windows": 2258,
+          "total_windows": 4081
         },
         {
           "window_days": 252,
-          "hit_rate": 0.5767,
-          "mean_rolling_ic": 0.004994,
-          "std_rolling_ic": 0.019008,
-          "stability_ratio": 0.2627,
-          "worst_window_ic": -0.041856,
-          "positive_windows": 2294,
-          "total_windows": 3978
+          "hit_rate": 0.5555,
+          "mean_rolling_ic": 0.002785,
+          "std_rolling_ic": 0.01998,
+          "stability_ratio": 0.1394,
+          "worst_window_ic": -0.055894,
+          "positive_windows": 2232,
+          "total_windows": 4018
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.003814,
-        "bear_ic": 0.00655,
-        "bull_days": 1975,
-        "bear_days": 2128,
-        "regime_ratio": 1.7175,
+        "bull_ic": 0.002583,
+        "bear_ic": 0.004244,
+        "bull_days": 1921,
+        "bear_days": 2222,
+        "regime_ratio": 1.6432,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": -0.002286,
+            "ic": -0.003157,
             "available": true,
-            "n_days": 4103
+            "n_days": 4143
           },
           "10": {
-            "ic": -0.002937,
+            "ic": -0.004029,
             "available": true,
-            "n_days": 4098
+            "n_days": 4138
           },
           "20": {
-            "ic": -0.004066,
+            "ic": -0.006788,
             "available": true,
-            "n_days": 4088
+            "n_days": 4128
           },
           "40": {
             "ic": 0.0,
@@ -3349,100 +3349,100 @@
             "available": false
           }
         },
-        "peak_ic": 0.004066,
-        "half_life_days": null,
-        "decays_fast": false
-      },
-      "turnover_impact": {
-        "mean_turnover_pct": 65.0,
-        "std_turnover_pct": 23.3,
-        "n_periods": 420,
-        "available": true,
-        "high_turnover": true
-      },
-      "grade": "C"
-    },
-    {
-      "feature": "rsi_14",
-      "preferred_direction": "low_is_good",
-      "mean_ic": 0.005479,
-      "std_ic": 0.145938,
-      "t_stat": 2.41,
-      "n_days": 4121,
-      "rolling_stats": [
-        {
-          "window_days": 63,
-          "hit_rate": 0.5353,
-          "mean_rolling_ic": 0.00548,
-          "std_rolling_ic": 0.034348,
-          "stability_ratio": 0.1596,
-          "worst_window_ic": -0.100332,
-          "positive_windows": 2190,
-          "total_windows": 4091
-        },
-        {
-          "window_days": 126,
-          "hit_rate": 0.5578,
-          "mean_rolling_ic": 0.005378,
-          "std_rolling_ic": 0.025325,
-          "stability_ratio": 0.2124,
-          "worst_window_ic": -0.069849,
-          "positive_windows": 2264,
-          "total_windows": 4059
-        },
-        {
-          "window_days": 252,
-          "hit_rate": 0.5988,
-          "mean_rolling_ic": 0.005177,
-          "std_rolling_ic": 0.01779,
-          "stability_ratio": 0.291,
-          "worst_window_ic": -0.038964,
-          "positive_windows": 2393,
-          "total_windows": 3996
-        }
-      ],
-      "regime_conditional": {
-        "bull_ic": 0.004588,
-        "bear_ic": 0.006304,
-        "bull_days": 1982,
-        "bear_days": 2139,
-        "regime_ratio": 1.3739,
-        "regime_stable": false
-      },
-      "ic_decay": {
-        "horizons": {
-          "5": {
-            "ic": -0.002597,
-            "available": true,
-            "n_days": 4121
-          },
-          "10": {
-            "ic": -0.005477,
-            "available": true,
-            "n_days": 4116
-          },
-          "20": {
-            "ic": -0.008246,
-            "available": true,
-            "n_days": 4106
-          },
-          "40": {
-            "ic": 0.0,
-            "available": false
-          },
-          "60": {
-            "ic": 0.0,
-            "available": false
-          }
-        },
-        "peak_ic": 0.008246,
+        "peak_ic": 0.006788,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 80.9,
-        "std_turnover_pct": 19.1,
-        "n_periods": 420,
+        "mean_turnover_pct": 63.7,
+        "std_turnover_pct": 22.8,
+        "n_periods": 418,
+        "available": true,
+        "high_turnover": true
+      },
+      "grade": "D"
+    },
+    {
+      "feature": "rsi_14",
+      "preferred_direction": "low_is_good",
+      "mean_ic": 0.005507,
+      "std_ic": 0.14537,
+      "t_stat": 2.442,
+      "n_days": 4155,
+      "rolling_stats": [
+        {
+          "window_days": 63,
+          "hit_rate": 0.529,
+          "mean_rolling_ic": 0.005236,
+          "std_rolling_ic": 0.034227,
+          "stability_ratio": 0.153,
+          "worst_window_ic": -0.100337,
+          "positive_windows": 2182,
+          "total_windows": 4125
+        },
+        {
+          "window_days": 126,
+          "hit_rate": 0.5568,
+          "mean_rolling_ic": 0.005142,
+          "std_rolling_ic": 0.025108,
+          "stability_ratio": 0.2048,
+          "worst_window_ic": -0.06981,
+          "positive_windows": 2279,
+          "total_windows": 4093
+        },
+        {
+          "window_days": 252,
+          "hit_rate": 0.6022,
+          "mean_rolling_ic": 0.004929,
+          "std_rolling_ic": 0.017502,
+          "stability_ratio": 0.2816,
+          "worst_window_ic": -0.038948,
+          "positive_windows": 2427,
+          "total_windows": 4030
+        }
+      ],
+      "regime_conditional": {
+        "bull_ic": 0.003876,
+        "bear_ic": 0.006913,
+        "bull_days": 1924,
+        "bear_days": 2231,
+        "regime_ratio": 1.7835,
+        "regime_stable": false
+      },
+      "ic_decay": {
+        "horizons": {
+          "5": {
+            "ic": -0.003749,
+            "available": true,
+            "n_days": 4155
+          },
+          "10": {
+            "ic": -0.00684,
+            "available": true,
+            "n_days": 4150
+          },
+          "20": {
+            "ic": -0.010643,
+            "available": true,
+            "n_days": 4140
+          },
+          "40": {
+            "ic": 0.0,
+            "available": false
+          },
+          "60": {
+            "ic": 0.0,
+            "available": false
+          }
+        },
+        "peak_ic": 0.010643,
+        "half_life_days": 5,
+        "decays_fast": true
+      },
+      "turnover_impact": {
+        "mean_turnover_pct": 81.1,
+        "std_turnover_pct": 18.5,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -3451,66 +3451,66 @@
     {
       "feature": "xs_rank_market_rsi_14",
       "preferred_direction": "low_is_good",
-      "mean_ic": 0.005479,
-      "std_ic": 0.145938,
-      "t_stat": 2.41,
-      "n_days": 4121,
+      "mean_ic": 0.005507,
+      "std_ic": 0.14537,
+      "t_stat": 2.442,
+      "n_days": 4155,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.5353,
-          "mean_rolling_ic": 0.00548,
-          "std_rolling_ic": 0.034348,
-          "stability_ratio": 0.1596,
-          "worst_window_ic": -0.100332,
-          "positive_windows": 2190,
-          "total_windows": 4091
+          "hit_rate": 0.529,
+          "mean_rolling_ic": 0.005236,
+          "std_rolling_ic": 0.034227,
+          "stability_ratio": 0.153,
+          "worst_window_ic": -0.100337,
+          "positive_windows": 2182,
+          "total_windows": 4125
         },
         {
           "window_days": 126,
-          "hit_rate": 0.5578,
-          "mean_rolling_ic": 0.005378,
-          "std_rolling_ic": 0.025325,
-          "stability_ratio": 0.2124,
-          "worst_window_ic": -0.069849,
-          "positive_windows": 2264,
-          "total_windows": 4059
+          "hit_rate": 0.5568,
+          "mean_rolling_ic": 0.005142,
+          "std_rolling_ic": 0.025108,
+          "stability_ratio": 0.2048,
+          "worst_window_ic": -0.06981,
+          "positive_windows": 2279,
+          "total_windows": 4093
         },
         {
           "window_days": 252,
-          "hit_rate": 0.5988,
-          "mean_rolling_ic": 0.005177,
-          "std_rolling_ic": 0.01779,
-          "stability_ratio": 0.291,
-          "worst_window_ic": -0.038964,
-          "positive_windows": 2393,
-          "total_windows": 3996
+          "hit_rate": 0.6022,
+          "mean_rolling_ic": 0.004929,
+          "std_rolling_ic": 0.017502,
+          "stability_ratio": 0.2816,
+          "worst_window_ic": -0.038948,
+          "positive_windows": 2427,
+          "total_windows": 4030
         }
       ],
       "regime_conditional": {
-        "bull_ic": 0.004588,
-        "bear_ic": 0.006304,
-        "bull_days": 1982,
-        "bear_days": 2139,
-        "regime_ratio": 1.3739,
+        "bull_ic": 0.003876,
+        "bear_ic": 0.006913,
+        "bull_days": 1924,
+        "bear_days": 2231,
+        "regime_ratio": 1.7835,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": -0.002597,
+            "ic": -0.003749,
             "available": true,
-            "n_days": 4121
+            "n_days": 4155
           },
           "10": {
-            "ic": -0.005477,
+            "ic": -0.00684,
             "available": true,
-            "n_days": 4116
+            "n_days": 4150
           },
           "20": {
-            "ic": -0.008246,
+            "ic": -0.010643,
             "available": true,
-            "n_days": 4106
+            "n_days": 4140
           },
           "40": {
             "ic": 0.0,
@@ -3521,14 +3521,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.008246,
+        "peak_ic": 0.010643,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 80.9,
-        "std_turnover_pct": 19.1,
-        "n_periods": 420,
+        "mean_turnover_pct": 81.1,
+        "std_turnover_pct": 18.5,
+        "n_periods": 418,
         "available": true,
         "high_turnover": true
       },
@@ -3537,66 +3537,66 @@
     {
       "feature": "xs_rank_market_factor_idio_vol_252_spy",
       "preferred_direction": "high_is_good",
-      "mean_ic": -0.002262,
-      "std_ic": 0.16897,
-      "t_stat": -0.8253,
-      "n_days": 3801,
+      "mean_ic": -0.001713,
+      "std_ic": 0.151995,
+      "t_stat": -0.7006,
+      "n_days": 3865,
       "rolling_stats": [
         {
           "window_days": 63,
-          "hit_rate": 0.4593,
-          "mean_rolling_ic": -0.002417,
-          "std_rolling_ic": 0.043432,
-          "stability_ratio": -0.0556,
-          "worst_window_ic": -0.118514,
-          "positive_windows": 1732,
-          "total_windows": 3771
+          "hit_rate": 0.4699,
+          "mean_rolling_ic": -0.001594,
+          "std_rolling_ic": 0.036794,
+          "stability_ratio": -0.0433,
+          "worst_window_ic": -0.095522,
+          "positive_windows": 1802,
+          "total_windows": 3835
         },
         {
           "window_days": 126,
           "hit_rate": 0.4712,
-          "mean_rolling_ic": -0.002405,
-          "std_rolling_ic": 0.030567,
-          "stability_ratio": -0.0787,
-          "worst_window_ic": -0.080834,
-          "positive_windows": 1762,
-          "total_windows": 3739
+          "mean_rolling_ic": -0.001828,
+          "std_rolling_ic": 0.024709,
+          "stability_ratio": -0.074,
+          "worst_window_ic": -0.061701,
+          "positive_windows": 1792,
+          "total_windows": 3803
         },
         {
           "window_days": 252,
-          "hit_rate": 0.4595,
-          "mean_rolling_ic": -0.002259,
-          "std_rolling_ic": 0.021444,
-          "stability_ratio": -0.1053,
-          "worst_window_ic": -0.054687,
-          "positive_windows": 1689,
-          "total_windows": 3676
+          "hit_rate": 0.434,
+          "mean_rolling_ic": -0.002015,
+          "std_rolling_ic": 0.016962,
+          "stability_ratio": -0.1188,
+          "worst_window_ic": -0.038266,
+          "positive_windows": 1623,
+          "total_windows": 3740
         }
       ],
       "regime_conditional": {
-        "bull_ic": -0.006706,
-        "bear_ic": 0.001886,
-        "bull_days": 1835,
-        "bear_days": 1966,
-        "regime_ratio": -0.2812,
+        "bull_ic": -0.007866,
+        "bear_ic": 0.003469,
+        "bull_days": 1767,
+        "bear_days": 2098,
+        "regime_ratio": -0.4411,
         "regime_stable": false
       },
       "ic_decay": {
         "horizons": {
           "5": {
-            "ic": 0.013385,
+            "ic": 0.01317,
             "available": true,
-            "n_days": 3801
+            "n_days": 3865
           },
           "10": {
-            "ic": 0.023366,
+            "ic": 0.020909,
             "available": true,
-            "n_days": 3796
+            "n_days": 3860
           },
           "20": {
-            "ic": 0.032876,
+            "ic": 0.02852,
             "available": true,
-            "n_days": 3786
+            "n_days": 3850
           },
           "40": {
             "ic": 0.0,
@@ -3607,14 +3607,14 @@
             "available": false
           }
         },
-        "peak_ic": 0.032876,
+        "peak_ic": 0.02852,
         "half_life_days": 5,
         "decays_fast": true
       },
       "turnover_impact": {
-        "mean_turnover_pct": 4.4,
-        "std_turnover_pct": 10.9,
-        "n_periods": 420,
+        "mean_turnover_pct": 4.9,
+        "std_turnover_pct": 11.2,
+        "n_periods": 418,
         "available": true,
         "high_turnover": false
       },
@@ -3630,42 +3630,42 @@
     {
       "feature_1": "factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_market_factor_illiquidity_amihud_20d",
-      "correlation": -0.925
+      "correlation": -0.9204
     },
     {
       "feature_1": "factor_liquidity_dollar_vol_20d",
       "feature_2": "factor_illiquidity_amihud_20d",
-      "correlation": -0.925
+      "correlation": -0.9204
     },
     {
       "feature_1": "factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_sector_factor_illiquidity_amihud_20d",
-      "correlation": -0.7155
+      "correlation": -0.713
     },
     {
       "feature_1": "factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "correlation": 0.801
+      "correlation": 0.8027
     },
     {
       "feature_1": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_market_factor_illiquidity_amihud_20d",
-      "correlation": -0.925
+      "correlation": -0.9204
     },
     {
       "feature_1": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "feature_2": "factor_illiquidity_amihud_20d",
-      "correlation": -0.925
+      "correlation": -0.9204
     },
     {
       "feature_1": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_sector_factor_illiquidity_amihud_20d",
-      "correlation": -0.7155
+      "correlation": -0.713
     },
     {
       "feature_1": "xs_rank_market_factor_liquidity_dollar_vol_20d",
       "feature_2": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "correlation": 0.801
+      "correlation": 0.8027
     },
     {
       "feature_1": "xs_rank_market_factor_illiquidity_amihud_20d",
@@ -3675,147 +3675,137 @@
     {
       "feature_1": "xs_rank_market_factor_illiquidity_amihud_20d",
       "feature_2": "xs_rank_sector_factor_illiquidity_amihud_20d",
-      "correlation": 0.8042
+      "correlation": 0.8063
     },
     {
       "feature_1": "xs_rank_market_factor_illiquidity_amihud_20d",
       "feature_2": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "correlation": -0.7673
+      "correlation": -0.7649
     },
     {
       "feature_1": "factor_illiquidity_amihud_20d",
       "feature_2": "xs_rank_sector_factor_illiquidity_amihud_20d",
-      "correlation": 0.8042
+      "correlation": 0.8063
     },
     {
       "feature_1": "factor_illiquidity_amihud_20d",
       "feature_2": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "correlation": -0.7673
+      "correlation": -0.7649
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "ret_3d",
-      "correlation": 0.9255
+      "correlation": 0.9257
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "dist_ma10",
-      "correlation": 0.8103
+      "correlation": 0.811
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "ret_5d",
-      "correlation": 0.7716
+      "correlation": 0.7717
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "xs_rank_market_ret_5d",
-      "correlation": 0.7716
+      "correlation": 0.7717
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "ret_vs_spy_5d",
-      "correlation": 0.7715
+      "correlation": 0.7699
     },
     {
       "feature_1": "dist_ma5",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 0.7715
+      "correlation": 0.7693
     },
     {
       "feature_1": "ret_3d",
       "feature_2": "dist_ma10",
-      "correlation": 0.7561
+      "correlation": 0.7569
     },
     {
       "feature_1": "ret_3d",
       "feature_2": "ret_5d",
-      "correlation": 0.7183
+      "correlation": 0.7187
     },
     {
       "feature_1": "ret_3d",
       "feature_2": "xs_rank_market_ret_5d",
-      "correlation": 0.7183
+      "correlation": 0.7187
     },
     {
       "feature_1": "ret_3d",
       "feature_2": "ret_vs_spy_5d",
-      "correlation": 0.7183
+      "correlation": 0.717
     },
     {
       "feature_1": "ret_3d",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 0.7183
+      "correlation": 0.717
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "ret_5d",
-      "correlation": 0.8913
+      "correlation": 0.8917
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "xs_rank_market_ret_5d",
-      "correlation": 0.8913
+      "correlation": 0.8917
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "ret_vs_spy_5d",
-      "correlation": 0.8912
+      "correlation": 0.8896
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 0.8912
+      "correlation": 0.8891
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "xs_rank_sector_ret_5d",
-      "correlation": 0.7865
-    },
-    {
-      "feature_1": "dist_ma10",
-      "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.7398
-    },
-    {
-      "feature_1": "dist_ma10",
-      "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.7393
+      "correlation": 0.7881
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "vwap_dist",
-      "correlation": 0.8309
+      "correlation": 0.8307
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "dist_ma20",
-      "correlation": 0.8269
+      "correlation": 0.8268
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "bb_pos",
-      "correlation": 0.8284
+      "correlation": 0.8274
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "rsi_7",
-      "correlation": 0.8535
+      "correlation": 0.8528
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "ret_10d",
-      "correlation": 0.8044
+      "correlation": 0.8043
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "xs_rank_market_ret_10d",
-      "correlation": 0.8044
+      "correlation": 0.8043
     },
     {
       "feature_1": "dist_ma10",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.7096
+      "correlation": 0.7112
     },
     {
       "feature_1": "ret_5d",
@@ -3825,172 +3815,162 @@
     {
       "feature_1": "ret_5d",
       "feature_2": "ret_vs_spy_5d",
-      "correlation": 0.9999
+      "correlation": 0.9976
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 0.9998
+      "correlation": 0.9967
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "xs_rank_sector_ret_5d",
-      "correlation": 0.8813
+      "correlation": 0.8829
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.823
+      "correlation": 0.7383
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.8225
+      "correlation": 0.7379
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "vwap_dist",
-      "correlation": 0.7003
+      "correlation": 0.7009
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "bb_pos",
-      "correlation": 0.7209
+      "correlation": 0.7207
     },
     {
       "feature_1": "ret_5d",
       "feature_2": "rsi_7",
-      "correlation": 0.7497
+      "correlation": 0.7492
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "ret_vs_spy_5d",
-      "correlation": 0.9999
+      "correlation": 0.9976
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 0.9998
+      "correlation": 0.9967
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "xs_rank_sector_ret_5d",
-      "correlation": 0.8813
+      "correlation": 0.8829
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.823
+      "correlation": 0.7383
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.8225
+      "correlation": 0.7379
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "vwap_dist",
-      "correlation": 0.7003
+      "correlation": 0.7009
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "bb_pos",
-      "correlation": 0.7209
+      "correlation": 0.7207
     },
     {
       "feature_1": "xs_rank_market_ret_5d",
       "feature_2": "rsi_7",
-      "correlation": 0.7497
+      "correlation": 0.7492
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "ret_vs_qqq_5d",
-      "correlation": 1.0
+      "correlation": 0.9963
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "xs_rank_sector_ret_5d",
-      "correlation": 0.8813
+      "correlation": 0.8729
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.8231
+      "correlation": 0.7441
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.8226
-    },
-    {
-      "feature_1": "ret_vs_spy_5d",
-      "feature_2": "vwap_dist",
-      "correlation": 0.7003
+      "correlation": 0.7438
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "bb_pos",
-      "correlation": 0.7209
+      "correlation": 0.718
     },
     {
       "feature_1": "ret_vs_spy_5d",
       "feature_2": "rsi_7",
-      "correlation": 0.7497
+      "correlation": 0.7465
     },
     {
       "feature_1": "ret_vs_qqq_5d",
       "feature_2": "xs_rank_sector_ret_5d",
-      "correlation": 0.8813
+      "correlation": 0.8773
     },
     {
       "feature_1": "ret_vs_qqq_5d",
       "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.8231
+      "correlation": 0.7615
     },
     {
       "feature_1": "ret_vs_qqq_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.8226
-    },
-    {
-      "feature_1": "ret_vs_qqq_5d",
-      "feature_2": "vwap_dist",
-      "correlation": 0.7003
+      "correlation": 0.7612
     },
     {
       "feature_1": "ret_vs_qqq_5d",
       "feature_2": "bb_pos",
-      "correlation": 0.7209
+      "correlation": 0.7177
     },
     {
       "feature_1": "ret_vs_qqq_5d",
       "feature_2": "rsi_7",
-      "correlation": 0.7497
+      "correlation": 0.7465
     },
     {
       "feature_1": "xs_rank_sector_factor_illiquidity_amihud_20d",
       "feature_2": "xs_rank_sector_factor_liquidity_dollar_vol_20d",
-      "correlation": -0.848
+      "correlation": -0.849
     },
     {
       "feature_1": "xs_rank_sector_ret_5d",
       "feature_2": "ret_vs_sector_5d",
-      "correlation": 0.8184
+      "correlation": 0.7395
     },
     {
       "feature_1": "xs_rank_sector_ret_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.818
+      "correlation": 0.7392
     },
     {
       "feature_1": "ret_vs_sector_5d",
       "feature_2": "sector_rs_slope_5d",
-      "correlation": 0.9993
+      "correlation": 0.9994
     },
     {
       "feature_1": "ret_1d",
       "feature_2": "ret_vs_sector_1d",
-      "correlation": 0.8051
+      "correlation": 0.7234
     },
     {
       "feature_1": "vwap_dist",
@@ -4000,52 +3980,52 @@
     {
       "feature_1": "vwap_dist",
       "feature_2": "bb_pos",
-      "correlation": 0.8837
+      "correlation": 0.8831
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "rsi_7",
-      "correlation": 0.7468
+      "correlation": 0.7469
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "ret_10d",
-      "correlation": 0.8785
+      "correlation": 0.8782
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "xs_rank_market_ret_10d",
-      "correlation": 0.8785
+      "correlation": 0.8782
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.7743
+      "correlation": 0.7761
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "ret_vs_spy_20d",
-      "correlation": 0.8118
+      "correlation": 0.8087
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "ret_vs_qqq_20d",
-      "correlation": 0.8118
+      "correlation": 0.8078
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "rsi_14",
-      "correlation": 0.8631
+      "correlation": 0.8621
     },
     {
       "feature_1": "vwap_dist",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.8631
+      "correlation": 0.8621
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "bb_pos",
-      "correlation": 0.8887
+      "correlation": 0.888
     },
     {
       "feature_1": "dist_ma20",
@@ -4055,67 +4035,57 @@
     {
       "feature_1": "dist_ma20",
       "feature_2": "ret_10d",
-      "correlation": 0.8839
+      "correlation": 0.8835
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "xs_rank_market_ret_10d",
-      "correlation": 0.8839
+      "correlation": 0.8835
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.7791
+      "correlation": 0.7809
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "ret_vs_spy_20d",
-      "correlation": 0.8223
+      "correlation": 0.8194
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "ret_vs_qqq_20d",
-      "correlation": 0.8223
+      "correlation": 0.8181
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "rsi_14",
-      "correlation": 0.8703
+      "correlation": 0.8692
     },
     {
       "feature_1": "dist_ma20",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.8703
+      "correlation": 0.8692
     },
     {
       "feature_1": "bb_pos",
       "feature_2": "rsi_7",
-      "correlation": 0.7894
+      "correlation": 0.7897
     },
     {
       "feature_1": "bb_pos",
       "feature_2": "ret_10d",
-      "correlation": 0.8065
+      "correlation": 0.8057
     },
     {
       "feature_1": "bb_pos",
       "feature_2": "xs_rank_market_ret_10d",
-      "correlation": 0.8065
+      "correlation": 0.8057
     },
     {
       "feature_1": "bb_pos",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.7166
-    },
-    {
-      "feature_1": "bb_pos",
-      "feature_2": "ret_vs_spy_20d",
-      "correlation": 0.7014
-    },
-    {
-      "feature_1": "bb_pos",
-      "feature_2": "ret_vs_qqq_20d",
-      "correlation": 0.7014
+      "correlation": 0.7178
     },
     {
       "feature_1": "bb_pos",
@@ -4140,17 +4110,17 @@
     {
       "feature_1": "xs_rank_sector_factor_mom_12_1",
       "feature_2": "xs_rank_sector_factor_resid_mom_sector_12_1",
-      "correlation": 0.831
+      "correlation": 0.7349
     },
     {
       "feature_1": "xs_rank_sector_factor_mom_12_1",
       "feature_2": "xs_rank_market_factor_mom_12_1",
-      "correlation": 0.823
+      "correlation": 0.8267
     },
     {
       "feature_1": "xs_rank_sector_factor_mom_12_1",
       "feature_2": "factor_mom_12_1",
-      "correlation": 0.823
+      "correlation": 0.8267
     },
     {
       "feature_1": "ret_10d",
@@ -4160,42 +4130,42 @@
     {
       "feature_1": "ret_10d",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.8813
+      "correlation": 0.8836
     },
     {
       "feature_1": "ret_10d",
       "feature_2": "rsi_14",
-      "correlation": 0.7628
+      "correlation": 0.7619
     },
     {
       "feature_1": "ret_10d",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.7628
+      "correlation": 0.7619
     },
     {
       "feature_1": "xs_rank_market_ret_10d",
       "feature_2": "xs_rank_sector_ret_10d",
-      "correlation": 0.8813
+      "correlation": 0.8836
     },
     {
       "feature_1": "xs_rank_market_ret_10d",
       "feature_2": "rsi_14",
-      "correlation": 0.7628
+      "correlation": 0.7619
     },
     {
       "feature_1": "xs_rank_market_ret_10d",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.7628
+      "correlation": 0.7619
     },
     {
       "feature_1": "xs_rank_sector_factor_resid_mom_sector_12_1",
       "feature_2": "xs_rank_market_factor_resid_mom_sector_12_1",
-      "correlation": 0.864
+      "correlation": 0.8691
     },
     {
       "feature_1": "xs_rank_sector_factor_resid_mom_sector_12_1",
       "feature_2": "factor_resid_mom_sector_12_1",
-      "correlation": 0.864
+      "correlation": 0.8691
     },
     {
       "feature_1": "xs_rank_market_factor_mom_12_1",
@@ -4203,29 +4173,9 @@
       "correlation": 1.0
     },
     {
-      "feature_1": "xs_rank_market_factor_mom_12_1",
-      "feature_2": "xs_rank_market_factor_resid_mom_sector_12_1",
-      "correlation": 0.7531
-    },
-    {
-      "feature_1": "xs_rank_market_factor_mom_12_1",
-      "feature_2": "factor_resid_mom_sector_12_1",
-      "correlation": 0.7531
-    },
-    {
-      "feature_1": "factor_mom_12_1",
-      "feature_2": "xs_rank_market_factor_resid_mom_sector_12_1",
-      "correlation": 0.7531
-    },
-    {
-      "feature_1": "factor_mom_12_1",
-      "feature_2": "factor_resid_mom_sector_12_1",
-      "correlation": 0.7531
-    },
-    {
       "feature_1": "xs_rank_sector_factor_idio_vol_252_spy",
       "feature_2": "xs_rank_market_factor_idio_vol_252_spy",
-      "correlation": 0.7888
+      "correlation": 0.815
     },
     {
       "feature_1": "xs_rank_market_factor_resid_mom_sector_12_1",
@@ -4235,27 +4185,27 @@
     {
       "feature_1": "ret_vs_spy_20d",
       "feature_2": "ret_vs_qqq_20d",
-      "correlation": 1.0
+      "correlation": 0.9962
     },
     {
       "feature_1": "ret_vs_spy_20d",
       "feature_2": "rsi_14",
-      "correlation": 0.7573
+      "correlation": 0.754
     },
     {
       "feature_1": "ret_vs_spy_20d",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.7573
+      "correlation": 0.754
     },
     {
       "feature_1": "ret_vs_qqq_20d",
       "feature_2": "rsi_14",
-      "correlation": 0.7574
+      "correlation": 0.7525
     },
     {
       "feature_1": "ret_vs_qqq_20d",
       "feature_2": "xs_rank_market_rsi_14",
-      "correlation": 0.7574
+      "correlation": 0.7525
     },
     {
       "feature_1": "rsi_14",
@@ -4283,38 +4233,28 @@
       "ret_1d",
       "xs_rank_sector_factor_liquidity_dollar_vol_20d",
       "ret_vs_sector_1d",
-      "macd_hist",
       "vwap_dist",
       "vol_trend_20_60",
-      "dist_ma20",
-      "rsi_7",
       "xs_rank_sector_factor_mom_12_1",
       "ret_10d",
       "xs_rank_market_ret_10d",
-      "xs_rank_sector_factor_resid_mom_sector_12_1",
       "xs_rank_market_factor_mom_12_1",
       "factor_mom_12_1",
       "xs_rank_sector_ret_10d",
       "rsi_divergence",
+      "xs_rank_sector_factor_beta_252_spy"
+    ],
+    "reduce_weight": [
+      "macd_hist",
+      "uptick_ratio",
+      "dist_ma20",
+      "bb_pos",
+      "rsi_7",
+      "xs_rank_sector_factor_resid_mom_sector_12_1",
       "xs_rank_market_factor_resid_mom_sector_12_1",
       "factor_resid_mom_sector_12_1"
     ],
-    "reduce_weight": [
-      "uptick_ratio",
-      "bb_pos",
-      "xs_rank_sector_factor_beta_252_spy",
-      "ret_vs_spy_20d",
-      "ret_vs_qqq_20d"
-    ],
     "consider_dropping": [
-      "xs_rank_sector_factor_idio_vol_252_spy",
-      "rsi_14",
-      "xs_rank_market_rsi_14",
-      "xs_rank_market_factor_idio_vol_252_spy"
-    ],
-    "regime_sensitive": [
-      "ret_1d",
-      "uptick_ratio",
       "xs_rank_sector_factor_idio_vol_252_spy",
       "ret_vs_spy_20d",
       "ret_vs_qqq_20d",
@@ -4322,10 +4262,24 @@
       "xs_rank_market_rsi_14",
       "xs_rank_market_factor_idio_vol_252_spy"
     ],
-    "regime_dependent": [
-      "ret_1d",
+    "regime_sensitive": [
       "uptick_ratio",
+      "xs_rank_sector_factor_resid_mom_sector_12_1",
       "xs_rank_sector_factor_idio_vol_252_spy",
+      "xs_rank_market_factor_resid_mom_sector_12_1",
+      "factor_resid_mom_sector_12_1",
+      "ret_vs_spy_20d",
+      "ret_vs_qqq_20d",
+      "rsi_14",
+      "xs_rank_market_rsi_14",
+      "xs_rank_market_factor_idio_vol_252_spy"
+    ],
+    "regime_dependent": [
+      "uptick_ratio",
+      "xs_rank_sector_factor_resid_mom_sector_12_1",
+      "xs_rank_sector_factor_idio_vol_252_spy",
+      "xs_rank_market_factor_resid_mom_sector_12_1",
+      "factor_resid_mom_sector_12_1",
       "ret_vs_spy_20d",
       "ret_vs_qqq_20d",
       "rsi_14",

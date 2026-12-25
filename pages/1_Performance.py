@@ -20,13 +20,13 @@ from dashboard.components import (
     COLOR_FAIL,
     COLOR_WARN,
     live_fragment_decorator,
-    sidebar_refresh,
+    top_bar,
     status_chip,
 )
 
 
 st.set_page_config(page_title="Performance", page_icon="•", layout="wide")
-sidebar_refresh()
+top_bar()
 st.title("Performance")
 
 def _render_live_account_summary() -> None:
@@ -55,72 +55,6 @@ equity_df = data.load_alpaca_equity_history()
 if equity_df.empty:
     st.warning("No equity history yet.")
     st.stop()
-
-compare_payload = data.load_paper_shadow_compare()
-compare_summary = compare_payload.get("summary") or {}
-compare_table = compare_payload.get("table")
-if compare_summary.get("status") == "ok":
-    alpaca_compare = compare_summary.get("alpaca") or {}
-    shadow_compare = compare_summary.get("shadow") or {}
-    spread = compare_summary.get("spread") or {}
-    st.markdown("##### Alpaca vs shadow")
-    p1, p2, p3, p4 = st.columns(4)
-    with p1:
-        st.metric(
-            "Alpaca",
-            f"{float(alpaca_compare.get('return_pct_since_common_start') or 0):+.2f}%",
-            delta=alpaca_compare.get("latest_date"),
-            delta_color="off",
-        )
-    with p2:
-        st.metric(
-            "Shadow",
-            f"{float(shadow_compare.get('return_pct_since_common_start') or 0):+.2f}%",
-            delta=shadow_compare.get("latest_date"),
-            delta_color="off",
-        )
-    with p3:
-        st.metric(
-            "Return spread",
-            f"{float(spread.get('alpaca_minus_shadow_return_pct') or 0):+.2f}%",
-            delta=str(spread.get("leader", "unknown")),
-        )
-    with p4:
-        st.metric(
-            "Aligned days",
-            int(compare_summary.get("aligned_days") or 0),
-            delta="same latest date" if compare_summary.get("latest_dates_match") else "dates differ",
-            delta_color="off",
-        )
-
-    if isinstance(compare_table, pd.DataFrame) and not compare_table.empty:
-        compare_chart = compare_table.copy()
-        compare_chart["date"] = pd.to_datetime(compare_chart["date"], errors="coerce")
-        fig_compare = go.Figure()
-        fig_compare.add_trace(go.Scatter(
-            x=compare_chart["date"],
-            y=pd.to_numeric(compare_chart["alpaca_return_pct"], errors="coerce"),
-            name="Alpaca",
-            mode="lines+markers",
-            line=dict(color="#3b82f6", width=2),
-        ))
-        fig_compare.add_trace(go.Scatter(
-            x=compare_chart["date"],
-            y=pd.to_numeric(compare_chart["shadow_return_pct"], errors="coerce"),
-            name="Shadow",
-            mode="lines+markers",
-            line=dict(color="#22c55e", width=2, dash="dash"),
-        ))
-        fig_compare.add_hline(y=0, line_dash="dot", line_color="gray")
-        fig_compare.update_layout(
-            hovermode="x unified",
-            height=280,
-            margin=dict(l=40, r=10, t=10, b=35),
-            yaxis_title="Return since common start (%)",
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-        )
-        st.plotly_chart(fig_compare, use_container_width=True)
-    st.divider()
 
 # ─────────────────────────────────────────────────────────────────────
 # Period filter bar — broker-app style preset buttons
@@ -184,6 +118,7 @@ if df_window.empty:
 
 # Pull benchmark data
 benchmark_data = {}
+left_out = []
 period_days_value = PERIOD_DAYS.get(selected, 365)
 if isinstance(period_days_value, int):
     days_fetch = max(period_days_value, 30)
@@ -195,8 +130,15 @@ for bench in benchmarks:
     if not bdf.empty:
         bdf["date"] = pd.to_datetime(bdf["date"])
         bdf = bdf[(bdf["date"] >= start_ts) & (bdf["date"] < end_ts)]
-        if not bdf.empty:
-            benchmark_data[bench] = bdf
+    if not bdf.empty and data.covers_window(bdf["date"], df_window["date"]):
+        benchmark_data[bench] = bdf
+    else:
+        until = "" if bdf.empty else f" (they stop on {bdf['date'].max():%d %b})"
+        left_out.append(f"{bench}{until}")
+
+if left_out:
+    st.warning("Not compared, because saved prices do not cover this period: "
+               + ", ".join(left_out) + ". Update them with Refresh data + signal on Run Scripts.")
 
 # ─────────────────────────────────────────────────────────────────────
 # Metrics — two rows, broker-style
